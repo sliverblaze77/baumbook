@@ -1,0 +1,32 @@
+# Baumbook Finkenwerder
+
+Konzept: [docs/konzept.md](docs/konzept.md). Funktions-IDs (F1–F14) und Meilensteine (M0–M7) von dort in Issues, Commits und Tests verwenden.
+
+## Aufbau
+
+- `app/` – Frontend, übernommen aus [giessdenkiez-de](https://github.com/technologiestiftung/giessdenkiez-de) (MIT). React 19, Vite, TypeScript, Tailwind, Zustand, mapbox-gl.
+- `api/` – Supabase (Migrationen, Edge Functions), übernommen aus [giessdenkiez-de-postgres-api](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api) (MIT).
+- `harvester/` – eigene Skripte für Kataster-Snapshots und Importe.
+- `data/snapshots/<stichtag>/` – gesicherte Jahresstände des Straßenbaumkatasters. Niemals ändern, nur neue Stände hinzufügen.
+- Herkunft der übernommenen Stände: [UPSTREAM.md](UPSTREAM.md).
+
+## Konventionen
+
+- TypeScript strict. Tests wie im Upstream: Vitest (Unit), Playwright (E2E), im Backend Jest.
+- UI-Texte auf Deutsch über `app/src/i18n` (de/en), nie hart im Code.
+- Upstream-Kompatibilität erhalten: Eigenes als neue Module, Änderungen an Upstream-Dateien klein halten und mit `// Baumbook:` kommentieren.
+- Ein Branch und ein Pull Request pro Meilenstein; Akzeptanzkriterien aus der Funktionstabelle als Testfälle.
+- Gestaltung: Entwurf „Herbarium“ (cremefarbenes Papier, Fraunces + Inter, dunkles Grün #1f3d2b, Rostrot #8a3b12). Statt „Zustand melden“ gibt es „Nachricht an den Baum pinnen“ (moderierte Kommentare).
+- Ziel-Adresse: https://baumbook.finkenwerder-zaehlt.de
+
+## Lokal starten
+
+```sh
+cd api && npm ci && npx supabase@2 start        # Datenbank mit 1.609 Finkenwerder-Bäumen aus supabase/seed.sql
+cd app && npm ci && cp .env.sample .env          # VITE_SUPABASE_URL und VITE_SUPABASE_ANON_KEY aus `npx supabase@2 status` eintragen
+npm run dev
+```
+
+Ohne Mapbox-Token: `VITE_MAPBOX_STYLE_URL=http://localhost:5173/dev-style.json` und einen beliebigen `VITE_MAPBOX_API_KEY` setzen. Dann erscheinen die Bäume auf einfarbigem Grund.
+
+Die Supabase-CLI 3.x lehnt die übernommene `config.toml` ab (`inbucket`), deshalb `supabase@2`.
