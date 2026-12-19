@@ -60,6 +60,7 @@ const de: InfoText = {
 			titel: "Teil von Finkenwerder zählt",
 			absaetze: [
 				"Das Baumbook gehört zu [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), das Verkehr und Lärm auf Finkenwerder mit offenen Daten sichtbar macht.",
+				"[Impressum](https://finkenwerder-zaehlt.de/impressum.html) · [Datenschutz](https://finkenwerder-zaehlt.de/datenschutz.html)",
 			],
 		},
 	],
@@ -112,6 +113,7 @@ const en: InfoText = {
 			titel: "Part of Finkenwerder zählt",
 			absaetze: [
 				"The Baumbook belongs to [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), which makes traffic and noise on Finkenwerder visible with open data.",
+				"[Imprint](https://finkenwerder-zaehlt.de/impressum.html) · [Privacy](https://finkenwerder-zaehlt.de/datenschutz.html)",
 			],
 		},
 	],
