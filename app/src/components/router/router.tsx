@@ -8,14 +8,17 @@ import { Navbar } from "../navbar/navbar";
 import { PageNotFound } from "../page-not-found/page-not-found";
 import { Profile } from "../profile/profile";
 import { PasswordReset } from "../profile/profile-logged-in/password-reset";
-import { TreeDetail } from "../tree-detail/tree-detail";
 import { useLocationEventListener } from "./hooks/use-location-event-listener";
 import { useUrlState } from "./store";
-import { Splash } from "../splash/splash";
 import { useMapStore } from "../map/map-store";
 import { useSplashStore } from "../splash/splash-store";
 import { Legend } from "../legend/legend";
 import { Stats } from "../stats/stats";
+// Baumbook: Baumblatt im Herbarium-Stil und teilbare Adresse /baum/<baumnummer>
+import { BaumBlatt } from "../../baumbook/baum-blatt";
+import { BaumAdresse } from "../../baumbook/baum-adresse";
+import { baumnummerAusPfad } from "../../baumbook/format";
+import { Titelblatt } from "../../baumbook/titelblatt";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -89,9 +92,12 @@ export const Router: React.FC = () => {
 							</div>
 						</div>
 					)}
-					<Legend />
-					{treeId && isMapLoaded && <TreeDetail />}
-					{isSplashScreenVisible() && <Splash />}
+					{/* Baumbook: auf dem Handy verdeckt die Legende sonst das Baumblatt */}
+					<div className={treeId ? "hidden lg:block" : ""}>
+						<Legend />
+					</div>
+					{treeId && isMapLoaded && <BaumBlatt />}
+					{isSplashScreenVisible() && <Titelblatt />}
 				</div>
 			);
 		case "/profile/reset-password":
@@ -122,12 +128,17 @@ export const Router: React.FC = () => {
 					<Stats />
 				</div>
 			);
-		default:
+		default: {
+			const baumnummer = baumnummerAusPfad(url.pathname);
+			if (baumnummer) {
+				return <BaumAdresse baumnummer={baumnummer} />;
+			}
 			return (
 				<div className="flex h-dvh w-screen flex-col-reverse bg-white lg:flex-row">
 					<Navbar />
 					<PageNotFound />
 				</div>
 			);
+		}
 	}
 };

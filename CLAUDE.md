@@ -6,6 +6,7 @@ Konzept: [docs/konzept.md](docs/konzept.md). Funktions-IDs (F1–F14) und Meilen
 
 - `app/` – Frontend, übernommen aus [giessdenkiez-de](https://github.com/technologiestiftung/giessdenkiez-de) (MIT). React 19, Vite, TypeScript, Tailwind, Zustand, mapbox-gl.
 - `api/` – Supabase (Migrationen, Edge Functions), übernommen aus [giessdenkiez-de-postgres-api](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api) (MIT).
+- `app/src/baumbook/` – eigene Oberfläche: Baumblatt, angepinnte Nachrichten, Titelblatt, Adresse `/baum/<baumnummer>`. Texte dort in `i18n.ts` und `titelblatt-text.ts`.
 - `harvester/` – eigene Skripte für Kataster-Snapshots und Importe.
 - `data/snapshots/<stichtag>/` – gesicherte Jahresstände des Straßenbaumkatasters. Niemals ändern, nur neue Stände hinzufügen.
 - Herkunft der übernommenen Stände: [UPSTREAM.md](UPSTREAM.md).
