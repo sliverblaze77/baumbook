@@ -9,6 +9,8 @@ import { LanguageToggle } from "../router/languageToggle";
 import { useIstModeration } from "../../baumbook/moderation/use-ist-moderation";
 import { useBaumbookText } from "../../baumbook/i18n";
 import { PinIcon } from "../../baumbook/moderation/pin-icon";
+// Baumbook: Fällliste und Bilanz (M4)
+import { ListeIcon } from "../../baumbook/faellliste/liste-icon";
 
 export const Navbar: React.FC = () => {
 	const i18n = useI18nStore().i18n();
@@ -16,8 +18,14 @@ export const Navbar: React.FC = () => {
 	const setPathname = useUrlState((state) => state.setPathname);
 	const url = useUrlState((state) => state.url);
 
+	const baumbookText = useBaumbookText();
 	const navItems = [
 		{ label: i18n.navbar.map, path: "/map", icon: <MapIcon /> },
+		{
+			label: baumbookText.faellliste.nav,
+			path: "/faellliste",
+			icon: <ListeIcon />,
+		},
 		// Baumbook: Statistik von Gieß den Kiez (Gießen in Berlin) ausgeblendet
 		{
 			label: i18n.navbar.profile.sidebarLabel,
@@ -27,7 +35,7 @@ export const Navbar: React.FC = () => {
 		{ label: i18n.navbar.info, path: "/about", icon: <InfoIcon /> },
 	];
 	const istModeration = useIstModeration();
-	const moderationText = useBaumbookText().moderation;
+	const moderationText = baumbookText.moderation;
 	if (istModeration) {
 		navItems.push({
 			label: moderationText.nav,
@@ -44,7 +52,7 @@ export const Navbar: React.FC = () => {
 		>
 			<div
 				className={`
-        flex flex-row gap-x-8 gap-y-0 pb-2 pt-1 md:gap-x-32
+        flex flex-row gap-x-1 gap-y-0 pb-2 pt-1 sm:gap-x-8 md:gap-x-16
         lg:h-auto lg:flex-col lg:gap-x-0 lg:gap-y-8 lg:pt-0`}
 			>
 				{navItems.map((item) => (

@@ -1,0 +1,112 @@
+liste	stadtteil	strasse_liste	baumart	stu	anzahl	baumnummer	qualitaet
+2025-10	Finkenwerder	Finkenwerder Süderdeich	Esche	105–145	2		nur_strasse
+2025-10	Finkenwerder	Finksweg	Mehlbeere	149	1	F123-47-1	eindeutig
+2025-10	Finkenwerder	Hein-Saß-Weg	Pappel	235	1	H287-136-1	eindeutig
+2025-10	Finkenwerder	Neue Bullerrinne	Robinie	127	1	N209-3-1	eindeutig
+2025-10	Finkenwerder	Nordmeerstraße 23	Esche	250	1	N169-67-1	eindeutig
+2025-10	Finkenwerder	Nordmeerstraße 57	Mehlbeere	90	1	N169-14-1	eindeutig
+2025-10	Finkenwerder	Osterfelddeich 72	Esche	100	1		kein_treffer
+2025-10	Finkenwerder	Wikingstraße 8	Birke	135	1	W257-9-1	eindeutig
+2025-10	Finkenwerder	Wikingstraße 8	Birke	137	1	W257-5-1	wahrscheinlich
+2025-10	Finkenwerder	Wikingstraße 14	Buche	71	1	W257-4-1	eindeutig
+2026-09-29	Hammerbrook	Sorbenstraße 2	Linde	215	1	S511-22-1	eindeutig
+2026-09-29	Hammerbrook	Süderstraße 187	Linde	170	1	S787-603-1	eindeutig
+2026-09-29	Hammerbrook	Wendestraße 251	Bergahorn	135	1	W164-101-1	eindeutig
+2026-09-29	Hammerbrook	Wendestraße 251	Bergahorn	134	1	W164-211-1	mehrdeutig
+2026-09-29	Neustadt	Reimarusstraße g2	Amberbaum	149	1	R122-6-1	eindeutig
+2026-09-29	Rothenburgsort	Billhohner Deich / Bei der Grünen Brücke	Pappel	296	1	B323-36-1	eindeutig
+2026-09-29	Rothenburgsort	Billhorner Röhrendamm 90	Linde	195	1	B326-111-1	eindeutig
+2026-09-29	Rothenburgsort	Vierländer Damm 1	Ulme	166	1	V042-65-1	eindeutig
+2026-09-29	St. Georg	Spadenteich	Kugelrobinie	80–95	8		nur_strasse
+2026-09-29	St. Georg	Steindamm 94	Eiche	225	1	S636-9-1	eindeutig
+2026-09-29	St. Pauli	Paul-Roosen-Straße 3	Ulme	130	1	P047-18-1	mehrdeutig
+2026-09-29	St. Pauli	Paul-Roosen-Straße 3	Ulme	130	1	P047-14-1	eindeutig
+2026-09-29	St. Pauli	Budapester Straße ggü.45	Robinie	184	1	B673-248-1	mehrdeutig
+2026-09-29	St. Pauli	Hamburger Berg	Platane	148	1	H073-1-1	mehrdeutig
+2026-09-29	St. Pauli	Hamburger Berg	Ulme	144	1	H073-4-1	eindeutig
+2026-09-29	St. Pauli	Paul-Roosen-Straße 1	Ulme	160	1		kein_treffer
+2026-09-29	St. Pauli	Reeperbahn	Linde	85	1	R083-200-1	mehrdeutig
+2026-09-29	St. Pauli	Reeperbahn	Mammutbaum	100	1	R083-145-1	mehrdeutig
+2026-09-29	St. Pauli	Talstraße 74	Ulme	142	1	T004-6-1	eindeutig
+2026-09-29	St. Pauli	Talstraße 74	Ulme	160	1		kein_treffer
+2026-09-29	St. Pauli	Tiergartenstraße	Linde	60	1	T091-99-1	mehrdeutig
+2026-09-29	Billstedt	Am Schiffbeker Berg	Silberahorn	133	1	A590-17-1	eindeutig
+2026-09-29	Billstedt	Asbrookdamm 44	Linde	102	1	A479-61-1	eindeutig
+2026-09-29	Billstedt	Barsbüttler Weg	Eiche	80	1	B081-115-1	mehrdeutig
+2026-09-29	Billstedt	Barsbüttler Weg	Eiche	80	1	B081-21-1	eindeutig
+2026-09-29	Billstedt	Barsbüttler Weg	Eiche	100	1	B081-135-1	mehrdeutig
+2026-09-29	Billstedt	Bienenbusch g13	Kirsche	82	1	B799-16-1	eindeutig
+2026-09-29	Billstedt	Bienenbusch g13	Kirsche	104	1	B799-7-1	eindeutig
+2026-09-29	Billstedt	Breedenweg 5	Mehlbeere	84	1	B584-1-1	eindeutig
+2026-09-29	Billstedt	Breedenweg 5	Mehlbeere	102	1	B584-3-1	eindeutig
+2026-09-29	Billstedt	Driftredder	Eiche	200	1	D193-33-1	mehrdeutig
+2026-09-29	Billstedt	Feininger Straße 1	Birke	70	1	F300-3-1	eindeutig
+2026-09-29	Billstedt	Fuchsbergredder g42	Kirsche	100	1	F263-104-1	eindeutig
+2026-09-29	Billstedt	Fuchsbergweg 10a	Linde	76	1	F339-9-1	eindeutig
+2026-09-29	Billstedt	Glinder Straße	Pappel	222–367	4		nur_strasse
+2026-09-29	Billstedt	Glinder Straße	Esche	56–156	10		nur_strasse
+2026-09-29	Billstedt	Glinder Straße	Birke	90	1	G109-784-1	mehrdeutig
+2026-09-29	Billstedt	Gustav-Klimt-Straße 2	Birke	102	1	G394-5-1	eindeutig
+2026-09-29	Billstedt	Haferblöcken	Eiche	48	1	H027-190-1	eindeutig
+2026-09-29	Billstedt	Haferblöcken	Eiche	132	1	H027-77-1	mehrdeutig
+2026-09-29	Billstedt	Hegenredder	Eiche	120	1		kein_treffer
+2026-09-29	Billstedt	Heidblöck	Kirsche	70	1	H747-16-1	mehrdeutig
+2026-09-29	Billstedt	Kandinskyallee 48	Robinie	96	1	K541-228-1	eindeutig
+2026-09-29	Billstedt	Kollwitzring 50	Kirsche	100	1	K543-20-1	eindeutig
+2026-09-29	Billstedt	Kollwitzring 54	Kiefer	123	1	K543-98-1	eindeutig
+2026-09-29	Billstedt	Koolbargenredder	Eiche	170	1	K363-57-1	eindeutig
+2026-09-29	Billstedt	Legienstraße g241	Birke	132	1	L104-324-1	eindeutig
+2026-09-29	Billstedt	Lindenbergkoppel 1	Birke	140	1	L184-3-1	eindeutig
+2026-09-29	Billstedt	Merkatorweg 21	Birke	162	1	M160-3-1	eindeutig
+2026-09-29	Billstedt	Mümmelmannsberg 12	Bergahorn	70	1	M331-65-1	mehrdeutig
+2026-09-29	Billstedt	Rahewinkel	Robinie	100–137	4		nur_strasse
+2026-09-29	Billstedt	Reinskamp	Eiche	82	1	R135-4-1	wahrscheinlich
+2026-09-29	Billstedt	Rotenbrückerweg 26	Eiche	162	1	R306-118-1	eindeutig
+2026-09-29	Billstedt	Schiffbeker Weg	Linde	90–165	4		nur_strasse
+2026-09-29	Billstedt	Steinbeker Hauptstraße g13	Esche	97	1	S627-126-1	eindeutig
+2026-09-29	Billstedt	Steinfurther Allee 57	Birke	103	1	S639-18-1	eindeutig
+2026-09-29	Billstedt	Stormanstraße	Birke	156	1		kein_treffer
+2026-09-29	Billbrook	Billbrookdeich 47	Kastanie	188	1	B317-95-1	eindeutig
+2026-09-29	Billbrook	Liebigstraße 13	Ahorn	156	1	L166-234-1	mehrdeutig
+2026-09-29	Horn	Bauerberg	Linde	158	1	B095-27-1	eindeutig
+2026-09-29	Horn	Derbyweg	Hainbuche	69	1	D076-75-1	eindeutig
+2026-09-29	Horn	Georg-Blume-Straße 2	Ahorn	85	1	G055-5-1	eindeutig
+2026-09-29	Horn	Georg-Blume-Straße 2	Ahorn	85	1	G055-3-1	eindeutig
+2026-09-29	Horn	Hasencleverstraße 24	Kirsche	80	1	H168-11-1	eindeutig
+2026-09-29	Horn	Hermannstal 83	Eiche	105	1	H375-173-1	eindeutig
+2026-09-29	Horn	Horner Landstraße 283	Linde	167	1	H635-196-1	eindeutig
+2026-09-29	Horn	Horner Rampe	Bergahorn	80	1	H637-148-1	mehrdeutig
+2026-09-29	Horn	Querkamp	Mehlbeere	58–96	4		nur_strasse
+2026-09-29	Horn	Rennbahnstraße 35	Bergahorn	63	1	R157-140-1	eindeutig
+2026-09-29	Horn	Rennbahnstraße 100	Linde	144	1	R157-99-1	eindeutig
+2026-09-29	Horn	Sandkamp	Linde	102	1	S037-47-1	eindeutig
+2026-09-29	Horn	Sandkamp	Linde	117	1	S037-1-1	mehrdeutig
+2026-09-29	Horn	Sievekingsallee	Pappel	315–356	3		nur_strasse
+2026-09-29	Hamm	Caspar-Voght-Straße 40	Linde	82	1	C012-5-1	eindeutig
+2026-09-29	Hamm	Eiffestraße ggü. 506	Erle	115	1	E081-204-1	eindeutig
+2026-09-29	Hamm	Von-Heß-Weg 14	Silberahorn	156	1	V102-10-1	eindeutig
+2026-09-29	Hamm	Wendenstraße 440	Bergahorn	114	1	W164-77-1	eindeutig
+2026-09-29	Borgfelde	Borgfelder Straße 74	Mehlbeere	116	1	B482-5-1	eindeutig
+2026-09-29	Finkenwerder	Mewesweg 8	Linde	200	1	M175-7-1	eindeutig
+2026-09-29	Finkenwerder	Nordmeerstraße 36	Zierkirsche	69	1	N169-87-1	eindeutig
+2026-09-29	Finkenwerder	Hein-Saß-Weg	Pappel	192	1	H287-43-1	eindeutig
+2026-09-29	Finkenwerder	Finkenwerden Landscheideweg 55 u. 103	Esche	103	1	F119-109-1	manuell
+2026-09-29	Finkenwerder	Finkenwerden Landscheideweg 55 u. 103	Esche	132	1	F119-99-1	manuell
+2026-09-29	Finkenwerder	Neßdeich g36	Linde	154	1	N033-102-1	manuell
+2026-09-29	Finkenwerder	Nordmeerstraße 38	Zierkirsche	84	1	N169-24-1	eindeutig
+2026-09-29	Finkenwerder	Norderkirchenweg 64-74	Esche	72	1	N155-30-1	mehrdeutig
+2026-09-29	Finkenwerder	Wikingerstraße	Linde	158	1	W257-6-1	eindeutig
+2026-09-29	Wilhelmsburg	Harburger Chaussee 99	Esche	113	1	H126-201-1	mehrdeutig
+2026-09-29	Wilhelmsburg	Bei der Wollkämmerei / Groß Sand 2d	Esche	107	1	B840-305-1	mehrdeutig
+2026-09-29	Wilhelmsburg	Bei der Wollkämmerei / Groß Sand 2d	Baumhasel	86	1	B840-672-1	eindeutig
+2026-09-29	Wilhelmsburg	Bei der Wollkämmerei	Weide	100	1	B840-619-1	eindeutig
+2026-09-29	Wilhelmsburg	Georg-Wilhelm-Straße g189	Ulme	96	1	G058-1307-1	eindeutig
+2026-09-29	Wilhelmsburg	König-Georg-Deich	Erle	114	1	K318-126-1	mehrdeutig
+2026-09-29	Wilhelmsburg	König-Georg-Stieg	Kirsche	104	1	K611-64-1	eindeutig
+2026-09-29	Wilhelmsburg	Rotenhäuser Damm 30	Linde	128	1	R307-103-1	eindeutig
+2026-09-29	Wilhelmsburg	Veringstraße 114	Linde	125	1	V030-9-1	eindeutig
+2026-09-29	Wilhelmsburg	Veringstraße 124	Eiche	110	1	V030-215-1	eindeutig
+2026-09-29	Wilhelmsburg	Wehrmannstraße 7	Ulme	177	1	W127-3-1	eindeutig
+2026-09-29	Wilhelmsburg	Wittestraße	Ahorn	93	1	W341-94-1	mehrdeutig
+2026-09-29	Wilhelmsburg	Zeidler Straße 5	Baumhasel	95	1	Z007-23-1	eindeutig
+2026-09-29	Veddel	Am Gleise 5	Esche	151	1	A232-12-1	eindeutig

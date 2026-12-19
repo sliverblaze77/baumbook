@@ -20,7 +20,8 @@ interface BaumFilterState {
 	baeume: BaumMerkmale[] | null;
 	kontext: FilterKontext;
 	ladeBaeume: () => Promise<void>;
-	ladeBeitraege: () => Promise<void>;
+	/** Lädt Beiträge und Fälllisten-Zuordnungen live aus der Datenbank. */
+	ladeKontext: () => Promise<void>;
 	setSchalter: (feld: "faellliste" | "beitraege", an: boolean) => void;
 	umschalten: (feld: "gattungen" | "arten" | "status", wert: string) => void;
 	setBereich: (
@@ -50,15 +51,25 @@ export const useBaumFilterStore = create<BaumFilterState>()((set, get) => ({
 	baeume: null,
 	kontext: LEERER_KONTEXT,
 
-	ladeBeitraege: async () => {
-		const { data, error } = await supabaseClient
-			.from("baum_beitraege")
-			.select("baumid");
-		if (error || !data) {
-			return;
-		}
-		const ids = new Set(data.map((z: { baumid: number }) => String(z.baumid)));
-		set({ kontext: { mitBeitraegen: ids } });
+	ladeKontext: async () => {
+		const ids = async (sicht: string): Promise<Set<string> | null> => {
+			const { data, error } = await supabaseClient.from(sicht).select("baumid");
+			if (error || !data) {
+				return null;
+			}
+			return new Set(data.map((z: { baumid: number }) => String(z.baumid)));
+		};
+		const [mitBeitraegen, aufFaellliste] = await Promise.all([
+			ids("baum_beitraege"),
+			ids("baum_faellliste"),
+		]);
+		const alt = get().kontext;
+		set({
+			kontext: {
+				mitBeitraegen: mitBeitraegen ?? alt.mitBeitraegen,
+				aufFaellliste: aufFaellliste ?? alt.aufFaellliste,
+			},
+		});
 	},
 
 	setSchalter: (feld, an) => {

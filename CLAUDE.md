@@ -36,6 +36,14 @@ SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types h
 
 Das importiert alle 229.876 Bäume Hamburgs (rund 45 Sekunden), damit das Baumbook später auf ganz Hamburg wachsen kann. Die Oberfläche zeigt im Piloten nur Finkenwerder. Mit `--stadtteil Finkenwerder` werden nur dort Standorte und Bäume abgeleitet.
 
+Fälllisten (M4, F4–F6) danach einlesen und zuordnen:
+
+```sh
+SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/faellliste-import.ts data/snapshots/2026-01-01/hamburg.geojson.gz
+```
+
+Regeln der Zuordnung in `harvester/src/faellliste.ts`, Abnahme gegen `harvester/test/fixtures/bilanz-vorarbeit.tsv`. Prüfen von Zuordnungen: Rolle `redaktion` in `user_role`, Seite `/faellliste`.
+
 Moderation (F14): Rollen stehen in `user_role`, nicht in `profiles`. Moderator:in anlegen:
 `insert into public.user_role (user_id, rolle) values ('<uuid>', 'moderation');` Die Seite `/moderation` erscheint dann im Menü.
 

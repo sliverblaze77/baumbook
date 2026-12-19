@@ -22,6 +22,7 @@ import { BaumFilter } from "../../baumbook/filter/baum-filter";
 import { useBaumFilterKarte } from "../../baumbook/filter/use-baum-filter-karte";
 import { Moderation } from "../../baumbook/moderation/moderation";
 import { InfoSeite } from "../../baumbook/info-seite";
+import { FaelllisteSeite } from "../../baumbook/faellliste/faellliste-seite";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -124,6 +125,14 @@ export const Router: React.FC = () => {
 				<div className="flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
 					<Navbar />
 					<InfoSeite />
+				</div>
+			);
+		// Baumbook: Fällliste und Bilanz (M4)
+		case "/faellliste":
+			return (
+				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
+					<Navbar />
+					<FaelllisteSeite />
 				</div>
 			);
 		// Baumbook: Warteschlange für die Moderation

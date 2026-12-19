@@ -219,7 +219,7 @@ export const BaumFilter: React.FC = () => {
 		baeume,
 		kontext,
 		ladeBaeume,
-		ladeBeitraege,
+		ladeKontext,
 		umschalten,
 		setSchalter,
 		zuruecksetzen,
@@ -227,8 +227,8 @@ export const BaumFilter: React.FC = () => {
 
 	useEffect(() => {
 		ladeBaeume();
-		ladeBeitraege();
-	}, [ladeBaeume, ladeBeitraege]);
+		ladeKontext();
+	}, [ladeBaeume, ladeKontext]);
 
 	const gattungen = useMemo(
 		() => (baeume ? zaehlen(baeume, "gattung") : []),
@@ -244,8 +244,11 @@ export const BaumFilter: React.FC = () => {
 		[baeume, filter, kontext],
 	);
 	const aufFaellliste = useMemo(
-		() => (baeume ? baeume.filter((b) => b.faellliste === true).length : 0),
-		[baeume],
+		() =>
+			baeume
+				? baeume.filter((b) => kontext.aufFaellliste.has(b.id ?? "")).length
+				: 0,
+		[baeume, kontext],
 	);
 
 	const aktiv = anzahlAktiv(filter) > 0;

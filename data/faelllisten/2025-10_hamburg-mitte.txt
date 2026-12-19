@@ -1,0 +1,31 @@
+Baumfällungen auf öffentlichem Grund: Parkanlagen, Spielplätze, Sportanlagen, Straßenbegleitgrün,
+Zeit-Kleingärten und sonstige Dienstgrundstücke                                                                                Fäll- und Schnittmaßnahmen
+Regionalausschüsse Hamburg-Mitte: Oktober 2025
+
+Finkenwerder
+Nr.     Straße/Grünanlage                                                                         Baumart              Stck.                   STU./cm                                   Schadbild/Anlaß                      Ersatzpflanzung
+ 1   G Ostfrieslandstraße / Jeverländer Weg                                   Rotdorn                                    1                         37                                      Abgestorben                                 ja
+ 2 W Ploot 31a                                                                Kirsche                                    1                    105/101/98                                   Abgestorben                      nein, dichter Bestand
+ 3   S Finkenwerder Süderdeich                                                Eschen                                     2                      105-145                                    Abgestorben                      nein, dichter Bestand
+ 4   S Finksweg                                                               Mehlbeere                                  1                        149                                      Stammfäule                                  ja
+ 5   S Hein-Saß-Weg                                                           Pappel                                     1                        235                                       absterbend                                 ja
+ 6   S Neue Bullerrinne                                                       Robinie                                    1                        127                                      Stammfäule                                  ja
+ 7   S Nordmeerstraße 23                                                      Esche                                      1                        250                                       absterbend                                 ja
+ 8   S Nordmeerstraße 57                                                      Mehlbeere                                  1                         90                                        Pilzbefall                                ja
+ 9   S Osterfelddeich 72                                                      Esche                                      1                        100                                       absterbend                                 ja
+10 S Wikingstraße 8                                                           Birken                                     2                      135/137                                    Stammfäule                                  ja
+11 S Wikingstraße 14                                                          Buche                                      1                         71                                      abgestorben                                 ja
+12 G, I Finkenwerder Landscheideweg                                           Ahorn, Ulme                                3                 70 u. 91 u. 104            Abgestorben, Mangelnde Standsicherheit, Baumaßnahme   nein, Bestandspflege
+13 G Rüschpark                                                                Esche, Kirsche, Kiefer                    19                     34 - 150                                  absterbend, Pilz                   nein, Bestandspflege
+14 G Juister Weg - Langeooger Weg                                             Kirsche, Birke                             2                      53 u. 87                                    absterbend                      nein, Bestandspflege
+15 G Gorch-Fock-Park                                                          Ahorn, Heinbuche                           3                 78 u. 138 u. 146                              absterbend, Pilz                   nein, Bestandspflege
+16 G Brackweg - Emder Straße                                                  Ahorn, Esche                               4              62 u. 108 u. 144 u. 169                         Sturmschaden, Pilz                          ja/nein
+17 G Nordmeerstraße                                                           Kirsche, Weide, Apfel                      4         48 u. 757/65/60/47 u. 102 u. 105               Sturmschaden, Pilz, absterbend            nein, Bestandspflege
+18 KgV 101 Gartenbauverein Finkenwerder                                       Ahorn, Kirsche, Erle, Mehlbeere, Weide    15                     36 - 149                    Pilze, Mangelnde Bruchsicherheit, absterbend             ja/nein
+
+
+         Erläuterung: STU / cm = Stammumfang in cm in 1 m Höhe gemessen
+         G = Grünanlagenbaum, I = Spielplatzbaum, S = Straßenbaum
+         F = Friedhöfe, KgV = Kleingartenverein
+         P = Parkanlage
+
