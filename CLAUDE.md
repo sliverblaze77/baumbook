@@ -44,6 +44,15 @@ SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types h
 
 Regeln der Zuordnung in `harvester/src/faellliste.ts`, Abnahme gegen `harvester/test/fixtures/bilanz-vorarbeit.tsv`. Prüfen von Zuordnungen: Rolle `redaktion` in `user_role`, Seite `/faellliste`.
 
+Jahresstände (M5): `import.ts` vergleicht jeden neuen Stand mit dem vorigen (`kataster_staende_vergleichen`: verschwunden, Ersatz am selben Standort oder im Umkreis von 20 m, Art geändert). Danach die Karte aus der Datenbank schreiben: `node --experimental-strip-types harvester/src/export-karte.ts`. Lokal testen mit einem künstlichen Stand 2027 (danach `supabase db reset`):
+
+```sh
+node --experimental-strip-types harvester/src/kuenstlicher-stand.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz /tmp/stand-2027
+SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts /tmp/stand-2027/finkenwerder.geojson.gz --stadtteil Finkenwerder
+SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/export-karte.ts --ziel app/public/data/trees.local.geojson
+VITE_TREES_GEOJSON_URL=/data/trees.local.geojson npm run dev   # in app/
+```
+
 Moderation (F14): Rollen stehen in `user_role`, nicht in `profiles`. Moderator:in anlegen:
 `insert into public.user_role (user_id, rolle) values ('<uuid>', 'moderation');` Die Seite `/moderation` erscheint dann im Menü.
 

@@ -14,6 +14,14 @@ export interface BaumbookContent {
 	chronikTitel: string;
 	gepflanzt: (strasse: string) => string;
 	imKataster: string;
+	chronik: {
+		entfernt: string;
+		ersatzFuer: string;
+		ersetztDurch: string;
+		artGeaendert: (alt: string, neu: string) => string;
+		baum: (nr: string) => string;
+		spaeter: string;
+	};
 	status: Record<string, string>;
 	teilen: string;
 	kopiert: string;
@@ -67,6 +75,7 @@ export interface BaumbookContent {
 	faellliste: {
 		nav: string;
 		hinweisTitel: string;
+		hinweisTitelGefaellt: string;
 		liste: string;
 		grund: string;
 		ersatz: string;
@@ -155,6 +164,15 @@ const de: BaumbookContent = {
 	chronikTitel: "Chronik",
 	gepflanzt: (strasse) => (strasse ? `gepflanzt am ${strasse}` : "gepflanzt"),
 	imKataster: "steht im Straßenbaumkataster",
+	chronik: {
+		entfernt: "nicht mehr im Kataster, vermutlich gefällt",
+		ersatzFuer: "Ersatz für",
+		ersetztDurch: "Ersatz erkannt:",
+		artGeaendert: (alt, neu) =>
+			`Art im Kataster geändert: von ${alt} zu ${neu}`,
+		baum: (nr) => `Baum ${nr}`,
+		spaeter: "später",
+	},
 	status: {
 		aktiv: "",
 		verschwunden: "Nicht mehr im Kataster",
@@ -219,6 +237,7 @@ const de: BaumbookContent = {
 	faellliste: {
 		nav: "Fällliste",
 		hinweisTitel: "Steht auf einer Fällliste",
+		hinweisTitelGefaellt: "Stand auf einer Fällliste",
 		liste: "Liste",
 		grund: "Fällgrund",
 		ersatz: "Ersatzpflanzung",
@@ -329,6 +348,15 @@ const en: BaumbookContent = {
 	chronikTitel: "Chronicle",
 	gepflanzt: (strasse) => (strasse ? `planted on ${strasse}` : "planted"),
 	imKataster: "listed in the street tree register",
+	chronik: {
+		entfernt: "no longer in the register, probably felled",
+		ersatzFuer: "Replaces",
+		ersetztDurch: "Replacement found:",
+		artGeaendert: (alt, neu) =>
+			`Species changed in the register: from ${alt} to ${neu}`,
+		baum: (nr) => `tree ${nr}`,
+		spaeter: "later",
+	},
 	status: {
 		aktiv: "",
 		verschwunden: "No longer in the register",
@@ -393,6 +421,7 @@ const en: BaumbookContent = {
 	faellliste: {
 		nav: "Felling list",
 		hinweisTitel: "On a felling list",
+		hinweisTitelGefaellt: "Was on a felling list",
 		liste: "List",
 		grund: "Reason",
 		ersatz: "Replacement",

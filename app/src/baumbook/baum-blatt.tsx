@@ -7,6 +7,7 @@ import { useBaumbookText } from "./i18n";
 import { useBaumSeite } from "./use-baum-seite";
 import { blattLink, formatStichtag, formatZahl } from "./format";
 import { Nachrichten } from "./nachrichten";
+import { Chronik } from "./chronik";
 import { BaumSeite } from "./types";
 import { FaelllisteHinweis } from "./faellliste/faellliste-hinweis";
 import { useMapStore } from "../components/map/map-store";
@@ -162,7 +163,10 @@ export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
 				</div>
 			</header>
 
-			<FaelllisteHinweis baumid={baum.baumid} />
+			<FaelllisteHinweis
+				baumid={baum.baumid}
+				gefaellt={baum.status === "verschwunden"}
+			/>
 
 			<section aria-labelledby="masse-titel">
 				<h3 id="masse-titel" className="mb-1 font-serif text-xl font-semibold">
@@ -198,32 +202,7 @@ export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
 				</div>
 			</section>
 
-			<section aria-labelledby="chronik-titel">
-				<h3
-					id="chronik-titel"
-					className="mb-3 font-serif text-xl font-semibold"
-				>
-					{t.chronikTitel}
-				</h3>
-				<dl className="grid grid-cols-[110px_minmax(0,1fr)] gap-y-2 text-sm leading-snug">
-					{baum.pflanzjahr && (
-						<>
-							<dt className="font-serif italic text-bb-grau">
-								{baum.pflanzjahr}
-							</dt>
-							<dd>{t.gepflanzt(baum.strasse ?? "")}</dd>
-						</>
-					)}
-					{baum.jahresstaende.map((j) => (
-						<React.Fragment key={j.stichtag}>
-							<dt className="font-serif italic text-bb-grau">
-								{formatStichtag(j.stichtag, sprache)}
-							</dt>
-							<dd>{t.imKataster}</dd>
-						</React.Fragment>
-					))}
-				</dl>
-			</section>
+			<Chronik baum={baum} />
 
 			<Nachrichten treeId={baum.id} />
 
