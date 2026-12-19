@@ -5,7 +5,6 @@ import { UserIcon } from "../icons/user-icon";
 import { InfoIcon } from "../icons/info-icon";
 import { useI18nStore } from "../../i18n/i18n-store";
 import { LanguageToggle } from "../router/languageToggle";
-import { BarChartIcon } from "../icons/bar-chart-icon";
 // Baumbook: Moderation sieht einen eigenen Menüpunkt (F14)
 import { useIstModeration } from "../../baumbook/moderation/use-ist-moderation";
 import { useBaumbookText } from "../../baumbook/i18n";
@@ -19,7 +18,7 @@ export const Navbar: React.FC = () => {
 
 	const navItems = [
 		{ label: i18n.navbar.map, path: "/map", icon: <MapIcon /> },
-		{ label: i18n.navbar.stats, path: "/stats", icon: <BarChartIcon /> },
+		// Baumbook: Statistik von Gieß den Kiez (Gießen in Berlin) ausgeblendet
 		{
 			label: i18n.navbar.profile.sidebarLabel,
 			path: "/profile",
@@ -39,9 +38,9 @@ export const Navbar: React.FC = () => {
 
 	return (
 		<nav
-			className={`shadow-gdk-hard-up lg:shadow-gdk-hard
-      pointer-events-auto flex h-auto w-full justify-center rounded-tl-3xl lg:flex-col rounded-tr-3xl bg-white lg:justify-between pt-0 
-      lg:h-full lg:w-auto  lg:rounded-br lg:rounded-tl-none lg:rounded-tr lg:px-2 lg:pt-10`}
+			// Baumbook: Herbarium-Stil (Papier, Linie statt Schatten, eckig)
+			className={`pointer-events-auto flex h-auto w-full justify-center border-t border-bb-linie-dunkel bg-bb-blatt pt-0
+      lg:h-full lg:w-auto lg:flex-col lg:justify-between lg:border-r lg:border-t-0 lg:px-2 lg:pt-10`}
 		>
 			<div
 				className={`
@@ -56,13 +55,16 @@ export const Navbar: React.FC = () => {
 							e.preventDefault();
 							setPathname(item.path);
 						}}
+						aria-current={
+							url.pathname.startsWith(item.path) ? "page" : undefined
+						}
 						className={`
-            flex h-14 w-14 flex-col items-center justify-center rounded-xl pt-1 text-sm font-medium
-            hover:bg-blue-600 hover:bg-opacity-10 lg:h-16 lg:w-16 lg:rounded lg:text-base
+            flex h-14 w-16 flex-col items-center justify-center gap-0.5 pt-1 text-xs font-medium
+            hover:text-bb-rost lg:h-16 lg:w-16 lg:text-sm
             ${
 							url.pathname.startsWith(item.path)
-								? "bg-blue-600 bg-opacity-10 text-blue-600"
-								: "text-gray-800"
+								? "border-t-2 border-bb-gruen bg-bb-papier text-bb-gruen lg:border-l-2 lg:border-t-0"
+								: "text-bb-tinte"
 						}
             `}
 					>

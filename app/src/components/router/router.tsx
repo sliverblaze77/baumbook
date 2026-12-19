@@ -1,7 +1,6 @@
 /* eslint-disable complexity */
 import React, { useEffect } from "react";
 import { useFilterStore } from "../filter/filter-store";
-import { Info } from "../info/info";
 import { LocationSearch } from "../location-search/location-search";
 import { Navbar } from "../navbar/navbar";
 import { PageNotFound } from "../page-not-found/page-not-found";
@@ -22,6 +21,7 @@ import { Titelblatt } from "../../baumbook/titelblatt";
 import { BaumFilter } from "../../baumbook/filter/baum-filter";
 import { useBaumFilterKarte } from "../../baumbook/filter/use-baum-filter-karte";
 import { Moderation } from "../../baumbook/moderation/moderation";
+import { InfoSeite } from "../../baumbook/info-seite";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -120,9 +120,10 @@ export const Router: React.FC = () => {
 			);
 		case "/about":
 			return (
-				<div className="flex h-dvh w-screen flex-col-reverse bg-white lg:flex-row">
+				// Baumbook: eigene Info-Seite im Herbarium-Stil
+				<div className="flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
 					<Navbar />
-					<Info />
+					<InfoSeite />
 				</div>
 			);
 		// Baumbook: Warteschlange für die Moderation
