@@ -27,6 +27,14 @@ cd app && npm ci && cp .env.sample .env          # VITE_SUPABASE_URL und VITE_SU
 npm run dev
 ```
 
+Datenmodell (M2) füllen, nach jedem `supabase db reset`:
+
+```sh
+SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz --stadtteil Finkenwerder
+```
+
+Datenbank-Tests: `cd api && npx supabase@2 test db`. `unique_names.test.sql` aus dem Upstream schlägt schon dort fehl (plant 1 Test, führt keinen aus).
+
 Ohne Mapbox-Token: `VITE_MAPBOX_STYLE_URL=http://localhost:5173/dev-style.json` und einen beliebigen `VITE_MAPBOX_API_KEY` setzen. Dann erscheinen die Bäume auf einfarbigem Grund.
 
 Die Supabase-CLI 3.x lehnt die übernommene `config.toml` ab (`inbucket`), deshalb `supabase@2`.
