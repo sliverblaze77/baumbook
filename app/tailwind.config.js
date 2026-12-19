@@ -5,9 +5,20 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ["IBM", "sans-serif"],
+				// Baumbook: Herbarium-Schriften
+				sans: ["Inter Variable", "IBM", "system-ui", "sans-serif"],
+				serif: ["Fraunces Variable", "Georgia", "serif"],
 			},
 			colors: {
+				// Baumbook: Herbarium-Farben
+				"bb-papier": "#f4eee2",
+				"bb-blatt": "#fbf8f1",
+				"bb-gruen": "#1f3d2b",
+				"bb-rost": "#8a3b12",
+				"bb-tinte": "#1f2a20",
+				"bb-grau": "#6b6252",
+				"bb-linie": "#d9cfbb",
+				"bb-linie-dunkel": "#b8ad97",
 				"gdk-gray": "#2C303B",
 				"gdk-light-gray": "#808080",
 				"gdk-lighter-gray": "#EFEFEF",
