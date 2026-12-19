@@ -4,9 +4,10 @@ import { useBaumbookText } from "../i18n";
 import { FaelllisteZeile, ersatzZugesagt } from "./faellliste-logik";
 
 /** F4: Hinweis im Baumblatt, wenn der Baum auf einer Fällliste steht. */
-export const FaelllisteHinweis: React.FC<{ baumid: number | null }> = ({
-	baumid,
-}) => {
+export const FaelllisteHinweis: React.FC<{
+	baumid: number | null;
+	gefaellt?: boolean;
+}> = ({ baumid, gefaellt = false }) => {
 	const t = useBaumbookText().faellliste;
 	const [zeilen, setZeilen] = useState<FaelllisteZeile[]>([]);
 
@@ -45,7 +46,7 @@ export const FaelllisteHinweis: React.FC<{ baumid: number | null }> = ({
 				id="faellliste-titel"
 				className="font-serif text-xl font-semibold text-bb-rost"
 			>
-				{t.hinweisTitel}
+				{gefaellt ? t.hinweisTitelGefaellt : t.hinweisTitel}
 			</h3>
 			{zeilen.map((z) => {
 				const ersatz = ersatzZugesagt(z);

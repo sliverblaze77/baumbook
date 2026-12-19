@@ -2,7 +2,8 @@
  * M2: importiert einen gesicherten Kataster-Stand in das Baumbook-Datenmodell.
  *
  * Ablauf: Stand anlegen → Rohzeilen paketweise einfügen → Stand übernehmen
- * (Standorte und Bäume ableiten). Wiederholbar: ein erneuter Lauf ändert nichts.
+ * (Standorte und Bäume ableiten) → mit dem vorigen Stand vergleichen (M5: verschwunden,
+ * Ersatz erkannt, Art geändert). Wiederholbar: ein erneuter Lauf ändert nichts.
  *
  * Umgebung: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  * Aufruf:
@@ -111,7 +112,22 @@ async function main(): Promise<void> {
 			if (typeof v === "number" && k !== "zeilen_im_stand") summe[k] = (summe[k] ?? 0) + v;
 		}
 	}
-	console.log(JSON.stringify({ stichtag: meta.stichtag, stadtteile: stadtteile.length, ...summe }));
+
+	// M5: erst alle Stadtteile übernehmen, dann vergleichen, damit Nachfolger an Stadtteilgrenzen gefunden werden.
+	const vergleich: Record<string, unknown> = {};
+	for (const s of stadtteile) {
+		const ergebnis = await rpc<Record<string, unknown>>("kataster_staende_vergleichen", {
+			p_snapshot_id: snapshotId,
+			p_stadtteil: s,
+		});
+		for (const [k, v] of Object.entries(ergebnis)) {
+			if (typeof v === "number") vergleich[k] = ((vergleich[k] as number) ?? 0) + v;
+			else if (k === "vergleich") vergleich[k] = v;
+		}
+	}
+	console.log(
+		JSON.stringify({ stichtag: meta.stichtag, stadtteile: stadtteile.length, ...summe, vergleich }),
+	);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

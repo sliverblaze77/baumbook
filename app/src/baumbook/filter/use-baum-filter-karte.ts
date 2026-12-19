@@ -1,5 +1,9 @@
 import { useEffect } from "react";
-import type { Expression, Map as MapboxMap } from "mapbox-gl";
+import type {
+	CircleLayerSpecification,
+	Expression,
+	Map as MapboxMap,
+} from "mapbox-gl";
 import { useMapStore } from "../../components/map/map-store";
 import { useUrlState } from "../../components/router/store";
 import { useBaumFilterStore } from "./filter-store";
@@ -7,18 +11,57 @@ import { FilterKontext, kartenAusdruck, BaumFilter } from "./filter-logik";
 
 /** Farbe für Bäume auf einer Fällliste (Konzept: orange) */
 export const FAELLLISTE_FARBE = "#d9741f";
-const FAELLLISTE_EBENE = "trees-faellliste";
 
-/** Legt orange Punkte für Bäume auf einer Fällliste über die Baumebene. */
-function faelllisteEbene(map: MapboxMap): void {
-	if (map.getLayer(FAELLLISTE_EBENE)) {
-		return;
-	}
-	map.addLayer({
-		id: FAELLLISTE_EBENE,
-		type: "circle",
-		source: "trees",
-		filter: ["in", ["get", "id"], ["literal", []]],
+type Radius = { base: number; stops: [number, number][] };
+const RADIUS: Radius = {
+	base: 1.75,
+	stops: [
+		[11, 1],
+		[22, 100],
+	],
+};
+const STRICH: Radius = {
+	base: 1.75,
+	stops: [
+		[13, 0.5],
+		[18, 2],
+	],
+};
+
+/**
+ * Punktfarben laut Konzept über der Baumebene von Gieß den Kiez:
+ * verschwunden grau und hohl, Ersatz erkannt grün mit Ring, auf Fällliste orange.
+ * Klicks gehen weiter an die Ebene „trees“ darunter.
+ */
+const EBENEN = [
+	{
+		id: "trees-ehemalig",
+		paint: {
+			"circle-pitch-alignment": "map",
+			"circle-radius": RADIUS,
+			"circle-color": "#f4eee2",
+			"circle-stroke-color": "#8a8174",
+			"circle-stroke-width": STRICH,
+		},
+	},
+	{
+		id: "trees-ersatz",
+		paint: {
+			"circle-pitch-alignment": "map",
+			"circle-radius": {
+				base: 1.75,
+				stops: [
+					[11, 2],
+					[22, 120],
+				],
+			},
+			"circle-opacity": 0,
+			"circle-stroke-color": "#1f3d2b",
+			"circle-stroke-width": STRICH,
+		},
+	},
+	{
+		id: "trees-faellliste",
 		paint: {
 			"circle-pitch-alignment": "map",
 			"circle-radius": {
@@ -38,26 +81,46 @@ function faelllisteEbene(map: MapboxMap): void {
 				],
 			},
 		},
-	});
+	},
+] as const;
+
+type EbenenId = (typeof EBENEN)[number]["id"];
+
+function ebenenAnlegen(map: MapboxMap): void {
+	for (const e of EBENEN) {
+		if (!map.getLayer(e.id)) {
+			map.addLayer({
+				id: e.id,
+				type: "circle",
+				source: "trees",
+				filter: ["==", ["get", "id"], ""],
+				paint: e.paint as CircleLayerSpecification["paint"],
+			});
+		}
+	}
 }
 
 function ausdrucke(
 	filter: BaumFilter,
 	kontext: FilterKontext,
-): { baeume: Expression | null; faellliste: Expression } {
+): { baeume: Expression | null } & Record<EbenenId, Expression> {
 	const baeume = kartenAusdruck(filter, kontext);
-	const aufListe: Expression = [
-		"in",
-		["get", "id"],
-		["literal", [...kontext.aufFaellliste]],
-	];
+	const mit = (e: Expression): Expression => (baeume ? ["all", e, baeume] : e);
+	const weg: Expression = ["==", ["get", "status"], "verschwunden"];
+	const steht: Expression = ["!=", ["get", "status"], "verschwunden"];
 	return {
 		baeume,
-		faellliste: baeume ? ["all", aufListe, baeume] : aufListe,
+		"trees-ehemalig": mit(weg),
+		"trees-ersatz": mit(["all", steht, ["==", ["get", "ersatz"], true]]),
+		"trees-faellliste": mit([
+			"all",
+			steht,
+			["in", ["get", "id"], ["literal", [...kontext.aufFaellliste]]],
+		]),
 	};
 }
 
-/** Blendet auf der Karte alle Bäume aus, die nicht zum Filter passen, färbt Fälllisten-Bäume orange und hält den URL-Hash aktuell. */
+/** Blendet auf der Karte alle Bäume aus, die nicht zum Filter passen, färbt Bäume nach Status und hält den URL-Hash aktuell. */
 export function useBaumFilterKarte(): void {
 	const map = useMapStore((s) => s.map);
 	const isMapLoaded = useMapStore((s) => s.isMapLoaded);
@@ -75,10 +138,12 @@ export function useBaumFilterKarte(): void {
 			if (!map.getLayer("trees")) {
 				return false;
 			}
-			faelllisteEbene(map);
+			ebenenAnlegen(map);
 			const a = ausdrucke(filter, kontext);
 			map.setFilter("trees", a.baeume);
-			map.setFilter(FAELLLISTE_EBENE, a.faellliste);
+			for (const e of EBENEN) {
+				map.setFilter(e.id, a[e.id]);
+			}
 			return true;
 		};
 		if (anwenden()) {
