@@ -1,6 +1,6 @@
 # Baumbook Finkenwerder
 
-Konzept: [docs/konzept.md](docs/konzept.md). Funktions-IDs (F1–F14) und Meilensteine (M0–M7) von dort in Issues, Commits und Tests verwenden.
+Konzept: [docs/konzept.md](docs/konzept.md). Betrieb: [docs/veroeffentlichung.md](docs/veroeffentlichung.md). Funktions-IDs (F1–F14) und Meilensteine (M0–M7) von dort in Issues, Commits und Tests verwenden.
 
 ## Aufbau
 

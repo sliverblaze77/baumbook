@@ -4,7 +4,7 @@ Jeder Straßenbaum in Finkenwerder bekommt eine eigene Seite. Das Baumbook siche
 
 Ziel-Adresse: https://baumbook.finkenwerder-zaehlt.de
 
-Das Konzept steht in [docs/konzept.md](docs/konzept.md).
+Das Konzept steht in [docs/konzept.md](docs/konzept.md), die Anleitung zur Veröffentlichung in [docs/veroeffentlichung.md](docs/veroeffentlichung.md).
 
 ## Stand
 
