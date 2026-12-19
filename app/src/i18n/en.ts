@@ -29,11 +29,12 @@ export const en: Content = {
 				label: "Feedback",
 			},
 			imprint: {
-				href: "https://www.technologiestiftung-berlin.de/de/impressum/",
+				// Baumbook: Rechtstexte von finkenwerder-zaehlt.de
+				href: "https://finkenwerder-zaehlt.de/impressum.html",
 				label: "Imprint",
 			},
 			privacy: {
-				href: "https://www.technologiestiftung-berlin.de/de/datenschutz/",
+				href: "https://finkenwerder-zaehlt.de/datenschutz.html",
 				label: "Privacy",
 			},
 		},
