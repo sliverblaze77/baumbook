@@ -1,0 +1,23 @@
+[
+	{
+		"liste": "2026-09-29",
+		"strasse_roh": "Finkenwerden Landscheideweg 55 u. 103",
+		"stu": 103,
+		"baumnummer": "F119-109-1",
+		"notiz": "Hausnummer 55 passt"
+	},
+	{
+		"liste": "2026-09-29",
+		"strasse_roh": "Finkenwerden Landscheideweg 55 u. 103",
+		"stu": 132,
+		"baumnummer": "F119-99-1",
+		"notiz": "Hausnummer 103 passt"
+	},
+	{
+		"liste": "2026-09-29",
+		"strasse_roh": "Neßdeich g36",
+		"stu": 154,
+		"baumnummer": "N033-102-1",
+		"notiz": "drei Linden mit 154 cm; Hausnummer ggü. 35 entscheidet"
+	}
+]
