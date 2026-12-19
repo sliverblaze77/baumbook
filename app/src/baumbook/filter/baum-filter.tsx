@@ -214,12 +214,21 @@ export const BaumFilter: React.FC = () => {
 	const t = useBaumbookText().filter;
 	const sprache = useI18nStore((s) => s.language);
 	const hideFilterView = useFilterStore((s) => s.hideFilterView);
-	const { filter, baeume, ladeBaeume, umschalten, zuruecksetzen } =
-		useBaumFilterStore();
+	const {
+		filter,
+		baeume,
+		kontext,
+		ladeBaeume,
+		ladeBeitraege,
+		umschalten,
+		setSchalter,
+		zuruecksetzen,
+	} = useBaumFilterStore();
 
 	useEffect(() => {
 		ladeBaeume();
-	}, [ladeBaeume]);
+		ladeBeitraege();
+	}, [ladeBaeume, ladeBeitraege]);
 
 	const gattungen = useMemo(
 		() => (baeume ? zaehlen(baeume, "gattung") : []),
@@ -231,8 +240,12 @@ export const BaumFilter: React.FC = () => {
 		[baeume],
 	);
 	const treffer = useMemo(
-		() => (baeume ? anzahlTreffer(baeume, filter) : null),
-		[baeume, filter],
+		() => (baeume ? anzahlTreffer(baeume, filter, kontext) : null),
+		[baeume, filter, kontext],
+	);
+	const aufFaellliste = useMemo(
+		() => (baeume ? baeume.filter((b) => b.faellliste === true).length : 0),
+		[baeume],
 	);
 
 	const aktiv = anzahlAktiv(filter) > 0;
@@ -281,6 +294,27 @@ export const BaumFilter: React.FC = () => {
 				</header>
 
 				<div className="flex flex-col gap-4 overflow-y-auto px-5 pb-4">
+					<Abschnitt titel={t.besondereTitel}>
+						<div className="flex flex-wrap gap-2">
+							<Chip
+								aktiv={filter.faellliste}
+								onClick={() => setSchalter("faellliste", !filter.faellliste)}
+							>
+								{t.faellliste} · {zahl(aufFaellliste, sprache)}
+							</Chip>
+							<Chip
+								aktiv={filter.beitraege}
+								onClick={() => setSchalter("beitraege", !filter.beitraege)}
+							>
+								{t.beitraege} · {zahl(kontext.mitBeitraegen.size, sprache)}
+							</Chip>
+						</div>
+						{aufFaellliste === 0 && (
+							<p className="text-xs italic text-bb-grau">
+								{t.faelllisteHinweis}
+							</p>
+						)}
+					</Abschnitt>
 					<ArtAuswahl gattungen={gattungen} arten={arten} />
 					<Schieberegler
 						feld="stammumfang"

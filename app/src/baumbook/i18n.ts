@@ -52,6 +52,10 @@ export interface BaumbookContent {
 		kroneTitel: string;
 		statusTitel: string;
 		status: Record<string, string>;
+		besondereTitel: string;
+		faellliste: string;
+		faelllisteHinweis: string;
+		beitraege: string;
 		undMehr: string;
 		alle: string;
 		zuruecksetzen: string;
@@ -140,6 +144,10 @@ const de: BaumbookContent = {
 		pflanzjahrTitel: "Pflanzjahr",
 		kroneTitel: "Kronendurchmesser",
 		statusTitel: "Status",
+		besondereTitel: "Besondere Bäume",
+		faellliste: "Steht auf einer Fällliste",
+		faelllisteHinweis: "Die Fälllisten der Bezirke werden noch eingelesen.",
+		beitraege: "Hat Nachrichten oder Fotos",
 		status: {
 			aktiv: "steht",
 			verschwunden: "nicht mehr im Kataster",
@@ -239,6 +247,10 @@ const en: BaumbookContent = {
 		pflanzjahrTitel: "Year planted",
 		kroneTitel: "Crown diameter",
 		statusTitel: "Status",
+		besondereTitel: "Notable trees",
+		faellliste: "On a felling list",
+		faelllisteHinweis: "The district felling lists are not imported yet.",
+		beitraege: "Has messages or photos",
 		status: {
 			aktiv: "standing",
 			verschwunden: "no longer in the register",

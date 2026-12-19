@@ -1,5 +1,5 @@
 begin;
-select plan(11);
+select plan(12);
 
 -- Testbaum, Verfasserin, zwei Meldende, Moderatorin
 insert into public.site (id, standort_key, geom) values ('00000000-0000-0000-0000-0000000000a2', 'TEST-2', ST_SetSRID(ST_MakePoint(9.86, 53.53), 4326));
@@ -47,6 +47,7 @@ reset role;
 set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true);
 select is((select count(*)::int from public.comment_public where id = 900001), 1, 'Erledigte Meldungen blenden nicht mehr aus');
+select is((select nachrichten from public.baum_beitraege where baumid = 999999998), 1, 'Filter „hat Nachrichten“ zählt nur freigegebene');
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000d1","role":"authenticated"}', true);

@@ -16,10 +16,24 @@ export interface BaumFilter {
 	pflanzjahr: Bereich;
 	krone: Bereich;
 	status: string[];
+	/** nur Bäume auf einer Fällliste (Daten ab M4) */
+	faellliste: boolean;
+	/** nur Bäume mit freigegebenen Nachrichten oder Fotos */
+	beitraege: boolean;
 }
+
+/** Daten, die nicht in trees.geojson stehen, sondern live aus der Datenbank kommen. */
+export interface FilterKontext {
+	/** Baum-IDs (baumid als Text) mit Nachrichten oder Fotos */
+	mitBeitraegen: ReadonlySet<string>;
+}
+
+export const LEERER_KONTEXT: FilterKontext = { mitBeitraegen: new Set() };
 
 /** Eigenschaften eines Baums in trees.geojson */
 export interface BaumMerkmale {
+	id?: string;
+	faellliste?: boolean;
 	gattung?: string;
 	art?: string;
 	stammumfang?: number | null;
@@ -51,6 +65,8 @@ export function leererFilter(): BaumFilter {
 		pflanzjahr: { min: GRENZEN.pflanzjahr.min, max: GRENZEN.pflanzjahr.max },
 		krone: { min: GRENZEN.krone.min, max: GRENZEN.krone.max },
 		status: [],
+		faellliste: false,
+		beitraege: false,
 	};
 }
 
@@ -70,6 +86,12 @@ export function anzahlAktiv(f: BaumFilter): number {
 		}
 	}
 	if (f.status.length) {
+		n++;
+	}
+	if (f.faellliste) {
+		n++;
+	}
+	if (f.beitraege) {
 		n++;
 	}
 	return n;
@@ -92,7 +114,17 @@ function imBereich(
 	return wert >= min && wert <= oben;
 }
 
-export function passt(b: BaumMerkmale, f: BaumFilter): boolean {
+export function passt(
+	b: BaumMerkmale,
+	f: BaumFilter,
+	k: FilterKontext = LEERER_KONTEXT,
+): boolean {
+	if (f.faellliste && b.faellliste !== true) {
+		return false;
+	}
+	if (f.beitraege && !k.mitBeitraegen.has(b.id ?? "")) {
+		return false;
+	}
 	if (f.gattungen.length || f.arten.length) {
 		const treffer =
 			f.gattungen.includes(b.gattung ?? "") || f.arten.includes(b.art ?? "");
@@ -111,8 +143,17 @@ export function passt(b: BaumMerkmale, f: BaumFilter): boolean {
 }
 
 /** Mapbox-Filterausdruck mit derselben Regel wie `passt`; null heißt: alles zeigen. */
-export function kartenAusdruck(f: BaumFilter): Expression | null {
+export function kartenAusdruck(
+	f: BaumFilter,
+	k: FilterKontext = LEERER_KONTEXT,
+): Expression | null {
 	const teile: Expression[] = [];
+	if (f.faellliste) {
+		teile.push(["==", ["get", "faellliste"], true]);
+	}
+	if (f.beitraege) {
+		teile.push(["in", ["get", "id"], ["literal", [...k.mitBeitraegen]]]);
+	}
 	if (f.gattungen.length || f.arten.length) {
 		teile.push([
 			"any",
@@ -167,6 +208,12 @@ export function filterZuHash(f: BaumFilter): string {
 	if (f.status.length) {
 		p.set("status", f.status.join(","));
 	}
+	if (f.faellliste) {
+		p.set("faellliste", "1");
+	}
+	if (f.beitraege) {
+		p.set("beitraege", "1");
+	}
 	const s = p.toString();
 	return s ? `#${s}` : "";
 }
@@ -200,6 +247,8 @@ export function hashZuFilter(hash: string): BaumFilter {
 		pflanzjahr: bereich(p.get(KURZ.pflanzjahr), "pflanzjahr"),
 		krone: bereich(p.get(KURZ.krone), "krone"),
 		status: liste(p.get("status")),
+		faellliste: p.get("faellliste") === "1",
+		beitraege: p.get("beitraege") === "1",
 	};
 }
 
@@ -225,10 +274,14 @@ export function zaehlen(
 		.sort((a, b) => b.anzahl - a.anzahl || a.wert.localeCompare(b.wert, "de"));
 }
 
-export function anzahlTreffer(baeume: BaumMerkmale[], f: BaumFilter): number {
+export function anzahlTreffer(
+	baeume: BaumMerkmale[],
+	f: BaumFilter,
+	k: FilterKontext = LEERER_KONTEXT,
+): number {
 	let n = 0;
 	for (const b of baeume) {
-		if (passt(b, f)) {
+		if (passt(b, f, k)) {
 			n++;
 		}
 	}

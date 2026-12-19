@@ -1,9 +1,12 @@
 import { create } from "zustand";
 import { useUrlState } from "../../components/router/store";
+import { supabaseClient } from "../../auth/supabase-client";
 import {
 	BaumFilter,
 	BaumMerkmale,
 	Bereich,
+	FilterKontext,
+	LEERER_KONTEXT,
 	filterZuHash,
 	hashZuFilter,
 	leererFilter,
@@ -15,7 +18,10 @@ export const BAEUME_URL: string =
 interface BaumFilterState {
 	filter: BaumFilter;
 	baeume: BaumMerkmale[] | null;
+	kontext: FilterKontext;
 	ladeBaeume: () => Promise<void>;
+	ladeBeitraege: () => Promise<void>;
+	setSchalter: (feld: "faellliste" | "beitraege", an: boolean) => void;
 	umschalten: (feld: "gattungen" | "arten" | "status", wert: string) => void;
 	setBereich: (
 		feld: "stammumfang" | "pflanzjahr" | "krone",
@@ -42,6 +48,24 @@ function hashSetzen(filter: BaumFilter): void {
 export const useBaumFilterStore = create<BaumFilterState>()((set, get) => ({
 	filter: hashZuFilter(window.location.hash),
 	baeume: null,
+	kontext: LEERER_KONTEXT,
+
+	ladeBeitraege: async () => {
+		const { data, error } = await supabaseClient
+			.from("baum_beitraege")
+			.select("baumid");
+		if (error || !data) {
+			return;
+		}
+		const ids = new Set(data.map((z: { baumid: number }) => String(z.baumid)));
+		set({ kontext: { mitBeitraegen: ids } });
+	},
+
+	setSchalter: (feld, an) => {
+		const filter = { ...get().filter, [feld]: an };
+		set({ filter });
+		hashSetzen(filter);
+	},
 
 	ladeBaeume: () => {
 		ladevorgang ??= fetch(BAEUME_URL)
