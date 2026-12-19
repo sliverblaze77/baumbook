@@ -6,7 +6,9 @@
  *
  * Umgebung: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  * Aufruf:
- *   node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz [--stadtteil Finkenwerder]
+ *   node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/hamburg.geojson.gz [--stadtteil Finkenwerder]
+ *
+ * Ohne --stadtteil werden Standorte und Bäume für alle Stadtteile abgeleitet.
  */
 import { readFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
@@ -49,6 +51,16 @@ export function chunks<T>(items: T[], size: number): T[][] {
 	return out;
 }
 
+/** Alle Stadtteile eines Stands, '' für Bäume ohne Stadtteil. */
+export function stadtteileIn(features: unknown[]): string[] {
+	const namen = new Set<string>();
+	for (const f of features) {
+		const p = (f as { properties?: { stadtteil?: string } }).properties;
+		namen.add(p?.stadtteil ?? "");
+	}
+	return [...namen].sort();
+}
+
 async function main(): Promise<void> {
 	const file = process.argv[2];
 	if (!file?.endsWith(".geojson.gz")) throw new Error("Pfad zu <gebiet>.geojson.gz fehlt");
@@ -87,11 +99,19 @@ async function main(): Promise<void> {
 	}
 	console.error(`  ${eingefuegt} neue Rohzeilen`);
 
-	const ergebnis = await rpc<Record<string, unknown>>("kataster_stand_uebernehmen", {
-		p_snapshot_id: snapshotId,
-		p_stadtteil: stadtteil,
-	});
-	console.log(JSON.stringify(ergebnis));
+	// Je Stadtteil übernehmen: ein Aufruf für ganz Hamburg würde die Zeitgrenze der API reißen.
+	const stadtteile = stadtteil ? [stadtteil] : stadtteileIn(fc.features);
+	const summe: Record<string, number> = {};
+	for (const s of stadtteile) {
+		const ergebnis = await rpc<Record<string, unknown>>("kataster_stand_uebernehmen", {
+			p_snapshot_id: snapshotId,
+			p_stadtteil: s,
+		});
+		for (const [k, v] of Object.entries(ergebnis)) {
+			if (typeof v === "number" && k !== "zeilen_im_stand") summe[k] = (summe[k] ?? 0) + v;
+		}
+	}
+	console.log(JSON.stringify({ stichtag: meta.stichtag, stadtteile: stadtteile.length, ...summe }));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

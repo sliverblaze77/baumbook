@@ -194,6 +194,9 @@ END;
 $$;
 
 -- Schritt 3: Stand abschließen und Standorte und Bäume daraus ableiten.
+-- p_stadtteil begrenzt die Ableitung auf einen Stadtteil ('' = Bäume ohne Stadtteil).
+-- Für ganz Hamburg ruft der Harvester die Funktion je Stadtteil auf, damit kein
+-- Aufruf die Zeitgrenze der API überschreitet.
 -- Bäume des Stands werden angelegt oder aktualisiert. Den Vergleich zweier Stände
 -- (verschwunden, Ersatz erkannt) übernimmt M5.
 CREATE OR REPLACE FUNCTION public.kataster_stand_uebernehmen(p_snapshot_id bigint, p_stadtteil text DEFAULT NULL)
@@ -226,7 +229,11 @@ BEGIN
 	SELECT v.*, COALESCE(standort_key(v.baumnummer), 'baumid:' || v.baumid) AS skey
 	FROM kataster_tree_version v
 	WHERE v.snapshot_id = p_snapshot_id
-		AND (p_stadtteil IS NULL OR v.stadtteil = p_stadtteil);
+		AND (
+			p_stadtteil IS NULL
+			OR v.stadtteil = p_stadtteil
+			OR (p_stadtteil = '' AND v.stadtteil IS NULL)
+		);
 
 	-- Ein Standort je Schlüssel, Lage des ersten Baums. Bäume ohne verwertbare
 	-- Baumnummer bekommen einen eigenen Standort mit Schlüssel 'baumid:<baumid>'.

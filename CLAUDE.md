@@ -30,8 +30,10 @@ npm run dev
 Datenmodell (M2) füllen, nach jedem `supabase db reset`:
 
 ```sh
-SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz --stadtteil Finkenwerder
+SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/hamburg.geojson.gz
 ```
+
+Das importiert alle 229.876 Bäume Hamburgs (rund 45 Sekunden), damit das Baumbook später auf ganz Hamburg wachsen kann. Die Oberfläche zeigt im Piloten nur Finkenwerder. Mit `--stadtteil Finkenwerder` werden nur dort Standorte und Bäume abgeleitet.
 
 Datenbank-Tests: `cd api && npx supabase@2 test db`. `unique_names.test.sql` aus dem Upstream schlägt schon dort fehl (plant 1 Test, führt keinen aus).
 
