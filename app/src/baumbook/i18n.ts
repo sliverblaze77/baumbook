@@ -64,6 +64,60 @@ export interface BaumbookContent {
 		von: string;
 		bis: string;
 	};
+	faellliste: {
+		nav: string;
+		hinweisTitel: string;
+		liste: string;
+		grund: string;
+		ersatz: string;
+		ersatzJa: string;
+		ersatzNein: string;
+		ersatzUnbekannt: string;
+		zuordnung: string;
+		qualitaet: Record<string, string>;
+		qualitaetErklaerung: Record<string, string>;
+		titel: string;
+		untertitel: string;
+		quelle: string;
+		tabEintraege: string;
+		tabBilanz: string;
+		stadtteil: string;
+		alleStadtteile: string;
+		nurOffene: string;
+		laden: string;
+		leer: string;
+		strasse: string;
+		baumart: string;
+		stu: string;
+		baum: string;
+		moeglicherBaum: string;
+		baeume: (n: number) => string;
+		kandidaten: (n: number) => string;
+		abweichung: (cm: number) => string;
+		bilanzErklaerung: string;
+		spalten: {
+			bezirk: string;
+			stadtteil: string;
+			strasse: string;
+			faellungen: string;
+			ersatzZugesagt: string;
+			altbaumSteht: string;
+			gefaellt: string;
+			ersatzErkannt: string;
+			differenz: string;
+			listen: string;
+		};
+		summe: string;
+		csv: string;
+		pruefen: string;
+		bestaetigen: string;
+		zuordnen: string;
+		keinBaum: string;
+		baumnummer: string;
+		notiz: string;
+		pruefFehler: string;
+		geprueft: string;
+	};
 	moderation: {
 		nav: string;
 		titel: string;
@@ -146,7 +200,7 @@ const de: BaumbookContent = {
 		statusTitel: "Status",
 		besondereTitel: "Besondere Bäume",
 		faellliste: "Steht auf einer Fällliste",
-		faelllisteHinweis: "Die Fälllisten der Bezirke werden noch eingelesen.",
+		faelllisteHinweis: "Zurzeit steht keiner dieser Bäume auf einer Fällliste.",
 		beitraege: "Hat Nachrichten oder Fotos",
 		status: {
 			aktiv: "steht",
@@ -161,6 +215,77 @@ const de: BaumbookContent = {
 		schliessen: "Filter schließen",
 		von: "von",
 		bis: "bis",
+	},
+	faellliste: {
+		nav: "Fällliste",
+		hinweisTitel: "Steht auf einer Fällliste",
+		liste: "Liste",
+		grund: "Fällgrund",
+		ersatz: "Ersatzpflanzung",
+		ersatzJa: "zugesagt",
+		ersatzNein: "nicht zugesagt",
+		ersatzUnbekannt: "keine Angabe",
+		zuordnung: "Zuordnung",
+		qualitaet: {
+			eindeutig: "eindeutig",
+			wahrscheinlich: "wahrscheinlich",
+			mehrdeutig: "mehrdeutig",
+			nur_strasse: "nur Straße",
+			kein_treffer: "kein Treffer",
+			manuell: "geprüft",
+		},
+		qualitaetErklaerung: {
+			eindeutig: "Straße, Art und Stammumfang passen zu genau diesem Baum.",
+			wahrscheinlich:
+				"Passt am besten, aber mit größerer Abweichung im Stammumfang.",
+			mehrdeutig: "Mehrere Bäume passen gleich gut.",
+			nur_strasse: "Die Liste nennt nur eine Spanne für mehrere Bäume.",
+			kein_treffer: "Kein passender Baum im Kataster.",
+			manuell: "Von der Redaktion geprüft.",
+		},
+		titel: "Fällliste",
+		untertitel:
+			"Angekündigte Fällungen von Straßenbäumen im Bezirk Hamburg-Mitte und ihre Zuordnung zum Kataster.",
+		quelle: "Quelle: Fälllisten des Bezirksamts Hamburg-Mitte",
+		tabEintraege: "Einträge",
+		tabBilanz: "Bilanz",
+		stadtteil: "Stadtteil",
+		alleStadtteile: "alle Stadtteile",
+		nurOffene: "nur ungeklärte Zuordnungen",
+		laden: "Liste wird geladen …",
+		leer: "Keine Einträge.",
+		strasse: "Straße",
+		baumart: "Baumart",
+		stu: "Stammumfang",
+		baum: "Baum",
+		moeglicherBaum: "möglicher Baum",
+		baeume: (n) => (n === 1 ? "1 Baum" : `${n} Bäume`),
+		kandidaten: (n) => (n === 1 ? "1 Kandidat" : `${n} Kandidaten`),
+		abweichung: (cm) => `${cm} cm Abweichung`,
+		bilanzErklaerung:
+			"Gefällt und Ersatz erkannt füllen sich mit dem nächsten Jahresstand des Katasters (Anfang 2027).",
+		spalten: {
+			bezirk: "Bezirk",
+			stadtteil: "Stadtteil",
+			strasse: "Straße",
+			faellungen: "Fällungen",
+			ersatzZugesagt: "Ersatz zugesagt",
+			altbaumSteht: "Altbaum steht",
+			gefaellt: "Gefällt",
+			ersatzErkannt: "Ersatz erkannt",
+			differenz: "Differenz",
+			listen: "Listen",
+		},
+		summe: "Summe",
+		csv: "Als CSV herunterladen",
+		pruefen: "Prüfen",
+		bestaetigen: "Bestätigen",
+		zuordnen: "Zuordnen",
+		keinBaum: "Kein Baum",
+		baumnummer: "Baumnummer",
+		notiz: "Notiz (optional)",
+		pruefFehler: "Konnte nicht gespeichert werden. Stimmt die Baumnummer?",
+		geprueft: "geprüft",
 	},
 	moderation: {
 		nav: "Prüfen",
@@ -249,7 +374,7 @@ const en: BaumbookContent = {
 		statusTitel: "Status",
 		besondereTitel: "Notable trees",
 		faellliste: "On a felling list",
-		faelllisteHinweis: "The district felling lists are not imported yet.",
+		faelllisteHinweis: "None of these trees is on a felling list right now.",
 		beitraege: "Has messages or photos",
 		status: {
 			aktiv: "standing",
@@ -264,6 +389,76 @@ const en: BaumbookContent = {
 		schliessen: "Close filter",
 		von: "from",
 		bis: "to",
+	},
+	faellliste: {
+		nav: "Felling list",
+		hinweisTitel: "On a felling list",
+		liste: "List",
+		grund: "Reason",
+		ersatz: "Replacement",
+		ersatzJa: "promised",
+		ersatzNein: "not promised",
+		ersatzUnbekannt: "not stated",
+		zuordnung: "Match",
+		qualitaet: {
+			eindeutig: "certain",
+			wahrscheinlich: "likely",
+			mehrdeutig: "ambiguous",
+			nur_strasse: "street only",
+			kein_treffer: "no match",
+			manuell: "reviewed",
+		},
+		qualitaetErklaerung: {
+			eindeutig: "Street, species and girth match exactly this tree.",
+			wahrscheinlich: "Best match, but with a larger difference in girth.",
+			mehrdeutig: "Several trees match equally well.",
+			nur_strasse: "The list only gives a range for several trees.",
+			kein_treffer: "No matching tree in the register.",
+			manuell: "Reviewed by the editors.",
+		},
+		titel: "Felling list",
+		untertitel:
+			"Announced fellings of street trees in the Hamburg-Mitte district and how they match the register.",
+		quelle: "Source: felling lists of the Hamburg-Mitte district office",
+		tabEintraege: "Entries",
+		tabBilanz: "Balance",
+		stadtteil: "Quarter",
+		alleStadtteile: "all quarters",
+		nurOffene: "only unresolved matches",
+		laden: "Loading the list …",
+		leer: "No entries.",
+		strasse: "Street",
+		baumart: "Species",
+		stu: "Girth",
+		baum: "Tree",
+		moeglicherBaum: "possible tree",
+		baeume: (n) => (n === 1 ? "1 tree" : `${n} trees`),
+		kandidaten: (n) => (n === 1 ? "1 candidate" : `${n} candidates`),
+		abweichung: (cm) => `${cm} cm off`,
+		bilanzErklaerung:
+			"Felled and replacement found fill in with the next register update (early 2027).",
+		spalten: {
+			bezirk: "District",
+			stadtteil: "Quarter",
+			strasse: "Street",
+			faellungen: "Fellings",
+			ersatzZugesagt: "Replacement promised",
+			altbaumSteht: "Old tree standing",
+			gefaellt: "Felled",
+			ersatzErkannt: "Replacement found",
+			differenz: "Difference",
+			listen: "Lists",
+		},
+		summe: "Total",
+		csv: "Download as CSV",
+		pruefen: "Review",
+		bestaetigen: "Confirm",
+		zuordnen: "Assign",
+		keinBaum: "No tree",
+		baumnummer: "Tree number",
+		notiz: "Note (optional)",
+		pruefFehler: "Could not be saved. Is the tree number correct?",
+		geprueft: "reviewed",
 	},
 	moderation: {
 		nav: "Review",

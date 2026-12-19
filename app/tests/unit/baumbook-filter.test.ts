@@ -110,11 +110,14 @@ describe("F2 Filter", () => {
 
 	it("Fällliste und Beiträge: Schalter mit Kontext aus der Datenbank, im Hash teilbar", () => {
 		const mitId: BaumMerkmale[] = [
-			{ id: "1", gattung: "Linde", faellliste: true },
+			{ id: "1", gattung: "Linde" },
 			{ id: "2", gattung: "Linde" },
-			{ id: "3", gattung: "Esche", faellliste: true },
+			{ id: "3", gattung: "Esche" },
 		];
-		const kontext = { mitBeitraegen: new Set(["2", "3"]) };
+		const kontext = {
+			mitBeitraegen: new Set(["2", "3"]),
+			aufFaellliste: new Set(["1", "3"]),
+		};
 		const f = { ...leererFilter(), faellliste: true, beitraege: true };
 		expect(mitId.filter((b) => passt(b, f, kontext)).map((b) => b.id)).toEqual([
 			"3",
@@ -125,8 +128,8 @@ describe("F2 Filter", () => {
 		expect(anzahlAktiv(f)).toBe(2);
 		expect(filterZuHash(f)).toBe("#faellliste=1&beitraege=1");
 		expect(hashZuFilter("#faellliste=1&beitraege=1")).toEqual(f);
-		expect(JSON.stringify(kartenAusdruck(f, kontext))).toContain(
-			'["literal",["2","3"]]',
-		);
+		const ausdruck = JSON.stringify(kartenAusdruck(f, kontext));
+		expect(ausdruck).toContain('["literal",["2","3"]]');
+		expect(ausdruck).toContain('["literal",["1","3"]]');
 	});
 });

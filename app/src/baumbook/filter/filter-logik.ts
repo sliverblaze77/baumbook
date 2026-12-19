@@ -16,7 +16,7 @@ export interface BaumFilter {
 	pflanzjahr: Bereich;
 	krone: Bereich;
 	status: string[];
-	/** nur Bäume auf einer Fällliste (Daten ab M4) */
+	/** nur Bäume auf einer Fällliste */
 	faellliste: boolean;
 	/** nur Bäume mit freigegebenen Nachrichten oder Fotos */
 	beitraege: boolean;
@@ -26,14 +26,18 @@ export interface BaumFilter {
 export interface FilterKontext {
 	/** Baum-IDs (baumid als Text) mit Nachrichten oder Fotos */
 	mitBeitraegen: ReadonlySet<string>;
+	/** Baum-IDs mit gültiger Zuordnung zu einer Fällliste (F4) */
+	aufFaellliste: ReadonlySet<string>;
 }
 
-export const LEERER_KONTEXT: FilterKontext = { mitBeitraegen: new Set() };
+export const LEERER_KONTEXT: FilterKontext = {
+	mitBeitraegen: new Set(),
+	aufFaellliste: new Set(),
+};
 
 /** Eigenschaften eines Baums in trees.geojson */
 export interface BaumMerkmale {
 	id?: string;
-	faellliste?: boolean;
 	gattung?: string;
 	art?: string;
 	stammumfang?: number | null;
@@ -119,7 +123,7 @@ export function passt(
 	f: BaumFilter,
 	k: FilterKontext = LEERER_KONTEXT,
 ): boolean {
-	if (f.faellliste && b.faellliste !== true) {
+	if (f.faellliste && !k.aufFaellliste.has(b.id ?? "")) {
 		return false;
 	}
 	if (f.beitraege && !k.mitBeitraegen.has(b.id ?? "")) {
@@ -149,7 +153,7 @@ export function kartenAusdruck(
 ): Expression | null {
 	const teile: Expression[] = [];
 	if (f.faellliste) {
-		teile.push(["==", ["get", "faellliste"], true]);
+		teile.push(["in", ["get", "id"], ["literal", [...k.aufFaellliste]]]);
 	}
 	if (f.beitraege) {
 		teile.push(["in", ["get", "id"], ["literal", [...k.mitBeitraegen]]]);

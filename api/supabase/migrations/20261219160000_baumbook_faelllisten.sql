@@ -51,6 +51,8 @@ CREATE TABLE public.felling_match (
 	UNIQUE (entry_id, position)
 );
 CREATE INDEX felling_match_tree_idx ON public.felling_match (tree_id);
+-- für „Ersatz erkannt“ in faellliste_zeilen
+CREATE INDEX IF NOT EXISTS tree_vorgaenger_idx ON public.tree (vorgaenger_id);
 
 ALTER TABLE public.felling_list ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.felling_list_entry ENABLE ROW LEVEL SECURITY;

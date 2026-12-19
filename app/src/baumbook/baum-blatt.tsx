@@ -8,6 +8,7 @@ import { useBaumSeite } from "./use-baum-seite";
 import { blattLink, formatStichtag, formatZahl } from "./format";
 import { Nachrichten } from "./nachrichten";
 import { BaumSeite } from "./types";
+import { FaelllisteHinweis } from "./faellliste/faellliste-hinweis";
 import { useMapStore } from "../components/map/map-store";
 import { useMapConstants } from "../components/map/hooks/use-map-constants";
 
@@ -160,6 +161,8 @@ export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
 					</div>
 				</div>
 			</header>
+
+			<FaelllisteHinweis baumid={baum.baumid} />
 
 			<section aria-labelledby="masse-titel">
 				<h3 id="masse-titel" className="mb-1 font-serif text-xl font-semibold">

@@ -3,7 +3,9 @@ import { supabaseClient } from "../../auth/supabase-client";
 import { useAuthStore } from "../../auth/auth-store";
 
 /** null: wird noch geprüft. Die Datenbank entscheidet über die Rolle (Tabelle user_role). */
-export function useIstModeration(): boolean | null {
+function useRolle(
+	pruefung: "ist_moderation" | "ist_redaktion",
+): boolean | null {
 	const isLoggedIn = useAuthStore((s) => s.isLoggedIn());
 	const [ist, setIst] = useState<boolean | null>(null);
 
@@ -14,7 +16,7 @@ export function useIstModeration(): boolean | null {
 		}
 		let aktuell = true;
 		setIst(null);
-		supabaseClient.rpc("ist_moderation").then(({ data, error }) => {
+		supabaseClient.rpc(pruefung).then(({ data, error }) => {
 			if (aktuell) {
 				setIst(!error && data === true);
 			}
@@ -22,7 +24,16 @@ export function useIstModeration(): boolean | null {
 		return () => {
 			aktuell = false;
 		};
-	}, [isLoggedIn]);
+	}, [isLoggedIn, pruefung]);
 
 	return ist;
+}
+
+export function useIstModeration(): boolean | null {
+	return useRolle("ist_moderation");
+}
+
+/** Redaktion: prüft Fälllisten-Zuordnungen (M4) */
+export function useIstRedaktion(): boolean | null {
+	return useRolle("ist_redaktion");
 }

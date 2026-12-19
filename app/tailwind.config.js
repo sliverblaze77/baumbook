@@ -15,6 +15,7 @@ export default {
 				"bb-blatt": "#fbf8f1",
 				"bb-gruen": "#1f3d2b",
 				"bb-rost": "#8a3b12",
+				"bb-orange": "#d9741f",
 				"bb-tinte": "#1f2a20",
 				"bb-grau": "#6b6252",
 				"bb-linie": "#d9cfbb",
