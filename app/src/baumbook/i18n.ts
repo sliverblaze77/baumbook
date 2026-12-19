@@ -35,6 +35,55 @@ export interface BaumbookContent {
 		tageslimit: string;
 		loeschen: string;
 		ohneName: string;
+		gesperrt: string;
+		melden: string;
+		gemeldet: string;
+	};
+	filter: {
+		titel: string;
+		ergebnis: (treffer: string, gesamt: string) => string;
+		artTitel: string;
+		suche: string;
+		keineTreffer: string;
+		gattung: string;
+		art: string;
+		stammumfangTitel: string;
+		pflanzjahrTitel: string;
+		kroneTitel: string;
+		statusTitel: string;
+		status: Record<string, string>;
+		besondereTitel: string;
+		faellliste: string;
+		faelllisteHinweis: string;
+		beitraege: string;
+		undMehr: string;
+		alle: string;
+		zuruecksetzen: string;
+		zeigen: string;
+		schliessen: string;
+		von: string;
+		bis: string;
+	};
+	moderation: {
+		nav: string;
+		titel: string;
+		untertitel: string;
+		keinZugang: string;
+		leer: string;
+		laden: string;
+		meldungen: (n: number) => string;
+		inPruefung: string;
+		freigeben: string;
+		ablehnen: string;
+		sperren: string;
+		sperrenBestaetigen: string;
+		grund: string;
+		fehler: string;
+		protokollTitel: string;
+		protokollLeer: string;
+		aktion: Record<string, string>;
+		durch: string;
+		zumBaum: string;
 	};
 }
 
@@ -79,6 +128,65 @@ const de: BaumbookContent = {
 			"Für heute hast Du genug Nachrichten gepinnt. Morgen geht es weiter.",
 		loeschen: "Nachricht löschen",
 		ohneName: "Nachbar:in",
+		gesperrt: "Dein Konto ist für Nachrichten gesperrt.",
+		melden: "Melden",
+		gemeldet: "Gemeldet. Danke, wir sehen es uns an.",
+	},
+	filter: {
+		titel: "Bäume filtern",
+		ergebnis: (treffer, gesamt) => `${treffer} von ${gesamt} Bäumen`,
+		artTitel: "Gattung und Art",
+		suche: "Gattung oder Art suchen",
+		keineTreffer: "Keine passende Gattung oder Art",
+		gattung: "Gattung",
+		art: "Art",
+		stammumfangTitel: "Stammumfang",
+		pflanzjahrTitel: "Pflanzjahr",
+		kroneTitel: "Kronendurchmesser",
+		statusTitel: "Status",
+		besondereTitel: "Besondere Bäume",
+		faellliste: "Steht auf einer Fällliste",
+		faelllisteHinweis: "Die Fälllisten der Bezirke werden noch eingelesen.",
+		beitraege: "Hat Nachrichten oder Fotos",
+		status: {
+			aktiv: "steht",
+			verschwunden: "nicht mehr im Kataster",
+			gemeldet_gefaellt: "als gefällt gemeldet",
+			unbestaetigt: "unbestätigt",
+		},
+		undMehr: "und mehr",
+		alle: "alle",
+		zuruecksetzen: "Zurücksetzen",
+		zeigen: "Karte zeigen",
+		schliessen: "Filter schließen",
+		von: "von",
+		bis: "bis",
+	},
+	moderation: {
+		nav: "Prüfen",
+		titel: "Nachrichten prüfen",
+		untertitel:
+			"Neue und gemeldete Nachrichten, älteste zuerst. Ziel: innerhalb von 48 Stunden.",
+		keinZugang: "Diese Seite ist nur für die Moderation.",
+		leer: "Nichts zu prüfen. Alle Nachrichten sind entschieden.",
+		laden: "Warteschlange wird geladen …",
+		meldungen: (n) => (n === 1 ? "1 Meldung" : `${n} Meldungen`),
+		inPruefung: "neu",
+		freigeben: "Freigeben",
+		ablehnen: "Ablehnen",
+		sperren: "Sperren",
+		sperrenBestaetigen: "Ablehnen und Konto sperren",
+		grund: "Grund (optional, steht im Protokoll)",
+		fehler: "Die Entscheidung konnte nicht gespeichert werden.",
+		protokollTitel: "Protokoll",
+		protokollLeer: "Noch keine Entscheidungen.",
+		aktion: {
+			freigeben: "freigegeben",
+			ablehnen: "abgelehnt",
+			sperren: "abgelehnt und gesperrt",
+		},
+		durch: "durch",
+		zumBaum: "Zum Baumblatt",
 	},
 };
 
@@ -123,6 +231,65 @@ const en: BaumbookContent = {
 			"You have pinned enough messages for today. Try again tomorrow.",
 		loeschen: "Delete message",
 		ohneName: "Neighbour",
+		gesperrt: "Your account is blocked from posting messages.",
+		melden: "Report",
+		gemeldet: "Reported. Thanks, we will take a look.",
+	},
+	filter: {
+		titel: "Filter trees",
+		ergebnis: (treffer, gesamt) => `${treffer} of ${gesamt} trees`,
+		artTitel: "Genus and species",
+		suche: "Search genus or species",
+		keineTreffer: "No matching genus or species",
+		gattung: "Genus",
+		art: "Species",
+		stammumfangTitel: "Trunk girth",
+		pflanzjahrTitel: "Year planted",
+		kroneTitel: "Crown diameter",
+		statusTitel: "Status",
+		besondereTitel: "Notable trees",
+		faellliste: "On a felling list",
+		faelllisteHinweis: "The district felling lists are not imported yet.",
+		beitraege: "Has messages or photos",
+		status: {
+			aktiv: "standing",
+			verschwunden: "no longer in the register",
+			gemeldet_gefaellt: "reported as felled",
+			unbestaetigt: "unconfirmed",
+		},
+		undMehr: "or more",
+		alle: "all",
+		zuruecksetzen: "Reset",
+		zeigen: "Show map",
+		schliessen: "Close filter",
+		von: "from",
+		bis: "to",
+	},
+	moderation: {
+		nav: "Review",
+		titel: "Review messages",
+		untertitel:
+			"New and reported messages, oldest first. Target: within 48 hours.",
+		keinZugang: "This page is for moderators only.",
+		leer: "Nothing to review. All messages are decided.",
+		laden: "Loading the queue …",
+		meldungen: (n) => (n === 1 ? "1 report" : `${n} reports`),
+		inPruefung: "new",
+		freigeben: "Approve",
+		ablehnen: "Reject",
+		sperren: "Block",
+		sperrenBestaetigen: "Reject and block account",
+		grund: "Reason (optional, goes into the log)",
+		fehler: "The decision could not be saved.",
+		protokollTitel: "Log",
+		protokollLeer: "No decisions yet.",
+		aktion: {
+			freigeben: "approved",
+			ablehnen: "rejected",
+			sperren: "rejected and blocked",
+		},
+		durch: "by",
+		zumBaum: "Open tree sheet",
 	},
 };
 

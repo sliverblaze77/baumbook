@@ -53,7 +53,11 @@ export const Nachrichten: React.FC<{ treeId: string }> = ({ treeId }) => {
 			.insert({ tree_id: treeId, text: sauber });
 		setSendet(false);
 		if (error) {
-			setMeldung(error.code === "P0429" ? t.tageslimit : t.fehler);
+			const texte: Record<string, string> = {
+				P0429: t.tageslimit,
+				P0403: t.gesperrt,
+			};
+			setMeldung(texte[error.code] ?? t.fehler);
 			return;
 		}
 		setText("");
@@ -68,6 +72,17 @@ export const Nachrichten: React.FC<{ treeId: string }> = ({ treeId }) => {
 			.eq("id", id);
 		if (!error) {
 			laden();
+		}
+	};
+
+	const [gemeldet, setGemeldet] = useState<number[]>([]);
+	const melden = async (id: number) => {
+		const { error } = await supabaseClient
+			.from("report")
+			.insert({ comment_id: id });
+		// 23505: schon gemeldet, das zählt ebenfalls als erledigt
+		if (!error || error.code === "23505") {
+			setGemeldet((g) => [...g, id]);
 		}
 	};
 
@@ -120,6 +135,19 @@ export const Nachrichten: React.FC<{ treeId: string }> = ({ treeId }) => {
 								{n.mod_status === "pruefung" && (
 									<span className="italic">({t.inPruefung})</span>
 								)}
+								{isLoggedIn &&
+									!n.ist_eigene &&
+									(gemeldet.includes(n.id) ? (
+										<span className="ml-auto italic">{t.gemeldet}</span>
+									) : (
+										<button
+											type="button"
+											onClick={() => melden(n.id)}
+											className="ml-auto underline hover:text-bb-rost"
+										>
+											{t.melden}
+										</button>
+									))}
 								{n.ist_eigene && (
 									<button
 										type="button"

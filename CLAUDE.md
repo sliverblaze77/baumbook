@@ -36,6 +36,11 @@ SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types h
 
 Das importiert alle 229.876 Bäume Hamburgs (rund 45 Sekunden), damit das Baumbook später auf ganz Hamburg wachsen kann. Die Oberfläche zeigt im Piloten nur Finkenwerder. Mit `--stadtteil Finkenwerder` werden nur dort Standorte und Bäume abgeleitet.
 
+Moderation (F14): Rollen stehen in `user_role`, nicht in `profiles`. Moderator:in anlegen:
+`insert into public.user_role (user_id, rolle) values ('<uuid>', 'moderation');` Die Seite `/moderation` erscheint dann im Menü.
+
+Filter (F2) stehen im URL-Hash, z. B. `/map#gattung=Linde&stu=150-400`. Logik in `app/src/baumbook/filter/filter-logik.ts`.
+
 Datenbank-Tests: `cd api && npx supabase@2 test db`. `unique_names.test.sql` aus dem Upstream schlägt schon dort fehl (plant 1 Test, führt keinen aus).
 
 Ohne Mapbox-Token: `VITE_MAPBOX_STYLE_URL=http://localhost:5173/dev-style.json` und einen beliebigen `VITE_MAPBOX_API_KEY` setzen. Dann erscheinen die Bäume auf einfarbigem Grund.
