@@ -1,0 +1,9 @@
+{
+	"stichtag": "2026-01-01",
+	"abgerufen_am": "2026-12-19T17:59:25.055Z",
+	"quelle_url": "https://api.hamburg.de/datasets/v1/strassenbaumkataster/collections/strassenbaumkataster_hh/items",
+	"filter": null,
+	"anzahl": 229876,
+	"datei": "hamburg.geojson.gz",
+	"sha256_ungepackt": "af78dde5c232c173ce77e65a833eb4e428d1cc4abd881bd430c0a4352e481e08"
+}

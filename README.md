@@ -5,3 +5,10 @@ Jeder Straßenbaum in Finkenwerder bekommt eine eigene Seite. Das Baumbook siche
 Ziel-Adresse: https://baumbook.finkenwerder-zaehlt.de
 
 Das Konzept steht in [docs/konzept.md](docs/konzept.md).
+
+## Stand
+
+- **M0 – Daten gesichert:** Kataster-Stand 1.1.2026 für ganz Hamburg (229.876 Bäume) und Finkenwerder (1.609) in `data/snapshots/2026-01-01/`.
+- **M1 – Grundgerüst:** Gieß den Kiez übernommen und auf Finkenwerder umgestellt. Lokale Anleitung in [CLAUDE.md](CLAUDE.md).
+
+Gieß den Kiez stammt von der Technologiestiftung Berlin / CityLAB (MIT-Lizenz), siehe [UPSTREAM.md](UPSTREAM.md).

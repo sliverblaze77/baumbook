@@ -1,0 +1,11 @@
+{
+	"stichtag": "2026-01-01",
+	"abgerufen_am": "2026-12-19T17:59:23.690Z",
+	"quelle_url": "https://api.hamburg.de/datasets/v1/strassenbaumkataster/collections/strassenbaumkataster_hh/items",
+	"filter": {
+		"stadtteil": "Finkenwerder"
+	},
+	"anzahl": 1609,
+	"datei": "finkenwerder.geojson.gz",
+	"sha256_ungepackt": "0913544e6286fd780c80a2314b54a8f43ee3dd4a50911fef9d84eef65b548e10"
+}
