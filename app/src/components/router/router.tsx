@@ -1,6 +1,5 @@
 /* eslint-disable complexity */
 import React, { useEffect } from "react";
-import { Filter } from "../filter/filter";
 import { useFilterStore } from "../filter/filter-store";
 import { Info } from "../info/info";
 import { LocationSearch } from "../location-search/location-search";
@@ -19,6 +18,10 @@ import { BaumBlatt } from "../../baumbook/baum-blatt";
 import { BaumAdresse } from "../../baumbook/baum-adresse";
 import { baumnummerAusPfad } from "../../baumbook/format";
 import { Titelblatt } from "../../baumbook/titelblatt";
+// Baumbook: Filter nach Gattung, Art, Maßen und Status (F2), Moderation (F14)
+import { BaumFilter } from "../../baumbook/filter/baum-filter";
+import { useBaumFilterKarte } from "../../baumbook/filter/use-baum-filter-karte";
+import { Moderation } from "../../baumbook/moderation/moderation";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -28,6 +31,7 @@ export const Router: React.FC = () => {
 	const setPathname = useUrlState((state) => state.setPathname);
 	const treeId = url.searchParams.get("treeId");
 	useLocationEventListener();
+	useBaumFilterKarte(); // Baumbook
 
 	const { isMapLoaded } = useMapStore();
 
@@ -66,7 +70,7 @@ export const Router: React.FC = () => {
 								treeId ? "hidden" : "block sm:hidden max-h-[calc(100svh-150px)]"
 							}
 						>
-							{isFilterViewVisible && <Filter />}
+							{isFilterViewVisible && <BaumFilter />}
 						</div>
 						<Navbar />
 					</div>
@@ -87,7 +91,7 @@ export const Router: React.FC = () => {
 								<div
 									className={`${treeId ? "hidden lg:flex" : "hidden sm:flex"}`}
 								>
-									{isFilterViewVisible && <Filter />}
+									{isFilterViewVisible && <BaumFilter />}
 								</div>
 							</div>
 						</div>
@@ -119,6 +123,14 @@ export const Router: React.FC = () => {
 				<div className="flex h-dvh w-screen flex-col-reverse bg-white lg:flex-row">
 					<Navbar />
 					<Info />
+				</div>
+			);
+		// Baumbook: Warteschlange für die Moderation
+		case "/moderation":
+			return (
+				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
+					<Navbar />
+					<Moderation />
 				</div>
 			);
 		case "/stats":

@@ -6,6 +6,10 @@ import { InfoIcon } from "../icons/info-icon";
 import { useI18nStore } from "../../i18n/i18n-store";
 import { LanguageToggle } from "../router/languageToggle";
 import { BarChartIcon } from "../icons/bar-chart-icon";
+// Baumbook: Moderation sieht einen eigenen Menüpunkt (F14)
+import { useIstModeration } from "../../baumbook/moderation/use-ist-moderation";
+import { useBaumbookText } from "../../baumbook/i18n";
+import { PinIcon } from "../../baumbook/moderation/pin-icon";
 
 export const Navbar: React.FC = () => {
 	const i18n = useI18nStore().i18n();
@@ -23,6 +27,15 @@ export const Navbar: React.FC = () => {
 		},
 		{ label: i18n.navbar.info, path: "/about", icon: <InfoIcon /> },
 	];
+	const istModeration = useIstModeration();
+	const moderationText = useBaumbookText().moderation;
+	if (istModeration) {
+		navItems.push({
+			label: moderationText.nav,
+			path: "/moderation",
+			icon: <PinIcon />,
+		});
+	}
 
 	return (
 		<nav

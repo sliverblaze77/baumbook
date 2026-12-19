@@ -1,10 +1,15 @@
 import React from "react";
 import { FilterIcon } from "../icons/filter-icon";
 import { useFilterStore } from "../filter/filter-store";
+// Baumbook: Anzahl aktiver Filter aus dem eigenen Filter (F2)
+import { useBaumFilterStore } from "../../baumbook/filter/filter-store";
+import { anzahlAktiv } from "../../baumbook/filter/filter-logik";
 
 export const FilterButton: React.FC = () => {
-	const { isSomeFilterActive, getAmountOfActiveFilters, toggleFilterView } =
-		useFilterStore();
+	const { toggleFilterView } = useFilterStore();
+	const anzahl = anzahlAktiv(useBaumFilterStore((s) => s.filter));
+	const isSomeFilterActive = () => anzahl > 0;
+	const getAmountOfActiveFilters = () => anzahl;
 
 	return (
 		<button

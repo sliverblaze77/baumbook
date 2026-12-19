@@ -1,0 +1,236 @@
+/**
+ * F2: Filter nach Gattung, Art, Stammumfang, Pflanzjahr, Krone und Status.
+ * Reine Funktionen, damit Karte, Ergebnisanzahl und URL-Hash dieselbe Regel nutzen.
+ */
+import type { Expression } from "mapbox-gl";
+
+export interface Bereich {
+	min: number;
+	max: number;
+}
+
+export interface BaumFilter {
+	gattungen: string[];
+	arten: string[];
+	stammumfang: Bereich;
+	pflanzjahr: Bereich;
+	krone: Bereich;
+	status: string[];
+}
+
+/** Eigenschaften eines Baums in trees.geojson */
+export interface BaumMerkmale {
+	gattung?: string;
+	art?: string;
+	stammumfang?: number | null;
+	pflanzjahr?: number | null;
+	krone?: number | null;
+	status?: string;
+}
+
+/** Grenzen der Schieberegler. Am oberen Ende von Stammumfang und Krone heißt der Wert „und mehr“. */
+export const GRENZEN = {
+	stammumfang: { min: 0, max: 400, schritt: 10 },
+	pflanzjahr: { min: 1890, max: 2026, schritt: 1 },
+	krone: { min: 0, max: 25, schritt: 1 },
+} as const;
+
+type BereichsFeld = keyof typeof GRENZEN;
+const BEREICHE: BereichsFeld[] = ["stammumfang", "pflanzjahr", "krone"];
+const OFFEN_NACH_OBEN: Record<BereichsFeld, boolean> = {
+	stammumfang: true,
+	pflanzjahr: false,
+	krone: true,
+};
+
+export function leererFilter(): BaumFilter {
+	return {
+		gattungen: [],
+		arten: [],
+		stammumfang: { min: GRENZEN.stammumfang.min, max: GRENZEN.stammumfang.max },
+		pflanzjahr: { min: GRENZEN.pflanzjahr.min, max: GRENZEN.pflanzjahr.max },
+		krone: { min: GRENZEN.krone.min, max: GRENZEN.krone.max },
+		status: [],
+	};
+}
+
+export function bereichAktiv(f: BaumFilter, feld: BereichsFeld): boolean {
+	return f[feld].min !== GRENZEN[feld].min || f[feld].max !== GRENZEN[feld].max;
+}
+
+/** Zahl der aktiven Filtergruppen (Art/Gattung zählt als eine). */
+export function anzahlAktiv(f: BaumFilter): number {
+	let n = 0;
+	if (f.gattungen.length || f.arten.length) {
+		n++;
+	}
+	for (const feld of BEREICHE) {
+		if (bereichAktiv(f, feld)) {
+			n++;
+		}
+	}
+	if (f.status.length) {
+		n++;
+	}
+	return n;
+}
+
+function imBereich(
+	wert: number | null | undefined,
+	f: BaumFilter,
+	feld: BereichsFeld,
+): boolean {
+	if (!bereichAktiv(f, feld)) {
+		return true;
+	}
+	if (wert === null || wert === undefined) {
+		return false;
+	}
+	const { min, max } = f[feld];
+	const oben =
+		OFFEN_NACH_OBEN[feld] && max === GRENZEN[feld].max ? Infinity : max;
+	return wert >= min && wert <= oben;
+}
+
+export function passt(b: BaumMerkmale, f: BaumFilter): boolean {
+	if (f.gattungen.length || f.arten.length) {
+		const treffer =
+			f.gattungen.includes(b.gattung ?? "") || f.arten.includes(b.art ?? "");
+		if (!treffer) {
+			return false;
+		}
+	}
+	if (f.status.length && !f.status.includes(b.status ?? "")) {
+		return false;
+	}
+	return (
+		imBereich(b.stammumfang, f, "stammumfang") &&
+		imBereich(b.pflanzjahr, f, "pflanzjahr") &&
+		imBereich(b.krone, f, "krone")
+	);
+}
+
+/** Mapbox-Filterausdruck mit derselben Regel wie `passt`; null heißt: alles zeigen. */
+export function kartenAusdruck(f: BaumFilter): Expression | null {
+	const teile: Expression[] = [];
+	if (f.gattungen.length || f.arten.length) {
+		teile.push([
+			"any",
+			["in", ["get", "gattung"], ["literal", f.gattungen]],
+			["in", ["get", "art"], ["literal", f.arten]],
+		]);
+	}
+	if (f.status.length) {
+		teile.push(["in", ["get", "status"], ["literal", f.status]]);
+	}
+	for (const feld of BEREICHE) {
+		if (!bereichAktiv(f, feld)) {
+			continue;
+		}
+		const { min, max } = f[feld];
+		const wert: Expression = ["get", feld];
+		const bedingung: Expression[] = [
+			["!=", wert, null],
+			[">=", ["to-number", wert], min],
+		];
+		if (!(OFFEN_NACH_OBEN[feld] && max === GRENZEN[feld].max)) {
+			bedingung.push(["<=", ["to-number", wert], max]);
+		}
+		teile.push(["all", ...bedingung]);
+	}
+	if (!teile.length) {
+		return null;
+	}
+	return ["all", ...teile];
+}
+
+const KURZ: Record<BereichsFeld, string> = {
+	stammumfang: "stu",
+	pflanzjahr: "jahr",
+	krone: "krone",
+};
+
+/** Filter als URL-Hash, z. B. `#gattung=Linde,Ahorn&stu=100-400`. Leerer Filter ergibt "". */
+export function filterZuHash(f: BaumFilter): string {
+	const p = new URLSearchParams();
+	if (f.gattungen.length) {
+		p.set("gattung", f.gattungen.join(","));
+	}
+	if (f.arten.length) {
+		p.set("art", f.arten.join(","));
+	}
+	for (const feld of BEREICHE) {
+		if (bereichAktiv(f, feld)) {
+			p.set(KURZ[feld], `${f[feld].min}-${f[feld].max}`);
+		}
+	}
+	if (f.status.length) {
+		p.set("status", f.status.join(","));
+	}
+	const s = p.toString();
+	return s ? `#${s}` : "";
+}
+
+function liste(wert: string | null): string[] {
+	return wert
+		? wert
+				.split(",")
+				.map((s) => s.trim())
+				.filter(Boolean)
+		: [];
+}
+
+function bereich(wert: string | null, feld: BereichsFeld): Bereich {
+	const g = GRENZEN[feld];
+	const m = wert?.match(/^(\d+)-(\d+)$/);
+	if (!m) {
+		return { min: g.min, max: g.max };
+	}
+	const min = Math.max(g.min, Math.min(Number(m[1]), g.max));
+	const max = Math.min(g.max, Math.max(Number(m[2]), min));
+	return { min, max };
+}
+
+export function hashZuFilter(hash: string): BaumFilter {
+	const p = new URLSearchParams(hash.replace(/^#/, ""));
+	return {
+		gattungen: liste(p.get("gattung")),
+		arten: liste(p.get("art")),
+		stammumfang: bereich(p.get(KURZ.stammumfang), "stammumfang"),
+		pflanzjahr: bereich(p.get(KURZ.pflanzjahr), "pflanzjahr"),
+		krone: bereich(p.get(KURZ.krone), "krone"),
+		status: liste(p.get("status")),
+	};
+}
+
+export interface Auswahl {
+	wert: string;
+	anzahl: number;
+}
+
+/** Häufigkeit je Wert, häufigste zuerst; leere Werte fallen weg. */
+export function zaehlen(
+	baeume: BaumMerkmale[],
+	feld: "gattung" | "art" | "status",
+): Auswahl[] {
+	const n = new Map<string, number>();
+	for (const b of baeume) {
+		const w = b[feld];
+		if (w) {
+			n.set(w, (n.get(w) ?? 0) + 1);
+		}
+	}
+	return [...n]
+		.map(([wert, anzahl]) => ({ wert, anzahl }))
+		.sort((a, b) => b.anzahl - a.anzahl || a.wert.localeCompare(b.wert, "de"));
+}
+
+export function anzahlTreffer(baeume: BaumMerkmale[], f: BaumFilter): number {
+	let n = 0;
+	for (const b of baeume) {
+		if (passt(b, f)) {
+			n++;
+		}
+	}
+	return n;
+}

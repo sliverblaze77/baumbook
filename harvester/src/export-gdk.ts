@@ -71,8 +71,13 @@ async function main(): Promise<void> {
 				id: String(p.baumid),
 				baumnummer: p.baumnummer ?? "",
 				gattung: p.gattung_deutsch ?? "",
+				// Baumbook F2: Filterfelder
+				art: p.art_deutsch ?? "",
+				pflanzjahr: p.pflanzjahr && p.pflanzjahr >= 1700 ? p.pflanzjahr : null,
+				stammumfang: p.stammumfang || null,
+				status: "aktiv",
 				age: alter(p.pflanzjahr, stichjahr),
-				krone: p.kronendurchmesser ?? null,
+				krone: p.kronendurchmesser || null,
 				// Felder, die die Gieß-den-Kiez-Stile erwarten
 				district: p.bezirk ?? "",
 				total_water_sum_liters: 0,
