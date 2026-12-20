@@ -128,6 +128,15 @@ export interface BaumbuchContent {
 	methodik: {
 		nav: string;
 	};
+	legende: {
+		titel: string;
+		baum: string;
+		faellliste: string;
+		ersatz: string;
+		weg: string;
+		filter: string;
+		treffer: string;
+	};
 	moderation: {
 		nav: string;
 		titel: string;
@@ -216,7 +225,7 @@ const de: BaumbuchContent = {
 		besondereTitel: "Besondere Bäume",
 		faellliste: "Steht auf einer Fällliste",
 		faelllisteHinweis: "Zurzeit steht keiner dieser Bäume auf einer Fällliste.",
-		beitraege: "Hat Nachrichten oder Fotos",
+		beitraege: "Hat Nachrichten",
 		status: {
 			aktiv: "steht",
 			verschwunden: "nicht mehr im Kataster",
@@ -305,6 +314,15 @@ const de: BaumbuchContent = {
 	},
 	methodik: {
 		nav: "Methode",
+	},
+	legende: {
+		titel: "Legende",
+		baum: "Straßenbaum",
+		faellliste: "Steht auf einer Fällliste",
+		ersatz: "Ersatzpflanzung erkannt",
+		weg: "Nicht mehr im Kataster",
+		filter: "Passt nicht zum Filter",
+		treffer: "Treffer des Filters",
 	},
 	moderation: {
 		nav: "Prüfen",
@@ -401,7 +419,7 @@ const en: BaumbuchContent = {
 		besondereTitel: "Notable trees",
 		faellliste: "On a felling list",
 		faelllisteHinweis: "None of these trees is on a felling list right now.",
-		beitraege: "Has messages or photos",
+		beitraege: "Has messages",
 		status: {
 			aktiv: "standing",
 			verschwunden: "no longer in the register",
@@ -489,6 +507,15 @@ const en: BaumbuchContent = {
 	},
 	methodik: {
 		nav: "Method",
+	},
+	legende: {
+		titel: "Legend",
+		baum: "Street tree",
+		faellliste: "On a felling list",
+		ersatz: "Replacement detected",
+		weg: "No longer in the register",
+		filter: "Does not match the filter",
+		treffer: "Matches the filter",
 	},
 	moderation: {
 		nav: "Review",

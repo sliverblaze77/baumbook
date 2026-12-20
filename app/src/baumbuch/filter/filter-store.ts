@@ -91,9 +91,22 @@ export const useBaumFilterStore = create<BaumFilterState>()((set, get) => ({
 	ladeBaeume: () => {
 		ladevorgang ??= fetch(BAEUME_URL)
 			.then((r) => r.json())
-			.then((fc: { features: { properties: BaumMerkmale }[] }) => {
-				set({ baeume: fc.features.map((f) => f.properties) });
-			})
+			.then(
+				(fc: {
+					features: {
+						properties: BaumMerkmale;
+						geometry: { coordinates: [number, number] };
+					}[];
+				}) => {
+					set({
+						baeume: fc.features.map((f) => ({
+							...f.properties,
+							lng: f.geometry.coordinates[0],
+							lat: f.geometry.coordinates[1],
+						})),
+					});
+				},
+			)
 			.catch((err: unknown) => {
 				ladevorgang = null;
 				console.error(err);

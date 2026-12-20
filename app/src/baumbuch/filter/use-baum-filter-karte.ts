@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type {
 	CircleLayerSpecification,
 	Expression,
@@ -7,10 +7,22 @@ import type {
 import { useMapStore } from "../../components/map/map-store";
 import { useUrlState } from "../../components/router/store";
 import { useBaumFilterStore } from "./filter-store";
-import { FilterKontext, kartenAusdruck, BaumFilter } from "./filter-logik";
+import { useTreeStore } from "../../components/tree-detail/stores/tree-store";
+import {
+	FilterKontext,
+	kartenAusdruck,
+	BaumFilter,
+	trefferRahmen,
+} from "./filter-logik";
 
 /** Farbe für Bäume auf einer Fällliste (Konzept: orange) */
 export const FAELLLISTE_FARBE = "#d9741f";
+
+/** Ring um Filtertreffer, damit einzelne Bäume auch weit herausgezoomt auffallen */
+export const TREFFER_FARBE = "#8a3b12";
+
+/** Bis zu so vielen Treffern zoomt die Karte nach einer Filteränderung heran. */
+const HERANZOOMEN_BIS = 300;
 
 type Radius = { base: number; stops: [number, number][] };
 const RADIUS: Radius = {
@@ -82,6 +94,23 @@ const EBENEN = [
 			},
 		},
 	},
+	{
+		id: "trees-treffer",
+		paint: {
+			"circle-pitch-alignment": "map",
+			"circle-radius": {
+				base: 1.75,
+				stops: [
+					[11, 6],
+					[16, 9],
+					[22, 110],
+				],
+			},
+			"circle-opacity": 0,
+			"circle-stroke-color": TREFFER_FARBE,
+			"circle-stroke-width": 2.5,
+		},
+	},
 ] as const;
 
 type EbenenId = (typeof EBENEN)[number]["id"];
@@ -117,6 +146,8 @@ function ausdrucke(
 			steht,
 			["in", ["get", "id"], ["literal", [...kontext.aufFaellliste]]],
 		]),
+		// Ohne Filter keine Ringe, sonst ein Ring um jeden Treffer.
+		"trees-treffer": baeume ?? ["==", ["get", "id"], ""],
 	};
 }
 
@@ -129,6 +160,9 @@ export function useBaumFilterKarte(): void {
 	const ladeKontext = useBaumFilterStore((s) => s.ladeKontext);
 	const hashSchreiben = useBaumFilterStore((s) => s.hashSchreiben);
 	const pathname = useUrlState((s) => s.url.pathname);
+	const baeume = useBaumFilterStore((s) => s.baeume);
+	const ladeBaeume = useBaumFilterStore((s) => s.ladeBaeume);
+	const letzterRahmen = useRef<string | null>(null);
 
 	useEffect(() => {
 		if (!map || !isMapLoaded) {
@@ -160,6 +194,41 @@ export function useBaumFilterKarte(): void {
 			map.off("styledata", nochmal);
 		};
 	}, [map, isMapLoaded, filter, kontext]);
+
+	// Nach einer Filteränderung an die Treffer heranzoomen, damit kleine Punkte nicht verloren gehen.
+	const aktiv = kartenAusdruck(filter, kontext) !== null;
+	useEffect(() => {
+		if (aktiv && !baeume) {
+			ladeBaeume();
+		}
+	}, [aktiv, baeume, ladeBaeume]);
+
+	useEffect(() => {
+		if (!map || !isMapLoaded || !baeume || !aktiv) {
+			letzterRahmen.current = null;
+			return undefined;
+		}
+		const t = window.setTimeout(() => {
+			if (useTreeStore.getState().selectedTreeId) {
+				return;
+			}
+			const treffer = trefferRahmen(baeume, filter, kontext);
+			if (!treffer || treffer.anzahl > HERANZOOMEN_BIS) {
+				return;
+			}
+			const schluessel = JSON.stringify(treffer);
+			if (schluessel === letzterRahmen.current) {
+				return;
+			}
+			letzterRahmen.current = schluessel;
+			map.fitBounds(treffer.rahmen, {
+				padding: { top: 140, bottom: 80, left: 60, right: 60 },
+				maxZoom: 17,
+				duration: 1000,
+			});
+		}, 700);
+		return () => window.clearTimeout(t);
+	}, [map, isMapLoaded, baeume, aktiv, filter, kontext]);
 
 	// Beiträge und Fälllisten sind live; beim Start und beim Einschalten der Schalter neu laden.
 	useEffect(() => {

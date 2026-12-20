@@ -7,6 +7,7 @@ import {
 	kartenAusdruck,
 	leererFilter,
 	passt,
+	trefferRahmen,
 	zaehlen,
 	type BaumMerkmale,
 } from "../../src/baumbuch/filter/filter-logik";
@@ -131,5 +132,35 @@ describe("F2 Filter", () => {
 		const ausdruck = JSON.stringify(kartenAusdruck(f, kontext));
 		expect(ausdruck).toContain('["literal",["2","3"]]');
 		expect(ausdruck).toContain('["literal",["1","3"]]');
+	});
+});
+
+describe("trefferRahmen (F2: Treffer auf der Karte finden)", () => {
+	const mitLage: BaumMerkmale[] = [
+		{ gattung: "Linde", lng: 9.84, lat: 53.53 },
+		{ gattung: "Linde", lng: 9.86, lat: 53.54 },
+		{ gattung: "Eiche", lng: 9.9, lat: 53.6 },
+		{ gattung: "Eiche" },
+	];
+
+	it("umschließt alle Treffer mit Lage und zählt sie", () => {
+		const f = { ...leererFilter(), gattungen: ["Linde"] };
+		expect(trefferRahmen(mitLage, f)).toEqual({
+			rahmen: [
+				[9.84, 53.53],
+				[9.86, 53.54],
+			],
+			anzahl: 2,
+		});
+	});
+
+	it("ein einzelner Treffer ergibt einen Punkt-Rahmen", () => {
+		const f = { ...leererFilter(), gattungen: ["Eiche"] };
+		expect(trefferRahmen(mitLage, f)?.anzahl).toBe(1);
+	});
+
+	it("ohne Treffer null", () => {
+		const f = { ...leererFilter(), gattungen: ["Buche"] };
+		expect(trefferRahmen(mitLage, f)).toBeNull();
 	});
 });
