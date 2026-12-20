@@ -1,0 +1,63 @@
+# Baumbook: Tests und Nachrechnen der veröffentlichten Daten bei jeder Änderung.
+name: Prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  daten:
+    name: Daten nachrechnen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests (Jahresvergleich, Fällliste, Datenskript)
+        working-directory: harvester
+        run: npm test
+      - name: Veröffentlichte Daten stimmen mit den Rohdaten überein
+        working-directory: harvester
+        run: npm run baumbuch:pruefen
+
+  dienst:
+    name: Nachrichtendienst
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Tests
+        working-directory: dienst
+        run: python -m unittest -v
+
+  oberflaeche:
+    name: Oberfläche
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: app/.nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - working-directory: app
+        run: npm ci
+      - working-directory: app
+        run: npx tsc --noEmit -p . && npm run lint && npm run test:unit
+      - working-directory: app
+        run: npx playwright install --with-deps chromium
+      - name: Ende-zu-Ende-Tests
+        working-directory: app
+        env:
+          CI: "true"
+        run: npm run test:e2e -- --trace off
