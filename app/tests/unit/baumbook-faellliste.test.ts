@@ -8,7 +8,7 @@ import {
 	stuText,
 	zuordnungGilt,
 	type BilanzZeile,
-} from "../../src/baumbook/faellliste/faellliste-logik";
+} from "../../src/baumbuch/faellliste/faellliste-logik";
 
 const bilanz: BilanzZeile[] = [
 	{

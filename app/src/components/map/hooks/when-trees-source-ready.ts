@@ -1,7 +1,7 @@
 import * as mapboxgl from "mapbox-gl";
 
 /**
- * Baumbook: Die Baumquelle wird erst im "load"-Ereignis hinzugefügt.
+ * Baumbuch: Die Baumquelle wird erst im "load"-Ereignis hinzugefügt.
  * Ein Feature-State darf erst danach gesetzt werden, sonst wirft Mapbox
  * "The source 'trees' does not exist in the map's style".
  */

@@ -10,7 +10,7 @@ export function useMapConstants() {
 	const MAP_LOCATION_ZOOM_LEVEL = parseInt(
 		import.meta.env.VITE_MAP_LOCATION_ZOOM_LEVEL,
 	);
-	// Baumbook: Herbarium-Grün statt Neon
+	// Baumbuch: Herbarium-Grün statt Neon
 	const TREE_DEFAULT_COLOR = "#3e6b3f";
 
 	const TREE_GRAY_COLOR = fullConfig.theme.colors["gdk-tree-gray"];

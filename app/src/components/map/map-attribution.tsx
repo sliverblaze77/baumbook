@@ -9,7 +9,7 @@ export const MapAttribution: React.FC = () => {
 		i18n.map.attribution.mapbox,
 		i18n.map.attribution.openStreetMap,
 		i18n.map.attribution.improve,
-		// Baumbook: ohne Feedback-Formular von Gieß den Kiez
+		// Baumbuch: ohne Feedback-Formular von Gieß den Kiez
 		i18n.map.attribution.imprint,
 		i18n.map.attribution.privacy,
 	];

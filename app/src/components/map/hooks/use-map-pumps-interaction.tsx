@@ -28,7 +28,7 @@ export function useMapPumpsInteraction(map: mapboxgl.Map | undefined) {
 	// https://stackoverflow.com/questions/11381673/detecting-a-mobile-browser
 	const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
-	// Baumbook: ohne konfigurierte Pumpen-Quelle gibt es keine Pumpen-Ebenen.
+	// Baumbuch: ohne konfigurierte Pumpen-Quelle gibt es keine Pumpen-Ebenen.
 	const hasPumps = Boolean(import.meta.env.VITE_MAP_PUMPS_SOURCE_URL);
 
 	useEffect(() => {

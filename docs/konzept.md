@@ -1,12 +1,12 @@
-# Baumbook Finkenwerder – Konzept für die Umsetzung
+# Baumbuch Finkenwerder – Konzept für die Umsetzung
 
 Dec 19, 2026 · @GQ
 
 ## Ziel und Leitidee
 
-Das Baumbook gibt jedem Straßenbaum in Finkenwerder eine eigene Seite, merkt sich jeden Jahresstand des Straßenbaumkatasters und macht so Fällungen und Ersatzpflanzungen überprüfbar. Pilot ist Finkenwerder mit 1.609 Straßenbäumen (Kataster-Stand 1.1.2026); Hamburg-weit sind es rund 230.000.
+Das Baumbuch gibt jedem Straßenbaum in Finkenwerder eine eigene Seite, merkt sich jeden Jahresstand des Straßenbaumkatasters und macht so Fällungen und Ersatzpflanzungen überprüfbar. Pilot ist Finkenwerder mit 1.609 Straßenbäumen (Kataster-Stand 1.1.2026); Hamburg-weit sind es rund 230.000.
 
-Das Kernproblem: Das Kataster zeigt nur den aktuellen Stand und wird einmal im Jahr aktualisiert. Fälllisten der Bezirke kündigen Fällungen an und versprechen „Ersatzpflanzung ja/nein“, aber niemand prüft systematisch, ob der Ersatz kommt. Das Baumbook schließt diese Lücke mit drei Bausteinen:
+Das Kernproblem: Das Kataster zeigt nur den aktuellen Stand und wird einmal im Jahr aktualisiert. Fälllisten der Bezirke kündigen Fällungen an und versprechen „Ersatzpflanzung ja/nein“, aber niemand prüft systematisch, ob der Ersatz kommt. Das Baumbuch schließt diese Lücke mit drei Bausteinen:
 
 - **Gedächtnis:** jeder Jahresstand wird gespeichert; Unterschiede zwischen zwei Ständen zeigen Fällungen und Neupflanzungen.
 - **Abgleich:** Fälllisten werden eingelesen und einzelnen Bäumen zugeordnet; das System prüft, ob gefällt und ob ersetzt wurde.
@@ -98,7 +98,7 @@ Regeln: Katasterzeilen werden nie verändert, nur neue Stände hinzugefügt. Ein
 
 ## Architektur
 
-Das Baumbook ist ein Fork von Gieß den Kiez: dessen Frontend und Datenbank-API werden übernommen, Berlin-Spezifisches entfernt und um Jahresstände, Fälllisten, Meldungen und Moderation erweitert.
+Das Baumbuch ist ein Fork von Gieß den Kiez: dessen Frontend und Datenbank-API werden übernommen, Berlin-Spezifisches entfernt und um Jahresstände, Fälllisten, Meldungen und Moderation erweitert.
 
 *Diagram: Alle Quellen laufen über eine Datenbank in Karte und Benachrichtigungen (Architektur · 3 Quellen, 4 Dienste, 1 Datenbank, Web-App)*
 
@@ -106,7 +106,7 @@ Alle Dienste schreiben in dieselbe Datenbank; die Web-App und der Benachrichtigu
 
 ### Übernommen aus Gieß den Kiez
 
-| Repository | Inhalt | Verwendung im Baumbook |
+| Repository | Inhalt | Verwendung im Baumbuch |
 | --- | --- | --- |
 | [giessdenkiez-de](https://github.com/technologiestiftung/giessdenkiez-de) | Frontend: React 19, Vite, TypeScript, Tailwind, Zustand, mapbox-gl 3, d3, i18n (de/en) | Basis der App; Karte, Baumdetail, Profil, Auth-Flows, Gießen (Phase 3) |
 | [giessdenkiez-de-postgres-api](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api) | Supabase: Postgres-Migrationen, Auth, Edge Functions | Basis des Backends; Schema um die Tabellen aus dem Datenmodell erweitern |
@@ -303,7 +303,7 @@ Die Umsetzung läuft in acht Meilensteinen; Meilenstein 0 ist dringend, weil der
 
 ## Offene Fragen
 
-- [ ] Wer betreibt das Baumbook ab Phase 2 (UG, Verein, Kooperation mit Bezirk/Behörde)?
+- [ ] Wer betreibt das Baumbuch ab Phase 2 (UG, Verein, Kooperation mit Bezirk/Behörde)?
 - [ ] Welche Nutzungsbedingungen gelten für das Straßenbaumkataster, und in welcher Form ist die Namensnennung nötig?
 - [ ] Bewahrt das Transparenzportal frühere Jahresstände auf? Falls ja, lassen sich Fällungen und Pflanzungen rückwirkend auswerten.
 - [ ] Bedeutet die Endung `-2` in der Baumnummer offiziell „Nachfolgebaum am selben Standort“? Nachfrage beim Baumkataster-Support.
@@ -311,7 +311,7 @@ Die Umsetzung läuft in acht Meilensteinen; Meilenstein 0 ist dringend, weil der
 - [ ] Werden Notfällungen und Fällungen für Bauvorhaben anderer Stellen veröffentlicht?
 - [ ] Mapbox beibehalten oder auf MapLibre mit eigenen Kacheln umstellen?
 - [ ] Welcher Anbieter prüft Fotos, und ist eine Verarbeitung in der EU gesichert?
-- [ ] Name und Domain: „Baumbook“ ist ein Arbeitstitel – Markenrecht prüfen.
+- [ ] Name und Domain: „Baumbuch“ ist ein Arbeitstitel – Markenrecht prüfen.
 - [ ] Kooperation mit CityLAB Berlin bzw. Technologiestiftung (Beratungsangebot „DeineStadtGießt“) anfragen?
 - [ ] Was macht die bestehende iOS-App „Trees Hamburg“, und überschneidet sie sich?
 

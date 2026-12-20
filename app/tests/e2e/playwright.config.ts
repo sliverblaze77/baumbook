@@ -1,100 +1,65 @@
 import { defineConfig, devices } from "@playwright/test";
-import { loadEnv } from "vite";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
- * in the CI pipeline, the env variables are provided by the CI, not the .env file
+ * Baumbuch: Ende-zu-Ende-Tests gegen den gebauten Stand (vite preview) und den echten
+ * Nachrichtendienst mit frischer SQLite-Datei. Ohne Mapbox: einfarbiger Kartenstil.
  */
-if (!process.env.CI) {
-	process.env = { ...process.env, ...loadEnv("", process.cwd()) };
-}
+const port = 4173;
+const dienstPort = 8095;
+const db = join(
+	mkdtempSync(join(tmpdir(), "baumbuch-e2e-")),
+	"nachrichten.sqlite",
+);
+const basis = `http://localhost:${port}`;
+const app = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 
-const port = process.env.VITE_PORT ? parseInt(process.env.VITE_PORT) : 5173;
-
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
 export default defineConfig({
 	testDir: "./",
-	/* Verifies the environment and refuses non-local Supabase targets. */
-	globalSetup: "./global-setup.ts",
-	/**
-	 * Every test provisions its own account and data through the fixtures, and
-	 * reads only its own mail, so there is no shared state to serialize on.
-	 */
-	fullyParallel: true,
-	/* Fail the build on CI if you accidentally left test.only in the source code. */
+	fullyParallel: false,
+	workers: 1,
 	forbidOnly: !!process.env.CI,
-	/* No retries */
 	retries: 0,
-	/* Local uses Playwright's default (CPU-based). */
-	workers: process.env.CI ? 2 : undefined,
-	/* Reporter to use. See https://playwright.dev/docs/test-reporters */
-	reporter: [
-		["list"],
-		["html", { open: process.env.CI ? "never" : "on-failure" }],
-	],
-	/* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+	reporter: [["list"]],
 	use: {
-		/* Base URL to use in actions like `await page.goto('/')`. */
-		baseURL: process.env.VITE_BASE_URL,
-
-		/* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-		trace: "retain-on-failure",
+		baseURL: basis,
+		trace: "off",
+		launchOptions: process.env.PW_CHROMIUM_PATH
+			? { executablePath: process.env.PW_CHROMIUM_PATH }
+			: {},
 	},
-	/* CI runners are slower and run the Supabase stack alongside the browsers. */
-	timeout: process.env.CI ? 60_000 : 30_000,
-	expect: { timeout: process.env.CI ? 10_000 : 5_000 },
-
-	/* Configure projects for major browsers */
+	timeout: 30_000,
+	expect: { timeout: 10_000 },
 	projects: [
-		{
-			name: "chromium",
-			use: { ...devices["Desktop Chrome"] },
-		},
-
-		// {
-		// 	name: "firefox",
-		// 	use: { ...devices["Desktop Firefox"] },
-		// },
-
-		{
-			name: "webkit",
-			use: { ...devices["Desktop Safari"] },
-		},
-
-		{
-			name: "Mobile Chrome",
-			use: { ...devices["Pixel 5"] },
-		},
-
-		{
-			name: "Mobile Safari",
-			use: { ...devices["iPhone 12"] },
-		},
-
-		/* Test against branded browsers. */
-		// {
-		//   name: 'Microsoft Edge',
-		//   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-		// },
-		// {
-		//   name: 'Google Chrome',
-		//   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-		// },
+		{ name: "chromium", use: { ...devices["Desktop Chrome"] } },
+		{ name: "handy", use: { ...devices["Pixel 5"] } },
 	],
-
-	/* Run your local dev server before starting the tests */
-	webServer: {
-		command: getCommand(),
-		url: process.env.VITE_BASE_URL,
-		reuseExistingServer: !process.env.CI,
-	},
+	webServer: [
+		{
+			command: "python3 ../dienst/nachrichten.py",
+			cwd: app,
+			url: `http://127.0.0.1:${dienstPort}/api/gesund`,
+			env: {
+				BAUMBUCH_DB: db,
+				BAUMBUCH_DATEN: "public/daten",
+				BAUMBUCH_PORT: String(dienstPort),
+			},
+			reuseExistingServer: false,
+		},
+		{
+			command: `npm run build && npm run preview -- --port ${port} --strictPort`,
+			cwd: app,
+			url: basis,
+			env: {
+				VITE_MAPBOX_STYLE_URL: `${basis}/dev-style.json`,
+				VITE_MAPBOX_API_KEY: "pk.test",
+				VITE_MATOMO_URL: "",
+			},
+			reuseExistingServer: !process.env.CI,
+			timeout: 180_000,
+		},
+	],
 });
-
-function getCommand() {
-	if (process.env.CI) {
-		return `npm run preview -- --port ${port}`;
-	}
-
-	return `VITE_PW_TEST=true npm run build && npm run preview -- --port ${port}`;
-}

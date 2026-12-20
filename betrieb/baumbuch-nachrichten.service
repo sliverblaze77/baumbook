@@ -1,0 +1,22 @@
+# Nach /etc/systemd/system/baumbuch-nachrichten.service kopieren.
+[Unit]
+Description=Baumbuch Nachrichtendienst
+After=network.target
+
+[Service]
+User=hadag
+Environment=BAUMBUCH_DB=/opt/baumbuch/nachrichten/nachrichten.sqlite
+Environment=BAUMBUCH_DATEN=/opt/baumbuch/site/daten
+Environment=BAUMBUCH_PORT=8095
+ExecStart=/usr/bin/python3 /opt/baumbuch/dienst/nachrichten.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/baumbuch/nachrichten
+MemoryMax=100M
+
+[Install]
+WantedBy=multi-user.target

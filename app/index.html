@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Baumbook Finkenwerder</title>
+		<title>Baumbuch Finkenwerder</title>
 		<!-- Matomo -->
+		<!-- Baumbuch: Matomo nur laden, wenn VITE_MATOMO_URL gesetzt ist -->
 		<script>
 			var _paq = (window._paq = window._paq || []);
 			/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
@@ -12,6 +13,9 @@
 			_paq.push(["enableLinkTracking"]);
 			(function () {
 				var u = "%VITE_MATOMO_URL%";
+				if (!u || u.indexOf("%") === 0) {
+					return;
+				}
 				_paq.push(["setTrackerUrl", u + "matomo.php"]);
 				_paq.push(["setSiteId", "%VITE_MATOMO_SITE_ID%"]);
 				var d = document,

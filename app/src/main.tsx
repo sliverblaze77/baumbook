@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { App } from "./app";
 import "mapbox-gl/dist/mapbox-gl.css";
 import "./index.css";
-// Baumbook: Schriften selbst ausgeliefert, ohne Google-Server
+// Baumbuch: Schriften selbst ausgeliefert, ohne Google-Server
 import "@fontsource-variable/fraunces/standard.css";
 import "@fontsource-variable/fraunces/standard-italic.css";
 import "@fontsource-variable/inter";

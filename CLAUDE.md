@@ -1,65 +1,54 @@
-# Baumbook Finkenwerder
+# Baumbuch Finkenwerder
 
 Konzept: [docs/konzept.md](docs/konzept.md). Funktions-IDs (F1–F14) und Meilensteine (M0–M7) von dort in Issues, Commits und Tests verwenden.
 
 ## Aufbau
 
-- `app/` – Frontend, übernommen aus [giessdenkiez-de](https://github.com/technologiestiftung/giessdenkiez-de) (MIT). React 19, Vite, TypeScript, Tailwind, Zustand, mapbox-gl.
-- `api/` – Supabase (Migrationen, Edge Functions), übernommen aus [giessdenkiez-de-postgres-api](https://github.com/technologiestiftung/giessdenkiez-de-postgres-api) (MIT).
-- `app/src/baumbook/` – eigene Oberfläche: Baumblatt, angepinnte Nachrichten, Titelblatt, Adresse `/baum/<baumnummer>`. Texte dort in `i18n.ts` und `titelblatt-text.ts`.
-- `harvester/` – eigene Skripte für Kataster-Snapshots und Importe.
+Seit 20.12.2026 ohne Supabase: Daten als Dateien, ein kleiner Dienst nur für Nachrichten. Betrieb: [docs/betrieb.md](docs/betrieb.md).
+
+- `app/` – Frontend, übernommen aus [giessdenkiez-de](https://github.com/technologiestiftung/giessdenkiez-de) (MIT). React 19, Vite, TypeScript, Tailwind, Zustand, mapbox-gl. Anmeldung, Profil, Statistik und Gießen sind entfernt.
+- `app/src/baumbuch/` – eigene Oberfläche: Baumblatt, angepinnte Nachrichten, Fällliste, Moderation, „So rechnen wir“ (`/methodik`), Adresse `/baum/<baumnummer>`. Texte in `i18n.ts`, `titelblatt-text.ts`, `info-text.ts`, `methodik/methodik-text.ts`. Datenzugriff: `daten.ts` (Dateien), `nachrichten-api.ts` (Dienst).
+- `app/public/daten/` – erzeugte Daten (Karte, Baumblätter, Fällliste, Bilanz, Stand). Nie von Hand ändern, nur mit `npm run baumbuch`.
+- `harvester/` – Skripte ohne Abhängigkeiten: Kataster sichern (`snapshot.ts`), alle Seitendaten erzeugen (`baumbuch.ts`), Jahresvergleich (`jahresstaende.ts`), Fälllisten zuordnen (`faellliste.ts`).
+- `dienst/nachrichten.py` – Nachrichten (F13) und Moderation (F14), Python-Standardbibliothek und SQLite.
+- `betrieb/` – Caddy-Block, systemd-Unit, Sicherung, Ausrollskript für den VPS.
 - `data/snapshots/<stichtag>/` – gesicherte Jahresstände des Straßenbaumkatasters. Niemals ändern, nur neue Stände hinzufügen.
+- `data/faelllisten/` – Fälllisten (PDF und Text), `listen.json`, händische Zuordnungen mit Begründung in `manuelle-zuordnungen.json` (`baumnummer: null` heißt „kein Baum“).
 - Herkunft der übernommenen Stände: [UPSTREAM.md](UPSTREAM.md).
 
 ## Konventionen
 
-- TypeScript strict. Tests wie im Upstream: Vitest (Unit), Playwright (E2E), im Backend Jest.
-- UI-Texte auf Deutsch über `app/src/i18n` (de/en), nie hart im Code.
-- Upstream-Kompatibilität erhalten: Eigenes als neue Module, Änderungen an Upstream-Dateien klein halten und mit `// Baumbook:` kommentieren.
+- TypeScript strict. Tests: Vitest (Unit, `npm run test:unit`), Playwright (E2E, `npm run test:e2e`), Harvester `node:test` (`npm test`), Dienst `python3 -m unittest` in `dienst/`.
+- UI-Texte auf Deutsch über `app/src/i18n` bzw. `app/src/baumbuch/i18n.ts` (de/en), nie hart im Code.
+- Upstream-Kompatibilität erhalten: Eigenes als neue Module, Änderungen an Upstream-Dateien klein halten und mit `// Baumbuch:` kommentieren.
 - Ein Branch und ein Pull Request pro Meilenstein; Akzeptanzkriterien aus der Funktionstabelle als Testfälle.
-- Gestaltung: Entwurf „Herbarium“ (cremefarbenes Papier, Fraunces + Inter, dunkles Grün #1f3d2b, Rostrot #8a3b12). Statt „Zustand melden“ gibt es „Nachricht an den Baum pinnen“ (moderierte Kommentare).
-- Ziel-Adresse: https://baumbook.finkenwerder-zaehlt.de
+- Nachvollziehbarkeit: gleiche Eingaben ergeben dieselben Dateien. `npm run baumbuch:pruefen` (GitHub Actions) bricht ab, wenn `app/public/daten` nicht zu den Rohdaten passt.
+- Gestaltung: Entwurf „Herbarium“ (cremefarbenes Papier, Fraunces + Inter, dunkles Grün #1f3d2b, Rostrot #8a3b12). Statt „Zustand melden“ gibt es „Nachricht an den Baum pinnen“ (moderierte Nachrichten, ohne Konto).
+- Ziel-Adresse: https://baumbuch.finkenwerder-zaehlt.de
 
 ## Lokal starten
 
 ```sh
-cd api && npm ci && npx supabase@2 start        # Datenbank mit 1.609 Finkenwerder-Bäumen aus supabase/seed.sql
-cd app && npm ci && cp .env.sample .env          # VITE_SUPABASE_URL und VITE_SUPABASE_ANON_KEY aus `npx supabase@2 status` eintragen
-npm run dev
+cd harvester && npm run baumbuch                 # Daten nach app/public/daten (rund 3 Sekunden)
+cd dienst && python3 nachrichten.py              # Nachrichten auf 127.0.0.1:8095, SQLite im aktuellen Ordner
+cd app && npm ci && cp .env.sample .env && npm run dev   # Vite leitet /api an den Dienst weiter
 ```
-
-Datenmodell (M2) füllen, nach jedem `supabase db reset`:
-
-```sh
-SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts data/snapshots/2026-01-01/hamburg.geojson.gz
-```
-
-Das importiert alle 229.876 Bäume Hamburgs (rund 45 Sekunden), damit das Baumbook später auf ganz Hamburg wachsen kann. Die Oberfläche zeigt im Piloten nur Finkenwerder. Mit `--stadtteil Finkenwerder` werden nur dort Standorte und Bäume abgeleitet.
-
-Fälllisten (M4, F4–F6) danach einlesen und zuordnen:
-
-```sh
-SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/faellliste-import.ts data/snapshots/2026-01-01/hamburg.geojson.gz
-```
-
-Regeln der Zuordnung in `harvester/src/faellliste.ts`, Abnahme gegen `harvester/test/fixtures/bilanz-vorarbeit.tsv`. Prüfen von Zuordnungen: Rolle `redaktion` in `user_role`, Seite `/faellliste`.
-
-Jahresstände (M5): `import.ts` vergleicht jeden neuen Stand mit dem vorigen (`kataster_staende_vergleichen`: verschwunden, Ersatz am selben Standort oder im Umkreis von 20 m, Art geändert). Danach die Karte aus der Datenbank schreiben: `node --experimental-strip-types harvester/src/export-karte.ts`. Lokal testen mit einem künstlichen Stand 2027 (danach `supabase db reset`):
-
-```sh
-node --experimental-strip-types harvester/src/kuenstlicher-stand.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz /tmp/stand-2027
-SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/import.ts /tmp/stand-2027/finkenwerder.geojson.gz --stadtteil Finkenwerder
-SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node --experimental-strip-types harvester/src/export-karte.ts --ziel app/public/data/trees.local.geojson
-VITE_TREES_GEOJSON_URL=/data/trees.local.geojson npm run dev   # in app/
-```
-
-Moderation (F14): Rollen stehen in `user_role`, nicht in `profiles`. Moderator:in anlegen:
-`insert into public.user_role (user_id, rolle) values ('<uuid>', 'moderation');` Die Seite `/moderation` erscheint dann im Menü.
-
-Filter (F2) stehen im URL-Hash, z. B. `/map#gattung=Linde&stu=150-400`. Logik in `app/src/baumbook/filter/filter-logik.ts`.
-
-Datenbank-Tests: `cd api && npx supabase@2 test db`. `unique_names.test.sql` aus dem Upstream schlägt schon dort fehl (plant 1 Test, führt keinen aus).
 
 Ohne Mapbox-Token: `VITE_MAPBOX_STYLE_URL=http://localhost:5173/dev-style.json` und einen beliebigen `VITE_MAPBOX_API_KEY` setzen. Dann erscheinen die Bäume auf einfarbigem Grund.
 
-Die Supabase-CLI 3.x lehnt die übernommene `config.toml` ab (`inbucket`), deshalb `supabase@2`.
+Moderation lokal: `/moderation` aufrufen (ohne Passwort, das setzt erst Caddy).
+
+Jahresstände (M5): `baumbuch.ts` vergleicht jeden Stand mit dem vorigen (verschwunden, Ersatz am selben Standort oder im Umkreis von 20 m, Art geändert, verschoben). Testen mit einem künstlichen Stand 2027:
+
+```sh
+node --experimental-strip-types harvester/src/kuenstlicher-stand.ts data/snapshots/2026-01-01/finkenwerder.geojson.gz /tmp/stand-2027
+cd harvester && npm run baumbuch -- --stand /tmp/stand-2027/finkenwerder.geojson.gz --ziel /tmp/daten-2027
+```
+
+Zum Ansehen `/tmp/daten-2027` nach `app/public/daten` kopieren. `npm run baumbuch` stellt danach den echten Stand wieder her.
+
+Fälllisten (M4, F4–F6): neue Liste als PDF und Text nach `data/faelllisten/`, Eintrag in `listen.json`, dann `npm run baumbuch`. Regeln der Zuordnung in `harvester/src/faellliste.ts`, Abnahme gegen `harvester/test/fixtures/bilanz-vorarbeit.tsv`.
+
+Filter (F2) stehen im URL-Hash, z. B. `/map#gattung=Linde&stu=150-400`. Logik in `app/src/baumbuch/filter/filter-logik.ts`.
+
+E2E lokal mit vorinstalliertem Chromium: `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm run test:e2e -- --project=chromium`.

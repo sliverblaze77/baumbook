@@ -5,12 +5,12 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				// Baumbook: Herbarium-Schriften
+				// Baumbuch: Herbarium-Schriften
 				sans: ["Inter Variable", "IBM", "system-ui", "sans-serif"],
 				serif: ["Fraunces Variable", "Georgia", "serif"],
 			},
 			colors: {
-				// Baumbook: Herbarium-Farben
+				// Baumbuch: Herbarium-Farben
 				"bb-papier": "#f4eee2",
 				"bb-blatt": "#fbf8f1",
 				"bb-gruen": "#1f3d2b",

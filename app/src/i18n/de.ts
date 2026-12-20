@@ -29,7 +29,7 @@ export const de: Content = {
 				label: "Feedback",
 			},
 			imprint: {
-				// Baumbook: Rechtstexte von finkenwerder-zaehlt.de
+				// Baumbuch: Rechtstexte von finkenwerder-zaehlt.de
 				href: "https://finkenwerder-zaehlt.de/impressum.html",
 				label: "Impressum",
 			},
@@ -537,7 +537,7 @@ Der Bezirk ${district} hat uns zusätzliche Informationen zur individuellen Gie�
 	},
 	splash: {
 		headline:
-			"Das Baumbook: 1.609 Straßenbäume in Finkenwerder, jeder mit eigener Seite.",
+			"Das Baumbuch: 1.609 Straßenbäume in Finkenwerder, jeder mit eigener Seite.",
 		subheadlineWinter: `Derzeit sind die Bäume quasi im Winterschlaf und benötigen kein zusätzliches Wasser.
 **Ab März startet die Gießsaison dann wieder, und zwar volle Kanne!**`,
 		subheadline:

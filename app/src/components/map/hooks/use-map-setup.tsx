@@ -8,8 +8,8 @@ import { useMapPumpsInteraction } from "./use-map-pumps-interaction";
 import { useFilterStore } from "../../filter/filter-store";
 import { usePumpIconStyle } from "./use-pump-icon-style";
 import { useMapInteraction } from "./use-map-interaction";
-import { useTreeStore } from "../../tree-detail/stores/tree-store";
-import { AccumulatedTreeWateringData } from "../../tree-detail/tree-types";
+// Baumbuch: Kartenquelle aus den erzeugten Dateien
+import { BAEUME_URL } from "../../../baumbuch/filter/filter-store";
 
 export function useMapSetup(
 	mapContainer: React.MutableRefObject<HTMLDivElement | null>,
@@ -68,11 +68,11 @@ export function useMapSetup(
 		initializedMap.touchZoomRotate.disableRotation();
 
 		initializedMap.on("load", async () => {
-			// Baumbook: Für den Piloten (1.609 Bäume) reicht eine GeoJSON-Quelle,
-			// erzeugt von harvester/src/export-gdk.ts. Ab ganz Hamburg: Vektorkacheln.
+			// Baumbuch: Für den Piloten (1.609 Bäume) reicht eine GeoJSON-Quelle,
+			// erzeugt von harvester/src/baumbuch.ts. Ab ganz Hamburg: Vektorkacheln.
 			initializedMap.addSource("trees", {
 				type: "geojson",
-				data: import.meta.env.VITE_TREES_GEOJSON_URL ?? "/data/trees.geojson",
+				data: BAEUME_URL,
 				promoteId: "id",
 			});
 
@@ -90,7 +90,7 @@ export function useMapSetup(
 				},
 			});
 
-			// Baumbook: Pumpen gibt es nur, wenn eine Quelle konfiguriert ist.
+			// Baumbuch: Pumpen gibt es nur, wenn eine Quelle konfiguriert ist.
 			if (!import.meta.env.VITE_MAP_PUMPS_SOURCE_URL) {
 				setIsMapLoaded(true);
 				return;
@@ -177,37 +177,5 @@ export function useMapSetup(
 		setMap(initializedMap);
 	}, [mapContainer]);
 
-	const { todaysWaterings, loadTodaysWaterings } = useTreeStore();
-
-	useEffect(() => {
-		const loadData = async () => {
-			await loadTodaysWaterings();
-		};
-		loadData();
-	}, []);
-
-	useEffect(() => {
-		const updateFeatureStates = (waterings: AccumulatedTreeWateringData) => {
-			for (const treeId in waterings) {
-				const amount = todaysWaterings[treeId];
-				map?.setFeatureState(
-					{
-						id: treeId,
-						source: "trees",
-					},
-					{ todays_waterings: amount },
-				);
-			}
-		};
-
-		if (map && Object.keys(todaysWaterings).length > 0) {
-			if (map.isStyleLoaded()) {
-				updateFeatureStates(todaysWaterings);
-			} else {
-				map.once("idle", () => {
-					updateFeatureStates(todaysWaterings);
-				});
-			}
-		}
-	}, [todaysWaterings, map]);
+	// Baumbuch: keine Gießdaten, daher kein Laden von todaysWaterings
 }

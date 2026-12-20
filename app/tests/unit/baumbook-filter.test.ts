@@ -9,7 +9,7 @@ import {
 	passt,
 	zaehlen,
 	type BaumMerkmale,
-} from "../../src/baumbook/filter/filter-logik";
+} from "../../src/baumbuch/filter/filter-logik";
 
 const baeume: BaumMerkmale[] = [
 	{

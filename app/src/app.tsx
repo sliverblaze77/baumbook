@@ -1,5 +1,4 @@
 import React from "react";
-import { useAuthStore } from "./auth/auth-store";
 import { Map } from "./components/map/map";
 import { Router } from "./components/router/router";
 import { useErrorStore } from "./error/error-store";
@@ -13,7 +12,6 @@ const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
 
 export const App: React.FC = () => {
-	useAuthStore();
 	const i18n = useI18nStore().i18n();
 	const error = useErrorStore().error;
 	const { isMapLoaded } = useMapStore();

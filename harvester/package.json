@@ -1,14 +1,15 @@
 {
-	"name": "baumbook-harvester",
+	"name": "baumbuch-harvester",
 	"private": true,
 	"type": "module",
-	"engines": { "node": ">=22.21" },
+	"engines": {
+		"node": ">=22.21"
+	},
 	"scripts": {
 		"snapshot": "NODE_USE_ENV_PROXY=1 node --experimental-strip-types src/snapshot.ts",
 		"snapshot:finkenwerder": "NODE_USE_ENV_PROXY=1 node --experimental-strip-types src/snapshot.ts --stadtteil Finkenwerder",
-		"export:gdk": "node --experimental-strip-types src/export-gdk.ts",
-		"import": "node --experimental-strip-types src/import.ts",
-		"import:faelllisten": "node --experimental-strip-types src/faellliste-import.ts",
-		"test": "node --experimental-strip-types --test src/*.test.ts"
+		"baumbuch": "node --experimental-strip-types src/baumbuch.ts",
+		"test": "node --experimental-strip-types --test src/*.test.ts",
+		"baumbuch:pruefen": "node --experimental-strip-types src/baumbuch.ts --pruefen"
 	}
 }

@@ -1,9 +1,7 @@
 import * as mapboxgl from "mapbox-gl";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useFilterStore } from "../../filter/filter-store";
-import { useSearchStore } from "../../location-search/search-store";
 import { useUrlState } from "../../router/store.tsx";
-import { useTreeStore } from "../../tree-detail/stores/tree-store";
 import { useHoveredTree } from "./use-hovered-tree";
 import { useMapConstants } from "./use-map-constants";
 import { usePumpStore } from "./use-pump-store";
@@ -19,8 +17,6 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 
 	const { setHoveredTreeId } = useHoveredTree(map);
 	const { setSelectedTreeId } = useSelectedTree(map);
-
-	const { treeCoreData } = useTreeStore();
 
 	const {
 		isSomeFilterActive,
@@ -38,11 +34,6 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 	const { filteredCircleColor } = useTreeCircleStyle();
 
 	const { setHoveredPump, setSelectedPump } = usePumpStore();
-
-	const { clearSearch } = useSearchStore();
-
-	const [easeToStartedByUserClick, setEaseToStartedByUserClick] =
-		useState(false);
 
 	useEffect(() => {
 		if (!map) {
@@ -81,26 +72,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 		treeAgeRange,
 	]);
 
-	useEffect(() => {
-		if (treeCoreData) {
-			clearSearch();
-			setSelectedTreeId(treeCoreData.id);
-
-			if (easeToStartedByUserClick) {
-				return;
-			}
-
-			map?.easeTo({
-				center: treeCoreData.geom.coordinates,
-				zoom: MAP_MAX_ZOOM_LEVEL,
-				duration: 1500,
-				essential: true,
-				offset: mapTreeZoomedInOffset(window.innerWidth),
-			});
-
-			return;
-		}
-	}, [treeCoreData, map]);
+	// Baumbuch: Anfliegen eines per Link geöffneten Baums übernimmt das Baumblatt
 
 	useEffect(() => {
 		if (!map) {
@@ -160,7 +132,6 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 
 			setSelectedTreeId(treeFeature.id as string);
 
-			setEaseToStartedByUserClick(true);
 			map.easeTo({
 				center: [
 					//@ts-expect-error no types for geometry.coordinates
@@ -172,9 +143,6 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 				essential: true,
 				duration: 1500,
 				offset: mapTreeZoomedInOffset(window.innerWidth),
-			});
-			map.once("moveend", () => {
-				setEaseToStartedByUserClick(false);
 			});
 		});
 
