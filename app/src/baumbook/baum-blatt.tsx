@@ -8,7 +8,7 @@ import { useBaumSeite } from "./use-baum-seite";
 import { blattLink, formatStichtag, formatZahl } from "./format";
 import { Nachrichten } from "./nachrichten";
 import { Chronik } from "./chronik";
-import { BaumSeite } from "./types";
+import type { Blatt as BlattDaten } from "./daten";
 import { FaelllisteHinweis } from "./faellliste/faellliste-hinweis";
 import { useMapStore } from "../components/map/map-store";
 import { useMapConstants } from "../components/map/hooks/use-map-constants";
@@ -120,7 +120,7 @@ const Blatt: React.FC = () => (
 	</svg>
 );
 
-export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
+export const BlattInhalt: React.FC<{ baum: BlattDaten }> = ({ baum }) => {
 	const t = useBaumbookText();
 	const sprache = useI18nStore((s) => s.language);
 	const [kopiert, setKopiert] = useState(false);
@@ -164,7 +164,7 @@ export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
 			</header>
 
 			<FaelllisteHinweis
-				baumid={baum.baumid}
+				zeilen={baum.faellliste}
 				gefaellt={baum.status === "verschwunden"}
 			/>
 
@@ -204,7 +204,7 @@ export const BlattInhalt: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
 
 			<Chronik baum={baum} />
 
-			<Nachrichten treeId={baum.id} />
+			<Nachrichten baumid={baum.baumid} />
 
 			{baum.baumnummer && (
 				<button

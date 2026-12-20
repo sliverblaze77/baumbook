@@ -1,16 +1,14 @@
 import React from "react";
 import { useUrlState } from "../router/store";
 import { MapIcon } from "../icons/map-icon";
-import { UserIcon } from "../icons/user-icon";
 import { InfoIcon } from "../icons/info-icon";
 import { useI18nStore } from "../../i18n/i18n-store";
 import { LanguageToggle } from "../router/languageToggle";
-// Baumbook: Moderation sieht einen eigenen Menüpunkt (F14)
-import { useIstModeration } from "../../baumbook/moderation/use-ist-moderation";
 import { useBaumbookText } from "../../baumbook/i18n";
 import { PinIcon } from "../../baumbook/moderation/pin-icon";
-// Baumbook: Fällliste und Bilanz (M4)
+// Baumbook: Fällliste und Bilanz (M4), „So rechnen wir“
 import { ListeIcon } from "../../baumbook/faellliste/liste-icon";
+import { MethodikIcon } from "../../baumbook/methodik/methodik-icon";
 
 export const Navbar: React.FC = () => {
 	const i18n = useI18nStore().i18n();
@@ -26,17 +24,18 @@ export const Navbar: React.FC = () => {
 			path: "/faellliste",
 			icon: <ListeIcon />,
 		},
-		// Baumbook: Statistik von Gieß den Kiez (Gießen in Berlin) ausgeblendet
+		// Baumbook: Statistik und Profil von Gieß den Kiez entfallen
 		{
-			label: i18n.navbar.profile.sidebarLabel,
-			path: "/profile",
-			icon: <UserIcon />,
+			label: baumbookText.methodik.nav,
+			path: "/methodik",
+			icon: <MethodikIcon />,
 		},
 		{ label: i18n.navbar.info, path: "/about", icon: <InfoIcon /> },
 	];
-	const istModeration = useIstModeration();
+	// Baumbook: Die Moderation (F14) hat keinen Menüpunkt für alle. Wer /moderation
+	// aufruft und das Passwort kennt, sieht ihn dort.
 	const moderationText = baumbookText.moderation;
-	if (istModeration) {
+	if (url.pathname === "/moderation") {
 		navItems.push({
 			label: moderationText.nav,
 			path: "/moderation",

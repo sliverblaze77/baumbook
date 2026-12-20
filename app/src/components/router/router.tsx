@@ -4,14 +4,11 @@ import { useFilterStore } from "../filter/filter-store";
 import { LocationSearch } from "../location-search/location-search";
 import { Navbar } from "../navbar/navbar";
 import { PageNotFound } from "../page-not-found/page-not-found";
-import { Profile } from "../profile/profile";
-import { PasswordReset } from "../profile/profile-logged-in/password-reset";
 import { useLocationEventListener } from "./hooks/use-location-event-listener";
 import { useUrlState } from "./store";
 import { useMapStore } from "../map/map-store";
 import { useSplashStore } from "../splash/splash-store";
 import { Legend } from "../legend/legend";
-import { Stats } from "../stats/stats";
 // Baumbook: Baumblatt im Herbarium-Stil und teilbare Adresse /baum/<baumnummer>
 import { BaumBlatt } from "../../baumbook/baum-blatt";
 import { BaumAdresse } from "../../baumbook/baum-adresse";
@@ -23,6 +20,7 @@ import { useBaumFilterKarte } from "../../baumbook/filter/use-baum-filter-karte"
 import { Moderation } from "../../baumbook/moderation/moderation";
 import { InfoSeite } from "../../baumbook/info-seite";
 import { FaelllisteSeite } from "../../baumbook/faellliste/faellliste-seite";
+import { MethodikSeite } from "../../baumbook/methodik/methodik-seite";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -105,18 +103,12 @@ export const Router: React.FC = () => {
 					{isSplashScreenVisible() && <Titelblatt />}
 				</div>
 			);
-		case "/profile/reset-password":
+		// Baumbook: Anmeldung, Profil und Statistik von Gieß den Kiez entfallen
+		case "/methodik":
 			return (
-				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse justify-between bg-white lg:flex-row">
+				<div className="flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
 					<Navbar />
-					<PasswordReset />
-				</div>
-			);
-		case "/profile":
-			return (
-				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse justify-between bg-white lg:flex-row">
-					<Navbar />
-					<Profile />
+					<MethodikSeite />
 				</div>
 			);
 		case "/about":
@@ -141,13 +133,6 @@ export const Router: React.FC = () => {
 				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
 					<Navbar />
 					<Moderation />
-				</div>
-			);
-		case "/stats":
-			return (
-				<div className="flex h-dvh w-screen flex-col-reverse bg-white lg:flex-row">
-					<Navbar />
-					<Stats />
 				</div>
 			);
 		default: {

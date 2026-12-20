@@ -7,7 +7,7 @@ export interface Jahresstand {
 
 export interface BaumSeite {
 	id: string;
-	baumid: number | null;
+	baumid: number;
 	baumnummer: string | null;
 	art_deutsch: string | null;
 	art_latein: string | null;
@@ -45,13 +45,3 @@ export type Ereignis =
 				neu: { deutsch: string | null; latein: string | null };
 			};
 	  };
-
-export interface Nachricht {
-	id: number;
-	tree_id: string;
-	text: string;
-	mod_status: "pruefung" | "frei" | "abgelehnt";
-	created_at: string;
-	ist_eigene: boolean;
-	anzeigename: string | null;
-}

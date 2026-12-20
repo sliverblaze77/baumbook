@@ -29,21 +29,19 @@ export interface BaumbookContent {
 		titel: string;
 		untertitel: string;
 		keine: string;
-		inPruefung: string;
 		formLabel: string;
+		nameLabel: string;
+		namePlatzhalter: string;
+		textLabel: string;
 		platzhalter: string;
+		honigtopf: string;
 		anpinnen: string;
 		sendet: string;
 		hinweis: string;
-		anmelden: string;
-		anmeldenHinweis: string;
 		zuLang: (max: number) => string;
 		gesendet: string;
 		fehler: string;
-		tageslimit: string;
-		loeschen: string;
-		ohneName: string;
-		gesperrt: string;
+		limit: string;
 		melden: string;
 		gemeldet: string;
 	};
@@ -127,6 +125,9 @@ export interface BaumbookContent {
 		pruefFehler: string;
 		geprueft: string;
 	};
+	methodik: {
+		nav: string;
+	};
 	moderation: {
 		nav: string;
 		titel: string;
@@ -134,18 +135,16 @@ export interface BaumbookContent {
 		keinZugang: string;
 		leer: string;
 		laden: string;
+		listen: Record<"pruefung" | "gemeldet" | "frei" | "abgelehnt", string>;
 		meldungen: (n: number) => string;
-		inPruefung: string;
+		entschieden: (datum: string) => string;
 		freigeben: string;
 		ablehnen: string;
-		sperren: string;
-		sperrenBestaetigen: string;
+		behalten: string;
+		zurueckziehen: string;
 		grund: string;
+		grundAnzeige: string;
 		fehler: string;
-		protokollTitel: string;
-		protokollLeer: string;
-		aktion: Record<string, string>;
-		durch: string;
 		zumBaum: string;
 	};
 }
@@ -185,22 +184,20 @@ const de: BaumbookContent = {
 		titel: "Angepinnte Nachrichten",
 		untertitel: "Was Nachbar:innen diesem Baum hinterlassen haben.",
 		keine: "Noch hat niemand diesem Baum etwas hinterlassen.",
-		inPruefung: "in Prüfung, nur für Dich sichtbar",
 		formLabel: "Eine Nachricht an diesen Baum pinnen",
+		nameLabel: "Dein Name (erscheint unter der Nachricht)",
+		namePlatzhalter: "z. B. Anna aus dem Steendiek",
+		textLabel: "Nachricht",
 		platzhalter: "Schreib dem Baum ein paar Zeilen …",
+		honigtopf: "Bitte leer lassen",
 		anpinnen: "Anpinnen",
 		sendet: "Wird angepinnt …",
 		hinweis: "Erscheint nach kurzer Prüfung",
-		anmelden: "Anmelden",
-		anmeldenHinweis: "Um eine Nachricht zu pinnen, melde Dich an.",
 		zuLang: (max) => `Höchstens ${max} Zeichen`,
 		gesendet: "Angepinnt. Sobald die Nachricht geprüft ist, sehen sie alle.",
 		fehler: "Die Nachricht konnte nicht angepinnt werden.",
-		tageslimit:
-			"Für heute hast Du genug Nachrichten gepinnt. Morgen geht es weiter.",
-		loeschen: "Nachricht löschen",
-		ohneName: "Nachbar:in",
-		gesperrt: "Dein Konto ist für Nachrichten gesperrt.",
+		limit:
+			"Gerade kommen sehr viele Nachrichten an. Versuch es in einer Stunde noch einmal.",
 		melden: "Melden",
 		gemeldet: "Gemeldet. Danke, wir sehen es uns an.",
 	},
@@ -306,30 +303,33 @@ const de: BaumbookContent = {
 		pruefFehler: "Konnte nicht gespeichert werden. Stimmt die Baumnummer?",
 		geprueft: "geprüft",
 	},
+	methodik: {
+		nav: "Methode",
+	},
 	moderation: {
 		nav: "Prüfen",
 		titel: "Nachrichten prüfen",
 		untertitel:
-			"Neue und gemeldete Nachrichten, älteste zuerst. Ziel: innerhalb von 48 Stunden.",
-		keinZugang: "Diese Seite ist nur für die Moderation.",
-		leer: "Nichts zu prüfen. Alle Nachrichten sind entschieden.",
-		laden: "Warteschlange wird geladen …",
+			"Neue Nachrichten zuerst prüfen, älteste oben. Ziel: innerhalb von 48 Stunden.",
+		keinZugang:
+			"Diese Seite ist nur für die Moderation. Bitte mit dem Moderationspasswort anmelden.",
+		leer: "Hier ist gerade nichts.",
+		laden: "Wird geladen …",
+		listen: {
+			pruefung: "Neu",
+			gemeldet: "Gemeldet",
+			frei: "Freigegeben",
+			abgelehnt: "Abgelehnt",
+		},
 		meldungen: (n) => (n === 1 ? "1 Meldung" : `${n} Meldungen`),
-		inPruefung: "neu",
+		entschieden: (datum) => `entschieden am ${datum}`,
 		freigeben: "Freigeben",
 		ablehnen: "Ablehnen",
-		sperren: "Sperren",
-		sperrenBestaetigen: "Ablehnen und Konto sperren",
-		grund: "Grund (optional, steht im Protokoll)",
+		behalten: "Behalten",
+		zurueckziehen: "Zurückziehen",
+		grund: "Grund (optional, nur für die Moderation)",
+		grundAnzeige: "Grund",
 		fehler: "Die Entscheidung konnte nicht gespeichert werden.",
-		protokollTitel: "Protokoll",
-		protokollLeer: "Noch keine Entscheidungen.",
-		aktion: {
-			freigeben: "freigegeben",
-			ablehnen: "abgelehnt",
-			sperren: "abgelehnt und gesperrt",
-		},
-		durch: "durch",
 		zumBaum: "Zum Baumblatt",
 	},
 };
@@ -369,22 +369,20 @@ const en: BaumbookContent = {
 		titel: "Pinned messages",
 		untertitel: "What neighbours have left for this tree.",
 		keine: "Nobody has left anything for this tree yet.",
-		inPruefung: "under review, visible only to you",
 		formLabel: "Pin a message to this tree",
+		nameLabel: "Your name (shown below the message)",
+		namePlatzhalter: "e.g. Anna from Steendiek",
+		textLabel: "Message",
 		platzhalter: "Write the tree a few lines …",
+		honigtopf: "Please leave empty",
 		anpinnen: "Pin it",
 		sendet: "Pinning …",
 		hinweis: "Appears after a short review",
-		anmelden: "Log in",
-		anmeldenHinweis: "Log in to pin a message.",
 		zuLang: (max) => `At most ${max} characters`,
 		gesendet: "Pinned. Everyone will see it once it has been reviewed.",
 		fehler: "The message could not be pinned.",
-		tageslimit:
-			"You have pinned enough messages for today. Try again tomorrow.",
-		loeschen: "Delete message",
-		ohneName: "Neighbour",
-		gesperrt: "Your account is blocked from posting messages.",
+		limit:
+			"Lots of messages are arriving right now. Please try again in an hour.",
 		melden: "Report",
 		gemeldet: "Reported. Thanks, we will take a look.",
 	},
@@ -489,30 +487,33 @@ const en: BaumbookContent = {
 		pruefFehler: "Could not be saved. Is the tree number correct?",
 		geprueft: "reviewed",
 	},
+	methodik: {
+		nav: "Method",
+	},
 	moderation: {
 		nav: "Review",
 		titel: "Review messages",
 		untertitel:
-			"New and reported messages, oldest first. Target: within 48 hours.",
-		keinZugang: "This page is for moderators only.",
-		leer: "Nothing to review. All messages are decided.",
-		laden: "Loading the queue …",
+			"Review new messages first, oldest on top. Target: within 48 hours.",
+		keinZugang:
+			"This page is for moderators only. Please sign in with the moderation password.",
+		leer: "Nothing here right now.",
+		laden: "Loading …",
+		listen: {
+			pruefung: "New",
+			gemeldet: "Reported",
+			frei: "Approved",
+			abgelehnt: "Rejected",
+		},
 		meldungen: (n) => (n === 1 ? "1 report" : `${n} reports`),
-		inPruefung: "new",
+		entschieden: (datum) => `decided on ${datum}`,
 		freigeben: "Approve",
 		ablehnen: "Reject",
-		sperren: "Block",
-		sperrenBestaetigen: "Reject and block account",
-		grund: "Reason (optional, goes into the log)",
+		behalten: "Keep",
+		zurueckziehen: "Withdraw",
+		grund: "Reason (optional, for moderators only)",
+		grundAnzeige: "Reason",
 		fehler: "The decision could not be saved.",
-		protokollTitel: "Log",
-		protokollLeer: "No decisions yet.",
-		aktion: {
-			freigeben: "approved",
-			ablehnen: "rejected",
-			sperren: "rejected and blocked",
-		},
-		durch: "by",
 		zumBaum: "Open tree sheet",
 	},
 };

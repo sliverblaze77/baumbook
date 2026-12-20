@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { supabaseClient } from "../../auth/supabase-client";
+import React, { useEffect, useId, useMemo, useState } from "react";
+import { bilanzLaden, faelllisteLaden } from "../daten";
 import { useUrlState } from "../../components/router/store";
 import { useBaumbookText } from "../i18n";
-import { useIstRedaktion } from "../moderation/use-ist-moderation";
 import {
 	BilanzZeile,
 	FaelllisteZeile,
@@ -10,7 +9,6 @@ import {
 	bilanzSumme,
 	ersatzZugesagt,
 	offen,
-	pruefbar,
 	stadtteile,
 	stuText,
 	zuordnungGilt,
@@ -24,99 +22,17 @@ type Ansicht = "eintraege" | "bilanz";
 const knopf =
 	"h-10 px-4 text-sm font-semibold disabled:opacity-50 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-bb-gruen";
 
-/** F5: Redaktion bestätigt, ändert oder verwirft eine Zuordnung (zuordnung_pruefen). */
-const Pruefung: React.FC<{
-	zeile: FaelllisteZeile;
-	onGeprueft: () => void;
-}> = ({ zeile, onGeprueft }) => {
-	const t = useBaumbookText().faellliste;
-	const [baumnummer, setBaumnummer] = useState(zeile.baumnummer ?? "");
-	const [notiz, setNotiz] = useState("");
-	const [laeuft, setLaeuft] = useState(false);
-	const [fehler, setFehler] = useState(false);
-	const id = useId();
-
-	const speichern = async (nummer: string | null) => {
-		setLaeuft(true);
-		setFehler(false);
-		const { error } = await supabaseClient.rpc("zuordnung_pruefen", {
-			p_match_id: zeile.match_id,
-			p_baumnummer: nummer,
-			p_notiz: notiz.trim() || null,
-		});
-		setLaeuft(false);
-		if (error) {
-			setFehler(true);
-			return;
-		}
-		onGeprueft();
-	};
-
-	const nummer = baumnummer.trim();
-	return (
-		<form
-			className="flex flex-col gap-2 border-t border-dashed border-bb-linie pt-3"
-			data-testid="faellliste-pruefung"
-			onSubmit={(e) => {
-				e.preventDefault();
-				if (nummer) {
-					speichern(nummer);
-				}
-			}}
-		>
-			<div className="flex flex-wrap items-end gap-2">
-				<label
-					className="flex flex-col text-xs text-bb-grau"
-					htmlFor={`${id}-nr`}
-				>
-					{t.baumnummer}
-					<input
-						id={`${id}-nr`}
-						value={baumnummer}
-						onChange={(e) => setBaumnummer(e.target.value)}
-						className="mt-1 h-10 w-36 border border-bb-linie-dunkel bg-white px-2 font-mono text-sm text-bb-tinte"
-					/>
-				</label>
-				<label
-					className="flex min-w-40 flex-1 flex-col text-xs text-bb-grau"
-					htmlFor={`${id}-notiz`}
-				>
-					{t.notiz}
-					<input
-						id={`${id}-notiz`}
-						value={notiz}
-						onChange={(e) => setNotiz(e.target.value)}
-						className="mt-1 h-10 border border-bb-linie-dunkel bg-white px-2 text-sm text-bb-tinte"
-					/>
-				</label>
-			</div>
-			<div className="flex flex-wrap gap-2">
-				<button
-					type="submit"
-					disabled={laeuft || !nummer}
-					className={`${knopf} bg-bb-gruen text-bb-blatt hover:bg-bb-tinte`}
-				>
-					{nummer && nummer === zeile.baumnummer ? t.bestaetigen : t.zuordnen}
-				</button>
-				<button
-					type="button"
-					disabled={laeuft}
-					onClick={() => speichern(null)}
-					className={`${knopf} border-[1.5px] border-bb-rost text-bb-rost hover:bg-bb-rost hover:text-bb-blatt`}
-				>
-					{t.keinBaum}
-				</button>
-			</div>
-			{fehler && (
-				<p role="alert" className="text-sm text-bb-rost">
-					{t.pruefFehler}
-				</p>
-			)}
-		</form>
+/** Neueste Liste zuerst, darin nach Stadtteil und Nummer wie in der Liste */
+function sortiert(zeilen: FaelllisteZeile[]): FaelllisteZeile[] {
+	return [...zeilen].sort(
+		(a, b) =>
+			b.stand.localeCompare(a.stand) ||
+			a.stadtteil.localeCompare(b.stadtteil, "de") ||
+			(a.nr ?? 0) - (b.nr ?? 0) ||
+			a.position - b.position,
 	);
-};
+}
 
-/** Stadtteil, Listennummer und Hinweise zur Zuordnung */
 const Herkunft: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
 	const t = useBaumbookText().faellliste;
 	return (
@@ -136,14 +52,9 @@ const Herkunft: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
 	);
 };
 
-const Eintrag: React.FC<{
-	zeile: FaelllisteZeile;
-	redaktion: boolean;
-	onGeprueft: () => void;
-}> = ({ zeile: z, redaktion, onGeprueft }) => {
+const Eintrag: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
 	const t = useBaumbookText().faellliste;
 	const setPathname = useUrlState((s) => s.setPathname);
-	const [pruefen, setPruefen] = useState(false);
 	const gilt = zuordnungGilt(z.qualitaet);
 	const ersatz = ersatzZugesagt(z);
 	let ersatzText = t.ersatzUnbekannt;
@@ -195,25 +106,7 @@ const Eintrag: React.FC<{
 						{gilt ? t.baum : t.moeglicherBaum} {z.baumnummer}
 					</a>
 				)}
-				{redaktion && pruefbar(z) && !pruefen && (
-					<button
-						type="button"
-						onClick={() => setPruefen(true)}
-						className="text-sm text-bb-grau underline hover:text-bb-rost"
-					>
-						{t.pruefen}
-					</button>
-				)}
 			</div>
-			{redaktion && pruefen && (
-				<Pruefung
-					zeile={z}
-					onGeprueft={() => {
-						setPruefen(false);
-						onGeprueft();
-					}}
-				/>
-			)}
 		</li>
 	);
 };
@@ -318,7 +211,6 @@ export const FaelllisteSeite: React.FC = () => {
 	const t = useBaumbookText().faellliste;
 	const url = useUrlState((s) => s.url);
 	const addSearchParam = useUrlState((s) => s.addSearchParam);
-	const redaktion = useIstRedaktion() === true;
 	const ansicht: Ansicht =
 		url.searchParams.get("ansicht") === "bilanz" ? "bilanz" : "eintraege";
 	const stadtteil = url.searchParams.get("stadtteil") ?? START_STADTTEIL;
@@ -327,28 +219,14 @@ export const FaelllisteSeite: React.FC = () => {
 	const [nurOffene, setNurOffene] = useState(false);
 	const auswahlId = useId();
 
-	const laden = useCallback(async () => {
-		const [z, b] = await Promise.all([
-			supabaseClient
-				.from("faellliste_zeilen")
-				.select("*")
-				.order("stand", { ascending: false })
-				.order("stadtteil")
-				.order("nr")
-				.order("position"),
-			supabaseClient
-				.from("faellliste_bilanz")
-				.select("*")
-				.order("stadtteil")
-				.order("strasse"),
-		]);
-		setZeilen(z.error ? [] : (z.data as FaelllisteZeile[]));
-		setBilanz(b.error ? [] : (b.data as BilanzZeile[]));
-	}, []);
-
 	useEffect(() => {
-		laden();
-	}, [laden]);
+		Promise.all([faelllisteLaden(), bilanzLaden()])
+			.then(([z, b]) => {
+				setZeilen(sortiert(z));
+				setBilanz(b);
+			})
+			.catch(() => setZeilen([]));
+	}, []);
 
 	const alleStadtteile = useMemo(() => stadtteile(bilanz), [bilanz]);
 	const sichtbar = useMemo(
@@ -443,17 +321,15 @@ export const FaelllisteSeite: React.FC = () => {
 
 				{zeilen !== null && ansicht === "eintraege" && (
 					<>
-						{redaktion && (
-							<label className="flex items-center gap-2 text-sm">
-								<input
-									type="checkbox"
-									checked={nurOffene}
-									onChange={(e) => setNurOffene(e.target.checked)}
-									className="h-4 w-4 accent-bb-gruen"
-								/>
-								{t.nurOffene}
-							</label>
-						)}
+						<label className="flex items-center gap-2 text-sm">
+							<input
+								type="checkbox"
+								checked={nurOffene}
+								onChange={(e) => setNurOffene(e.target.checked)}
+								className="h-4 w-4 accent-bb-gruen"
+							/>
+							{t.nurOffene}
+						</label>
 						{listen.length === 0 && (
 							<p className="font-serif italic text-bb-grau">{t.leer}</p>
 						)}
@@ -467,12 +343,7 @@ export const FaelllisteSeite: React.FC = () => {
 								</h2>
 								<ul className="flex flex-col gap-3">
 									{l.zeilen.map((z) => (
-										<Eintrag
-											key={z.match_id}
-											zeile={z}
-											redaktion={redaktion}
-											onGeprueft={laden}
-										/>
+										<Eintrag key={z.match_id} zeile={z} />
 									))}
 								</ul>
 							</section>

@@ -31,15 +31,16 @@ const de: InfoText = {
 			absaetze: [
 				"Karte: Jeder Punkt ist ein Straßenbaum. Ein Klick schlägt sein Blatt auf.",
 				"Filter: Gattung, Art, Stammumfang, Pflanzjahr, Krone und Status lassen sich kombinieren. Der Link in der Adresszeile enthält den Filter und lässt sich teilen.",
-				"Nachrichten: Angemeldet kannst Du einem Baum eine Nachricht anpinnen.",
+				"Nachrichten: Du kannst jedem Baum eine Nachricht anpinnen. Ein Konto brauchst Du nicht, nur einen Namen.",
 			],
 		},
 		{
 			titel: "Regeln für Nachrichten",
 			absaetze: [
-				"Jede Nachricht wird vor der Veröffentlichung geprüft, in der Regel innerhalb von 48 Stunden. Bis dahin siehst nur Du sie.",
-				"Höchstens 500 Zeichen und 10 Nachrichten am Tag. Keine Werbung, keine Beleidigungen, keine persönlichen Daten anderer.",
-				"Jede Nachricht lässt sich melden. Ab zwei Meldungen ist sie bis zur erneuten Prüfung ausgeblendet. Wer wiederholt gegen die Regeln verstößt, wird gesperrt.",
+				"Jede Nachricht wird vor der Veröffentlichung geprüft, in der Regel innerhalb von 48 Stunden.",
+				"Höchstens 500 Zeichen. Keine Werbung, keine Beleidigungen, keine persönlichen Daten anderer.",
+				"Jede Nachricht lässt sich melden. Die Moderation prüft sie dann erneut.",
+				"Gespeichert werden Name, Text und Zeitpunkt. IP-Adressen speichern wir nicht.",
 			],
 		},
 		{
@@ -47,6 +48,7 @@ const de: InfoText = {
 			absaetze: [
 				"Grundlage ist das [Straßenbaumkataster der Freien und Hansestadt Hamburg](https://metaver.de/trefferanzeige?cmd=doShowDocument&docuuid=C1C61928-C602-4E37-AF31-2D23901E2540), Stand 1. Januar 2026, abgerufen über die OGC-Schnittstelle api.hamburg.de. In Finkenwerder sind das 1.609 Bäume.",
 				"Das Kataster enthält nur Straßenbäume, keine Bäume in Parks, auf Privatgrund oder an Gewässern. Maße und Pflanzjahre stammen aus der Verwaltung und können Lücken haben.",
+				"Wie Fällungen, Ersatz und Bilanz berechnet werden, steht unter „So rechnen wir“. Dort gibt es alle Daten zum Herunterladen.",
 			],
 		},
 		{
@@ -84,15 +86,16 @@ const en: InfoText = {
 			absaetze: [
 				"Map: every dot is a street tree. Click one to open its sheet.",
 				"Filter: genus, species, trunk girth, planting year, crown and status can be combined. The link in the address bar contains the filter and can be shared.",
-				"Messages: once logged in, you can pin a message to a tree.",
+				"Messages: you can pin a message to any tree. No account needed, just a name.",
 			],
 		},
 		{
 			titel: "Rules for messages",
 			absaetze: [
-				"Every message is reviewed before it is published, usually within 48 hours. Until then only you can see it.",
-				"At most 500 characters and 10 messages a day. No advertising, no insults, no personal data of others.",
-				"Every message can be reported. After two reports it is hidden until it has been reviewed again. Accounts that break the rules repeatedly are blocked.",
+				"Every message is reviewed before it is published, usually within 48 hours.",
+				"At most 500 characters. No advertising, no insults, no personal data of others.",
+				"Every message can be reported. Moderators then review it again.",
+				"We store name, text and time. We do not store IP addresses.",
 			],
 		},
 		{
@@ -100,6 +103,7 @@ const en: InfoText = {
 			absaetze: [
 				"The source is the [street tree register of the Free and Hanseatic City of Hamburg](https://metaver.de/trefferanzeige?cmd=doShowDocument&docuuid=C1C61928-C602-4E37-AF31-2D23901E2540), as of 1 January 2026, retrieved via the OGC interface api.hamburg.de. Finkenwerder has 1,609 trees.",
 				"The register only covers street trees, not trees in parks, on private land or along waterways. Measurements and planting years come from the administration and may have gaps.",
+				"How fellings, replacements and the balance are calculated is explained under “How we count”, with all data for download.",
 			],
 		},
 		{

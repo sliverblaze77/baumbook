@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { useUrlState } from "../../components/router/store";
-import { supabaseClient } from "../../auth/supabase-client";
+import { DATEN_URL, faelllisteLaden } from "../daten";
+import { baeumeMitNachrichten } from "../nachrichten-api";
+import { zuordnungGilt } from "../faellliste/faellliste-logik";
 import {
 	BaumFilter,
 	BaumMerkmale,
@@ -13,14 +15,14 @@ import {
 } from "./filter-logik";
 
 export const BAEUME_URL: string =
-	import.meta.env.VITE_TREES_GEOJSON_URL ?? "/data/trees.geojson";
+	import.meta.env.VITE_TREES_GEOJSON_URL ?? `${DATEN_URL}/karte.geojson`;
 
 interface BaumFilterState {
 	filter: BaumFilter;
 	baeume: BaumMerkmale[] | null;
 	kontext: FilterKontext;
 	ladeBaeume: () => Promise<void>;
-	/** Lädt Beiträge und Fälllisten-Zuordnungen live aus der Datenbank. */
+	/** Lädt Bäume mit Nachrichten (Dienst) und Fälllisten-Zuordnungen (Dateien). */
 	ladeKontext: () => Promise<void>;
 	setSchalter: (feld: "faellliste" | "beitraege", an: boolean) => void;
 	umschalten: (feld: "gattungen" | "arten" | "status", wert: string) => void;
@@ -52,16 +54,24 @@ export const useBaumFilterStore = create<BaumFilterState>()((set, get) => ({
 	kontext: LEERER_KONTEXT,
 
 	ladeKontext: async () => {
-		const ids = async (sicht: string): Promise<Set<string> | null> => {
-			const { data, error } = await supabaseClient.from(sicht).select("baumid");
-			if (error || !data) {
+		const ids = async (
+			laden: () => Promise<(number | null)[]>,
+		): Promise<Set<string> | null> => {
+			try {
+				return new Set(
+					(await laden()).filter((x) => x !== null).map((x) => String(x)),
+				);
+			} catch {
 				return null;
 			}
-			return new Set(data.map((z: { baumid: number }) => String(z.baumid)));
 		};
 		const [mitBeitraegen, aufFaellliste] = await Promise.all([
-			ids("baum_beitraege"),
-			ids("baum_faellliste"),
+			ids(baeumeMitNachrichten),
+			ids(async () =>
+				(await faelllisteLaden())
+					.filter((z) => zuordnungGilt(z.qualitaet))
+					.map((z) => z.baumid),
+			),
 		]);
 		const alt = get().kontext;
 		set({
