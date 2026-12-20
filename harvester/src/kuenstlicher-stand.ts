@@ -7,7 +7,7 @@
  * Aufruf:
  *   node --experimental-strip-types harvester/src/kuenstlicher-stand.ts \
  *     data/snapshots/2026-01-01/finkenwerder.geojson.gz /tmp/stand-2027
- * Danach import.ts mit /tmp/stand-2027/finkenwerder.geojson.gz und --stadtteil Finkenwerder.
+ * Danach: npm run baumbuch -- --stand /tmp/stand-2027/finkenwerder.geojson.gz --ziel /tmp/daten-2027
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";

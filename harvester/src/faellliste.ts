@@ -67,6 +67,8 @@ export interface Zuordnung extends ListenBaum {
 	qualitaet: Qualitaet;
 	abweichung_cm: number | null;
 	kandidaten: number;
+	/** von der Redaktion festgelegt (manuelle-zuordnungen.json) */
+	geprueft?: boolean;
 }
 
 // ---------------------------------------------------------------- Text lesen
@@ -334,7 +336,8 @@ export function indexBauen(baeume: KatasterBaum[], bezirk: string): Index {
 export interface ManuelleZuordnung {
 	strasse_roh: string;
 	stu: number;
-	baumnummer: string;
+	/** null: die Redaktion hat geprüft, es gibt keinen passenden Baum */
+	baumnummer: string | null;
 	notiz?: string;
 }
 
@@ -345,8 +348,12 @@ export function zuordnen(
 	manuell: ManuelleZuordnung[] = [],
 ): { eintrag: Eintrag; baeume: Zuordnung[] }[] {
 	const alle = [...index.nachStrasse.values()].flat();
-	const vorgabe = new Map<string, KatasterBaum>();
+	const vorgabe = new Map<string, KatasterBaum | null>();
 	for (const m of manuell) {
+		if (m.baumnummer === null) {
+			vorgabe.set(`${m.strasse_roh}|${m.stu}`, null);
+			continue;
+		}
 		const b = alle.find((x) => x.baumnummer === m.baumnummer);
 		if (!b) throw new Error(`Manuelle Zuordnung: Baumnummer ${m.baumnummer} nicht im Kataster`);
 		vorgabe.set(`${m.strasse_roh}|${m.stu}`, b);
@@ -378,6 +385,9 @@ export function zuordnen(
 
 				const stu = lb.stu;
 				const fest = vorgabe.get(`${eintrag.strasse_roh}|${stu}`);
+				if (fest === null) {
+					return { ...basis, qualitaet: "kein_treffer", kandidaten: 0, geprueft: true };
+				}
 				if (fest) {
 					return {
 						...basis,
@@ -385,6 +395,7 @@ export function zuordnen(
 						abweichung_cm: fest.stammumfang === null ? null : Math.abs(fest.stammumfang - stu),
 						qualitaet: "manuell",
 						kandidaten: 1,
+						geprueft: true,
 					};
 				}
 				const kandidaten = gleicheGattung
