@@ -28,11 +28,11 @@ jobs:
   dienst:
     name: Nachrichtendienst
     runs-on: ubuntu-latest
+    # Wie auf dem VPS: AlmaLinux 9 mit seinem Python 3.9
+    container: almalinux:9
     steps:
+      - run: dnf -y -q install python3
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
       - name: Tests
         working-directory: dienst
         run: python -m unittest -v
@@ -47,9 +47,6 @@ jobs:
           node-version-file: app/.nvmrc
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.9"
       - working-directory: app
         run: npm ci
       - working-directory: app
