@@ -18,13 +18,13 @@ export interface BaumFilter {
 	status: string[];
 	/** nur Bäume auf einer Fällliste */
 	faellliste: boolean;
-	/** nur Bäume mit freigegebenen Nachrichten oder Fotos */
+	/** nur Bäume mit freigegebenen Nachrichten (Fotos folgen später) */
 	beitraege: boolean;
 }
 
 /** Daten, die nicht in trees.geojson stehen, sondern live aus der Datenbank kommen. */
 export interface FilterKontext {
-	/** Baum-IDs (baumid als Text) mit Nachrichten oder Fotos */
+	/** Baum-IDs (baumid als Text) mit freigegebenen Nachrichten */
 	mitBeitraegen: ReadonlySet<string>;
 	/** Baum-IDs mit gültiger Zuordnung zu einer Fällliste (F4) */
 	aufFaellliste: ReadonlySet<string>;

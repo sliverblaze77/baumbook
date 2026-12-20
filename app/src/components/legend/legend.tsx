@@ -1,5 +1,6 @@
 import React from "react";
-import { LegendButton } from "../buttons/legend-button";
+// Baumbuch: eigene Legende (Fällliste, Ersatz, nicht mehr im Kataster) statt Gieß-Farben
+import { Legende } from "../../baumbuch/legende";
 import { useSplashStore } from "../splash/splash-store";
 import { useTreeStore } from "../tree-detail/stores/tree-store";
 import { useFilterStore } from "../filter/filter-store";
@@ -24,7 +25,7 @@ export const Legend: React.FC = () => {
 			${isLegendVisibleDesktop ? "lg:block" : "lg:hidden"}
 			`}
 		>
-			<LegendButton />
+			<Legende />
 		</div>
 	);
 };

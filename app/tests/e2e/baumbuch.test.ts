@@ -124,3 +124,12 @@ test("Suchzeile sitzt oben auf der Karte, auch auf dem Handy", async ({
 	const box = await suche.boundingBox();
 	expect(box?.y ?? 999).toBeLessThan(100);
 });
+
+test("Legende erklärt die Kartenfarben des Baumbuchs", async ({ page }) => {
+	await page.goto("/map");
+	await page.getByRole("button", { name: "Legende" }).click();
+	const legende = page.getByTestId("legende");
+	await expect(legende).toContainText("Steht auf einer Fällliste");
+	await expect(legende).toContainText("Nicht mehr im Kataster");
+	await expect(legende).not.toContainText("Gieß");
+});
