@@ -39,19 +39,39 @@ sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
 
 ## Ausrollen
 
-Vom Mac im Repo: `betrieb/ausrollen.sh`. Das Skript prüft die Daten gegen die Rohdaten, baut die Oberfläche und lädt sie hoch. Der Mapbox-Token steht in `app/.env.production.local` (nie committen):
+Automatisch nach jedem Merge auf `main`:
 
-```
-VITE_MAPBOX_API_KEY=pk.…
+1. GitHub Actions „Prüfen“ rechnet die Daten nach und testet.
+2. Ist alles grün, baut „Ausliefern“ die Seite und legt sie auf den Branch `ausgeliefert` (nur der neueste Stand).
+3. Auf dem VPS holt `abholen.sh` alle 5 Minuten diesen Branch und übernimmt neue Stände nach `/opt/baumbuch/site`.
+
+GitHub hat keinen Zugang zum VPS, der VPS liest nur. Hat sich `dienst/nachrichten.py` geändert, steht das in `/opt/baumbuch/abholen.log`, dann `sudo systemctl restart baumbuch-nachrichten`.
+
+Von Hand auslösen: Actions → Ausliefern → „Run workflow“. Auf dem VPS sofort holen: `/opt/baumbuch/dienst/abholen.sh --immer`.
+
+### Einmalig einrichten
+
+1. GitHub: Settings → Secrets and variables → Actions → „New repository secret“, Name `MAPBOX_TOKEN`, Wert der pk-Schlüssel. Bei Mapbox den Schlüssel per „URL restrictions“ auf `https://baumbuch.finkenwerder-zaehlt.de` beschränken.
+2. Nach dem ersten Lauf von „Ausliefern“ auf dem VPS als hadag:
+
+```sh
+# öffentliches Repo:
+git clone --single-branch -b ausgeliefert https://github.com/sliverblaze77/baumbook.git /opt/baumbuch/ausgeliefert
+# privates Repo: vorher einen Deploy-Key anlegen (ssh-keygen -t ed25519 -f ~/.ssh/baumbuch_lesen -N ""),
+# den öffentlichen Teil unter Settings → Deploy keys nur mit Leserecht eintragen und über
+# git@github.com:sliverblaze77/baumbook.git mit GIT_SSH_COMMAND="ssh -i ~/.ssh/baumbuch_lesen" klonen.
+cp /opt/baumbuch/ausgeliefert/dienst/abholen.sh /opt/baumbuch/dienst/
+/opt/baumbuch/dienst/abholen.sh --immer
+(crontab -l; echo "*/5 * * * * /opt/baumbuch/dienst/abholen.sh >> /opt/baumbuch/abholen.log 2>&1") | crontab -
 ```
 
-Hat sich `dienst/nachrichten.py` geändert: `sudo systemctl restart baumbuch-nachrichten`.
+Notweg ohne GitHub: vom Mac im Repo `betrieb/ausrollen.sh` (braucht `app/.env.production.local` mit `VITE_MAPBOX_API_KEY=pk.…`, nie committen).
 
 ## Neuer Jahresstand
 
 1. `cd harvester && npm run snapshot` sichert den Stand nach `data/snapshots/<stichtag>/`.
 2. `npm run baumbuch` schreibt alle Dateien nach `app/public/daten`.
-3. Pull Request. GitHub Actions rechnet nach. Nach dem Merge ausrollen.
+3. Pull Request. GitHub Actions rechnet nach. Nach dem Merge rollt der VPS den Stand selbst aus.
 
 ## Moderation
 

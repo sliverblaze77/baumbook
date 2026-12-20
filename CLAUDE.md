@@ -11,7 +11,7 @@ Seit 20.12.2026 ohne Supabase: Daten als Dateien, ein kleiner Dienst nur für Na
 - `app/public/daten/` – erzeugte Daten (Karte, Baumblätter, Fällliste, Bilanz, Stand). Nie von Hand ändern, nur mit `npm run baumbuch`.
 - `harvester/` – Skripte ohne Abhängigkeiten: Kataster sichern (`snapshot.ts`), alle Seitendaten erzeugen (`baumbuch.ts`), Jahresvergleich (`jahresstaende.ts`), Fälllisten zuordnen (`faellliste.ts`).
 - `dienst/nachrichten.py` – Nachrichten (F13) und Moderation (F14), Python-Standardbibliothek und SQLite.
-- `betrieb/` – Caddy-Block, systemd-Unit, Sicherung, Ausrollskript für den VPS.
+- `betrieb/` – Caddy-Block, systemd-Unit, Sicherung, Abholskript für den VPS (`abholen.sh`, holt den von Actions gebauten Branch `ausgeliefert`), Notweg `ausrollen.sh`.
 - `data/snapshots/<stichtag>/` – gesicherte Jahresstände des Straßenbaumkatasters. Niemals ändern, nur neue Stände hinzufügen.
 - `data/faelllisten/` – Fälllisten (PDF und Text), `listen.json`, händische Zuordnungen mit Begründung in `manuelle-zuordnungen.json` (`baumnummer: null` heißt „kein Baum“).
 - Herkunft der übernommenen Stände: [UPSTREAM.md](UPSTREAM.md).
