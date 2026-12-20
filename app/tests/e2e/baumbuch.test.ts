@@ -114,3 +114,13 @@ test("Kein Konto mehr: Navigation ohne Profil", async ({ page }) => {
 	await page.goto("/profile");
 	await expect(page.getByRole("link", { name: "Methode" })).toBeVisible();
 });
+
+test("Suchzeile sitzt oben auf der Karte, auch auf dem Handy", async ({
+	page,
+}) => {
+	await page.goto("/map");
+	const suche = page.getByPlaceholder(/Suche nach einer Adresse/);
+	await expect(suche).toBeVisible();
+	const box = await suche.boundingBox();
+	expect(box?.y ?? 999).toBeLessThan(100);
+});

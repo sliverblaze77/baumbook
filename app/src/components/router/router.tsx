@@ -95,8 +95,8 @@ export const Router: React.FC = () => {
 							</div>
 						</div>
 					)}
-					{/* Baumbuch: auf dem Handy verdeckt die Legende sonst das Baumblatt */}
-					<div className={treeId ? "hidden lg:block" : ""}>
+					{/* Baumbuch: auf dem Handy verdeckt die Legende sonst das Baumblatt. „contents“, damit die Hülle kein eigenes Flex-Element ist (sonst rutscht die Suche in die Mitte) */}
+					<div className={treeId ? "hidden lg:contents" : "contents"}>
 						<Legend />
 					</div>
 					{treeId && isMapLoaded && <BaumBlatt />}
