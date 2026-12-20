@@ -1,0 +1,60 @@
+# Baumbuch: Baut nach jedem erfolgreichen „Prüfen“ auf main die Seite und legt sie
+# auf den Branch „ausgeliefert“. Der VPS holt sie dort ab (betrieb/abholen.sh).
+# GitHub bekommt so keinen Zugang zum VPS.
+name: Ausliefern
+
+on:
+  workflow_run:
+    workflows: [Prüfen]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ausliefern
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    name: Seite bauen und ausliefern
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - working-directory: app
+        run: npm ci
+      - name: Oberfläche bauen
+        working-directory: app
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
+        run: |
+          test -n "$MAPBOX_TOKEN" || { echo "Secret MAPBOX_TOKEN fehlt"; exit 1; }
+          echo "VITE_MAPBOX_API_KEY=$MAPBOX_TOKEN" > .env.production.local
+          npm run build
+          rm .env.production.local
+      - name: Auf Branch „ausgeliefert“ legen
+        run: |
+          quelle=$(git rev-parse HEAD)
+          rm -rf /tmp/aus && mkdir -p /tmp/aus/dienst
+          cp -r app/dist /tmp/aus/site
+          cp dienst/nachrichten.py betrieb/sicherung.sh betrieb/abholen.sh /tmp/aus/dienst/
+          echo "$quelle" > /tmp/aus/QUELLE
+          cd /tmp/aus
+          git init -q -b ausgeliefert
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Ausgeliefert aus $quelle"
+          # Nur der neueste Stand zählt, die Geschichte steht auf main.
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ausgeliefert
+          echo "Ausgeliefert aus $quelle" >> "$GITHUB_STEP_SUMMARY"
