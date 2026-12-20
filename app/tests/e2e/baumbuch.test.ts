@@ -131,5 +131,6 @@ test("Legende erklärt die Kartenfarben des Baumbuchs", async ({ page }) => {
 	const legende = page.getByTestId("legende");
 	await expect(legende).toContainText("Steht auf einer Fällliste");
 	await expect(legende).toContainText("Nicht mehr im Kataster");
+	await expect(legende).toContainText("Treffer des Filters");
 	await expect(legende).not.toContainText("Gieß");
 });

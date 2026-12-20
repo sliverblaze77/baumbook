@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { useBaumbuchText } from "./i18n";
-import { FAELLLISTE_FARBE } from "./filter/use-baum-filter-karte";
+import { FAELLLISTE_FARBE, TREFFER_FARBE } from "./filter/use-baum-filter-karte";
 
 const GRUEN = "#3e6b3f";
 const DUNKELGRUEN = "#1f3d2b";
 
 const Punkt: React.FC<{
-	art: "baum" | "faellliste" | "ersatz" | "weg" | "filter";
+	art: "baum" | "faellliste" | "ersatz" | "weg" | "filter" | "treffer";
 }> = ({ art }) => {
 	const stil = {
 		baum: { fill: GRUEN, stroke: "none" },
@@ -14,23 +14,24 @@ const Punkt: React.FC<{
 		ersatz: { fill: GRUEN, stroke: DUNKELGRUEN },
 		weg: { fill: "#f4eee2", stroke: "#8a8174" },
 		filter: { fill: "#CBCBCB", stroke: "none" },
+		treffer: { fill: GRUEN, stroke: TREFFER_FARBE },
 	}[art];
 	return (
 		<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-			{art === "ersatz" && (
+			{(art === "ersatz" || art === "treffer") && (
 				<circle
 					cx="9"
 					cy="9"
 					r="8"
 					fill="none"
 					stroke={stil.stroke}
-					strokeWidth="1.5"
+					strokeWidth={art === "treffer" ? 2 : 1.5}
 				/>
 			)}
 			<circle
 				cx="9"
 				cy="9"
-				r={art === "ersatz" ? 5 : 6.5}
+				r={art === "ersatz" || art === "treffer" ? 5 : 6.5}
 				fill={stil.fill}
 				stroke={art === "weg" ? stil.stroke : "none"}
 				strokeWidth="1.5"
@@ -49,6 +50,7 @@ export const Legende: React.FC = () => {
 		["ersatz", t.ersatz],
 		["weg", t.weg],
 		["filter", t.filter],
+		["treffer", t.treffer],
 	] as const;
 
 	return (

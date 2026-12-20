@@ -62,6 +62,9 @@ export function useMapSetup(
 			maxZoom: MAP_MAX_ZOOM_LEVEL,
 			pitch: isMobile ? 0 : MAP_PITCH_DEGREES,
 			testMode,
+			// Baumbuch: Keine 3D-Bäume aus OpenStreetMap. Alle Bäume auf der Karte
+			// stammen aus dem Straßenbaumkataster, sonst passen Punkte und Bäume nicht zusammen.
+			config: { basemap: { show3dTrees: false } },
 		});
 
 		initializedMap.dragRotate.disable();

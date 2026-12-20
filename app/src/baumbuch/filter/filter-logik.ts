@@ -44,6 +44,9 @@ export interface BaumMerkmale {
 	pflanzjahr?: number | null;
 	krone?: number | null;
 	status?: string;
+	/** Lage aus der Geometrie, für das Heranzoomen an die Treffer */
+	lng?: number;
+	lat?: number;
 }
 
 /** Grenzen der Schieberegler. Am oberen Ende von Stammumfang und Krone heißt der Wert „und mehr“. */
@@ -290,4 +293,30 @@ export function anzahlTreffer(
 		}
 	}
 	return n;
+}
+
+export type Rahmen = [[number, number], [number, number]];
+
+/** Rahmen um alle Treffer mit Lage, null ohne Treffer. */
+export function trefferRahmen(
+	baeume: BaumMerkmale[],
+	f: BaumFilter,
+	k: FilterKontext = LEERER_KONTEXT,
+): { rahmen: Rahmen; anzahl: number } | null {
+	let anzahl = 0;
+	let w = Infinity;
+	let s = Infinity;
+	let o = -Infinity;
+	let n = -Infinity;
+	for (const b of baeume) {
+		if (b.lng === undefined || b.lat === undefined || !passt(b, f, k)) {
+			continue;
+		}
+		anzahl++;
+		w = Math.min(w, b.lng);
+		o = Math.max(o, b.lng);
+		s = Math.min(s, b.lat);
+		n = Math.max(n, b.lat);
+	}
+	return anzahl ? { rahmen: [[w, s], [o, n]], anzahl } : null;
 }

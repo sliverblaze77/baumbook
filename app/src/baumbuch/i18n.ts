@@ -135,6 +135,7 @@ export interface BaumbuchContent {
 		ersatz: string;
 		weg: string;
 		filter: string;
+		treffer: string;
 	};
 	moderation: {
 		nav: string;
@@ -321,6 +322,7 @@ const de: BaumbuchContent = {
 		ersatz: "Ersatzpflanzung erkannt",
 		weg: "Nicht mehr im Kataster",
 		filter: "Passt nicht zum Filter",
+		treffer: "Treffer des Filters",
 	},
 	moderation: {
 		nav: "Prüfen",
@@ -513,6 +515,7 @@ const en: BaumbuchContent = {
 		ersatz: "Replacement detected",
 		weg: "No longer in the register",
 		filter: "Does not match the filter",
+		treffer: "Matches the filter",
 	},
 	moderation: {
 		nav: "Review",
