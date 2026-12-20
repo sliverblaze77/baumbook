@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baumbook: Nachrichten an Bäume (F13) und ihre Moderation (F14).
+"""Baumbuch: Nachrichten an Bäume (F13) und ihre Moderation (F14).
 
 Kleiner Dienst ohne Abhängigkeiten außer der Python-Standardbibliothek (≥ 3.9) und SQLite.
 Läuft hinter Caddy auf 127.0.0.1. Caddy schützt /api/moderation/ mit einem Passwort.
@@ -22,9 +22,9 @@ Aufruf
   python3 nachrichten.py --sicherung <datei>  Datenbank konsistent kopieren (für cron)
 
 Umgebung
-  BAUMBOOK_DB     Pfad der SQLite-Datei (Standard: ./nachrichten.sqlite)
-  BAUMBOOK_DATEN  Ordner mit den erzeugten Daten (baum/<id>.json), prüft Baum-IDs
-  BAUMBOOK_PORT   Port auf 127.0.0.1 (Standard: 8095)
+  BAUMBUCH_DB     Pfad der SQLite-Datei (Standard: ./nachrichten.sqlite)
+  BAUMBUCH_DATEN  Ordner mit den erzeugten Daten (baum/<id>.json), prüft Baum-IDs
+  BAUMBUCH_PORT   Port auf 127.0.0.1 (Standard: 8095)
 """
 
 import json
@@ -227,7 +227,7 @@ class Speicher:
 
 def handler_fuer(speicher: Speicher, limit: Limit, melde_limit: Limit):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "baumbook-nachrichten"
+        server_version = "baumbuch-nachrichten"
         sys_version = ""
 
         def log_message(self, format: str, *args: object) -> None:  # noqa: A002
@@ -355,15 +355,15 @@ def server(speicher: Speicher, port: int) -> ThreadingHTTPServer:
 
 
 def main(argv: List[str]) -> int:
-    db = os.environ.get("BAUMBOOK_DB", "nachrichten.sqlite")
-    daten = os.environ.get("BAUMBOOK_DATEN") or None
+    db = os.environ.get("BAUMBUCH_DB", "nachrichten.sqlite")
+    daten = os.environ.get("BAUMBUCH_DATEN") or None
     speicher = Speicher(db, daten)
     if len(argv) == 3 and argv[1] == "--sicherung":
         speicher.sichern(argv[2])
         return 0
-    port = int(os.environ.get("BAUMBOOK_PORT", "8095"))
+    port = int(os.environ.get("BAUMBUCH_PORT", "8095"))
     httpd = server(speicher, port)
-    sys.stderr.write(f"Baumbook-Nachrichten auf 127.0.0.1:{port}, Datenbank {db}\n")
+    sys.stderr.write(f"Baumbuch-Nachrichten auf 127.0.0.1:{port}, Datenbank {db}\n")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -8,8 +8,8 @@ import { useMapPumpsInteraction } from "./use-map-pumps-interaction";
 import { useFilterStore } from "../../filter/filter-store";
 import { usePumpIconStyle } from "./use-pump-icon-style";
 import { useMapInteraction } from "./use-map-interaction";
-// Baumbook: Kartenquelle aus den erzeugten Dateien
-import { BAEUME_URL } from "../../../baumbook/filter/filter-store";
+// Baumbuch: Kartenquelle aus den erzeugten Dateien
+import { BAEUME_URL } from "../../../baumbuch/filter/filter-store";
 
 export function useMapSetup(
 	mapContainer: React.MutableRefObject<HTMLDivElement | null>,
@@ -68,7 +68,7 @@ export function useMapSetup(
 		initializedMap.touchZoomRotate.disableRotation();
 
 		initializedMap.on("load", async () => {
-			// Baumbook: Für den Piloten (1.609 Bäume) reicht eine GeoJSON-Quelle,
+			// Baumbuch: Für den Piloten (1.609 Bäume) reicht eine GeoJSON-Quelle,
 			// erzeugt von harvester/src/baumbuch.ts. Ab ganz Hamburg: Vektorkacheln.
 			initializedMap.addSource("trees", {
 				type: "geojson",
@@ -90,7 +90,7 @@ export function useMapSetup(
 				},
 			});
 
-			// Baumbook: Pumpen gibt es nur, wenn eine Quelle konfiguriert ist.
+			// Baumbuch: Pumpen gibt es nur, wenn eine Quelle konfiguriert ist.
 			if (!import.meta.env.VITE_MAP_PUMPS_SOURCE_URL) {
 				setIsMapLoaded(true);
 				return;
@@ -177,5 +177,5 @@ export function useMapSetup(
 		setMap(initializedMap);
 	}, [mapContainer]);
 
-	// Baumbook: keine Gießdaten, daher kein Laden von todaysWaterings
+	// Baumbuch: keine Gießdaten, daher kein Laden von todaysWaterings
 }

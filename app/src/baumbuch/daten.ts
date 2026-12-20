@@ -1,5 +1,5 @@
 /**
- * Baumbook: Zugriff auf die erzeugten Dateien (harvester/src/baumbuch.ts).
+ * Baumbuch: Zugriff auf die erzeugten Dateien (harvester/src/baumbuch.ts).
  * Kein Server nötig, Caddy liefert sie statisch aus.
  */
 import { BaumSeite } from "./types";

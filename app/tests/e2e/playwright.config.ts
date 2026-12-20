@@ -5,12 +5,15 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * Baumbook: Ende-zu-Ende-Tests gegen den gebauten Stand (vite preview) und den echten
+ * Baumbuch: Ende-zu-Ende-Tests gegen den gebauten Stand (vite preview) und den echten
  * Nachrichtendienst mit frischer SQLite-Datei. Ohne Mapbox: einfarbiger Kartenstil.
  */
 const port = 4173;
 const dienstPort = 8095;
-const db = join(mkdtempSync(join(tmpdir(), "baumbook-e2e-")), "nachrichten.sqlite");
+const db = join(
+	mkdtempSync(join(tmpdir(), "baumbuch-e2e-")),
+	"nachrichten.sqlite",
+);
 const basis = `http://localhost:${port}`;
 const app = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 
@@ -40,9 +43,9 @@ export default defineConfig({
 			cwd: app,
 			url: `http://127.0.0.1:${dienstPort}/api/gesund`,
 			env: {
-				BAUMBOOK_DB: db,
-				BAUMBOOK_DATEN: "public/daten",
-				BAUMBOOK_PORT: String(dienstPort),
+				BAUMBUCH_DB: db,
+				BAUMBUCH_DATEN: "public/daten",
+				BAUMBUCH_PORT: String(dienstPort),
 			},
 			reuseExistingServer: false,
 		},

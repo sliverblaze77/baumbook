@@ -1,6 +1,6 @@
-# Baumbook auf dem VPS. Nach /etc/caddy/baumbook.caddy kopieren und im Caddyfile importieren.
+# Baumbuch auf dem VPS. Nach /etc/caddy/baumbuch.caddy kopieren und im Caddyfile importieren.
 # <PASSWORT-HASH> ersetzen durch die Ausgabe von: caddy hash-password
-baumbook.finkenwerder-zaehlt.de {
+baumbuch.finkenwerder-zaehlt.de {
 	encode zstd gzip
 
 	header {
@@ -22,7 +22,7 @@ baumbook.finkenwerder-zaehlt.de {
 	}
 
 	handle {
-		root * /opt/baumbook/site
+		root * /opt/baumbuch/site
 		@assets path /assets/*
 		header @assets Cache-Control "public, max-age=31536000, immutable"
 		@daten path /daten/*

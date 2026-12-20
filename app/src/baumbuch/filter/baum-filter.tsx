@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { useFilterStore } from "../../components/filter/filter-store";
 import { useI18nStore } from "../../i18n/i18n-store";
-import { useBaumbookText } from "../i18n";
+import { useBaumbuchText } from "../i18n";
 import { useBaumFilterStore } from "./filter-store";
 import {
 	Auswahl,
@@ -43,7 +43,7 @@ const Schieberegler: React.FC<{
 	einheit: string;
 	offen: boolean;
 }> = ({ feld, titel, einheit, offen }) => {
-	const t = useBaumbookText().filter;
+	const t = useBaumbuchText().filter;
 	const sprache = useI18nStore((s) => s.language);
 	const bereich = useBaumFilterStore((s) => s.filter[feld]);
 	const setBereich = useBaumFilterStore((s) => s.setBereich);
@@ -124,7 +124,7 @@ const ArtAuswahl: React.FC<{ gattungen: Auswahl[]; arten: Auswahl[] }> = ({
 	gattungen,
 	arten,
 }) => {
-	const t = useBaumbookText().filter;
+	const t = useBaumbuchText().filter;
 	const sprache = useI18nStore((s) => s.language);
 	const filter = useBaumFilterStore((s) => s.filter);
 	const umschalten = useBaumFilterStore((s) => s.umschalten);
@@ -211,7 +211,7 @@ const ArtAuswahl: React.FC<{ gattungen: Auswahl[]; arten: Auswahl[] }> = ({
 };
 
 export const BaumFilter: React.FC = () => {
-	const t = useBaumbookText().filter;
+	const t = useBaumbuchText().filter;
 	const sprache = useI18nStore((s) => s.language);
 	const hideFilterView = useFilterStore((s) => s.hideFilterView);
 	const {

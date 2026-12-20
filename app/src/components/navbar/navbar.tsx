@@ -4,11 +4,11 @@ import { MapIcon } from "../icons/map-icon";
 import { InfoIcon } from "../icons/info-icon";
 import { useI18nStore } from "../../i18n/i18n-store";
 import { LanguageToggle } from "../router/languageToggle";
-import { useBaumbookText } from "../../baumbook/i18n";
-import { PinIcon } from "../../baumbook/moderation/pin-icon";
-// Baumbook: Fällliste und Bilanz (M4), „So rechnen wir“
-import { ListeIcon } from "../../baumbook/faellliste/liste-icon";
-import { MethodikIcon } from "../../baumbook/methodik/methodik-icon";
+import { useBaumbuchText } from "../../baumbuch/i18n";
+import { PinIcon } from "../../baumbuch/moderation/pin-icon";
+// Baumbuch: Fällliste und Bilanz (M4), „So rechnen wir“
+import { ListeIcon } from "../../baumbuch/faellliste/liste-icon";
+import { MethodikIcon } from "../../baumbuch/methodik/methodik-icon";
 
 export const Navbar: React.FC = () => {
 	const i18n = useI18nStore().i18n();
@@ -16,25 +16,25 @@ export const Navbar: React.FC = () => {
 	const setPathname = useUrlState((state) => state.setPathname);
 	const url = useUrlState((state) => state.url);
 
-	const baumbookText = useBaumbookText();
+	const baumbuchText = useBaumbuchText();
 	const navItems = [
 		{ label: i18n.navbar.map, path: "/map", icon: <MapIcon /> },
 		{
-			label: baumbookText.faellliste.nav,
+			label: baumbuchText.faellliste.nav,
 			path: "/faellliste",
 			icon: <ListeIcon />,
 		},
-		// Baumbook: Statistik und Profil von Gieß den Kiez entfallen
+		// Baumbuch: Statistik und Profil von Gieß den Kiez entfallen
 		{
-			label: baumbookText.methodik.nav,
+			label: baumbuchText.methodik.nav,
 			path: "/methodik",
 			icon: <MethodikIcon />,
 		},
 		{ label: i18n.navbar.info, path: "/about", icon: <InfoIcon /> },
 	];
-	// Baumbook: Die Moderation (F14) hat keinen Menüpunkt für alle. Wer /moderation
+	// Baumbuch: Die Moderation (F14) hat keinen Menüpunkt für alle. Wer /moderation
 	// aufruft und das Passwort kennt, sieht ihn dort.
-	const moderationText = baumbookText.moderation;
+	const moderationText = baumbuchText.moderation;
 	if (url.pathname === "/moderation") {
 		navItems.push({
 			label: moderationText.nav,
@@ -45,7 +45,7 @@ export const Navbar: React.FC = () => {
 
 	return (
 		<nav
-			// Baumbook: Herbarium-Stil (Papier, Linie statt Schatten, eckig)
+			// Baumbuch: Herbarium-Stil (Papier, Linie statt Schatten, eckig)
 			className={`pointer-events-auto flex h-auto w-full justify-center border-t border-bb-linie-dunkel bg-bb-blatt pt-0
       lg:h-full lg:w-auto lg:flex-col lg:justify-between lg:border-r lg:border-t-0 lg:px-2 lg:pt-10`}
 		>

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useState } from "react";
 import { useI18nStore } from "../i18n/i18n-store";
-import { useBaumbookText } from "./i18n";
+import { useBaumbuchText } from "./i18n";
 import { formatDatum } from "./format";
 import {
 	ApiFehler,
@@ -21,7 +21,7 @@ const feld =
 
 /** F13: Nachrichten an einen Baum pinnen, ohne Konto. Sichtbar erst nach Freigabe (F14). */
 export const Nachrichten: React.FC<{ baumid: number }> = ({ baumid }) => {
-	const t = useBaumbookText().nachrichten;
+	const t = useBaumbuchText().nachrichten;
 	const sprache = useI18nStore((s) => s.language);
 	const id = useId();
 

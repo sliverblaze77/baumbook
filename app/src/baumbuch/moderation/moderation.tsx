@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useI18nStore } from "../../i18n/i18n-store";
 import { useUrlState } from "../../components/router/store";
-import { useBaumbookText } from "../i18n";
+import { useBaumbuchText } from "../i18n";
 import { formatDatum } from "../format";
 import {
 	ApiFehler,
@@ -20,7 +20,7 @@ const Karte: React.FC<{
 	eintrag: ModerationsEintrag;
 	onEntschieden: () => void;
 }> = ({ eintrag, onEntschieden }) => {
-	const m = useBaumbookText().moderation;
+	const m = useBaumbuchText().moderation;
 	const sprache = useI18nStore((s) => s.language);
 	const setPathname = useUrlState((s) => s.setPathname);
 	const [grund, setGrund] = useState("");
@@ -137,7 +137,7 @@ const Karte: React.FC<{
 
 /** F14: Warteschlange der Moderation. Caddy schützt Seite und Schnittstelle mit einem Passwort. */
 export const Moderation: React.FC = () => {
-	const m = useBaumbookText().moderation;
+	const m = useBaumbuchText().moderation;
 	const [liste, setListe] = useState<Liste>("pruefung");
 	const [eintraege, setEintraege] = useState<ModerationsEintrag[] | null>(null);
 	const [keinZugang, setKeinZugang] = useState(false);

@@ -1,5 +1,5 @@
 import React from "react";
-import { useBaumbookText } from "../i18n";
+import { useBaumbuchText } from "../i18n";
 import { FaelllisteZeile, ersatzZugesagt } from "./faellliste-logik";
 
 /** F4: Hinweis im Baumblatt, wenn der Baum auf einer Fällliste steht. Neueste Liste zuerst. */
@@ -7,7 +7,7 @@ export const FaelllisteHinweis: React.FC<{
 	zeilen: FaelllisteZeile[];
 	gefaellt?: boolean;
 }> = ({ zeilen: alle, gefaellt = false }) => {
-	const t = useBaumbookText().faellliste;
+	const t = useBaumbuchText().faellliste;
 	const zeilen = [...alle].sort((a, b) => b.stand.localeCompare(a.stand));
 
 	if (zeilen.length === 0) {

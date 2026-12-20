@@ -14,16 +14,16 @@ interface InfoText {
 }
 
 const de: InfoText = {
-	kopfzeile: "Finkenwerder zählt · Über das Baumbook",
-	titel: "Über das Baumbook",
+	kopfzeile: "Finkenwerder zählt · Über das Baumbuch",
+	titel: "Über das Baumbuch",
 	untertitel:
 		"Ein Gedächtnis für die Straßenbäume in Finkenwerder: was steht, was verschwindet, was nachgepflanzt wird.",
 	abschnitte: [
 		{
 			titel: "Worum es geht",
 			absaetze: [
-				"Das Straßenbaumkataster der Stadt zeigt immer nur den aktuellen Stand. Fällt ein Baum, verschwindet er still aus den Daten. Das Baumbook hebt jeden Jahresstand auf. So bleibt sichtbar, welche Bäume es gab, welche gefällt wurden und ob Ersatz gepflanzt wurde.",
-				"Jeder Straßenbaum bekommt ein eigenes Blatt mit fester Adresse, zum Beispiel baumbook.finkenwerder-zaehlt.de/baum/H287-136-1.",
+				"Das Straßenbaumkataster der Stadt zeigt immer nur den aktuellen Stand. Fällt ein Baum, verschwindet er still aus den Daten. Das Baumbuch hebt jeden Jahresstand auf. So bleibt sichtbar, welche Bäume es gab, welche gefällt wurden und ob Ersatz gepflanzt wurde.",
+				"Jeder Straßenbaum bekommt ein eigenes Blatt mit fester Adresse, zum Beispiel baumbuch.finkenwerder-zaehlt.de/baum/H287-136-1.",
 			],
 		},
 		{
@@ -54,14 +54,14 @@ const de: InfoText = {
 		{
 			titel: "Technik und Lizenzen",
 			absaetze: [
-				"Das Baumbook baut auf [Gieß den Kiez](https://github.com/technologiestiftung/giessdenkiez-de) auf, entwickelt von der Technologiestiftung Berlin und dem CityLAB Berlin. Der Code steht unter der MIT-Lizenz, Copyright © Technologiestiftung Berlin.",
+				"Das Baumbuch baut auf [Gieß den Kiez](https://github.com/technologiestiftung/giessdenkiez-de) auf, entwickelt von der Technologiestiftung Berlin und dem CityLAB Berlin. Der Code steht unter der MIT-Lizenz, Copyright © Technologiestiftung Berlin.",
 				"Kartendaten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende, Kartendarstellung © Mapbox.",
 			],
 		},
 		{
 			titel: "Teil von Finkenwerder zählt",
 			absaetze: [
-				"Das Baumbook gehört zu [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), das Verkehr und Lärm auf Finkenwerder mit offenen Daten sichtbar macht.",
+				"Das Baumbuch gehört zu [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), das Verkehr und Lärm auf Finkenwerder mit offenen Daten sichtbar macht.",
 				"[Impressum](https://finkenwerder-zaehlt.de/impressum.html) · [Datenschutz](https://finkenwerder-zaehlt.de/datenschutz.html)",
 			],
 		},
@@ -69,16 +69,16 @@ const de: InfoText = {
 };
 
 const en: InfoText = {
-	kopfzeile: "Finkenwerder zählt · About the Baumbook",
-	titel: "About the Baumbook",
+	kopfzeile: "Finkenwerder zählt · About the Baumbuch",
+	titel: "About the Baumbuch",
 	untertitel:
 		"A memory for Finkenwerder's street trees: what stands, what disappears, what gets replanted.",
 	abschnitte: [
 		{
 			titel: "What it is about",
 			absaetze: [
-				"The city's street tree register only ever shows the current state. When a tree is felled, it silently drops out of the data. The Baumbook keeps every yearly edition, so it stays visible which trees existed, which were felled and whether they were replaced.",
-				"Every street tree gets its own sheet with a permanent address, for example baumbook.finkenwerder-zaehlt.de/baum/H287-136-1.",
+				"The city's street tree register only ever shows the current state. When a tree is felled, it silently drops out of the data. The Baumbuch keeps every yearly edition, so it stays visible which trees existed, which were felled and whether they were replaced.",
+				"Every street tree gets its own sheet with a permanent address, for example baumbuch.finkenwerder-zaehlt.de/baum/H287-136-1.",
 			],
 		},
 		{
@@ -109,14 +109,14 @@ const en: InfoText = {
 		{
 			titel: "Technology and licences",
 			absaetze: [
-				"The Baumbook is built on [Gieß den Kiez](https://github.com/technologiestiftung/giessdenkiez-de), developed by Technologiestiftung Berlin and CityLAB Berlin. The code is MIT-licensed, copyright © Technologiestiftung Berlin.",
+				"The Baumbuch is built on [Gieß den Kiez](https://github.com/technologiestiftung/giessdenkiez-de), developed by Technologiestiftung Berlin and CityLAB Berlin. The code is MIT-licensed, copyright © Technologiestiftung Berlin.",
 				"Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, map rendering © Mapbox.",
 			],
 		},
 		{
 			titel: "Part of Finkenwerder zählt",
 			absaetze: [
-				"The Baumbook belongs to [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), which makes traffic and noise on Finkenwerder visible with open data.",
+				"The Baumbuch belongs to [finkenwerder-zaehlt.de](https://finkenwerder-zaehlt.de), which makes traffic and noise on Finkenwerder visible with open data.",
 				"[Imprint](https://finkenwerder-zaehlt.de/impressum.html) · [Privacy](https://finkenwerder-zaehlt.de/datenschutz.html)",
 			],
 		},

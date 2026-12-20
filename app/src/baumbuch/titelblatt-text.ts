@@ -11,7 +11,7 @@ interface TitelblattText {
 
 const de: TitelblattText = {
 	kopfzeile: "Finkenwerder zählt · Band I",
-	titel: "Das Baumbook",
+	titel: "Das Baumbuch",
 	untertitel: "1.609 Blätter, eines für jeden Straßenbaum in Finkenwerder.",
 	abschnitte: [
 		{
@@ -27,14 +27,14 @@ const de: TitelblattText = {
 			text: "Pinne einem Baum eine Nachricht an. Nach kurzer Prüfung lesen sie alle, die sein Blatt aufschlagen.",
 		},
 	],
-	aufschlagen: "Baumbook aufschlagen",
+	aufschlagen: "Baumbuch aufschlagen",
 	fusszeile:
 		"Datengrundlage: Straßenbaumkataster der Freien und Hansestadt Hamburg, Stand 1. Januar 2026. Technische Basis: Gieß den Kiez von der Technologiestiftung Berlin / CityLAB Berlin (MIT-Lizenz).",
 };
 
 const en: TitelblattText = {
 	kopfzeile: "Finkenwerder zählt · Volume I",
-	titel: "The Baumbook",
+	titel: "The Baumbuch",
 	untertitel: "1,609 sheets, one for every street tree in Finkenwerder.",
 	abschnitte: [
 		{
@@ -50,7 +50,7 @@ const en: TitelblattText = {
 			text: "Pin a message to a tree. After a short review, everyone who opens its sheet can read it.",
 		},
 	],
-	aufschlagen: "Open the Baumbook",
+	aufschlagen: "Open the Baumbuch",
 	fusszeile:
 		"Data: street tree register of the Free and Hanseatic City of Hamburg, as of 1 January 2026. Built on Gieß den Kiez by Technologiestiftung Berlin / CityLAB Berlin (MIT licence).",
 };

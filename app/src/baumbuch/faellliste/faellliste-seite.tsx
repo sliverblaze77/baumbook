@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useMemo, useState } from "react";
 import { bilanzLaden, faelllisteLaden } from "../daten";
 import { useUrlState } from "../../components/router/store";
-import { useBaumbookText } from "../i18n";
+import { useBaumbuchText } from "../i18n";
 import {
 	BilanzZeile,
 	FaelllisteZeile,
@@ -34,7 +34,7 @@ function sortiert(zeilen: FaelllisteZeile[]): FaelllisteZeile[] {
 }
 
 const Herkunft: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
-	const t = useBaumbookText().faellliste;
+	const t = useBaumbuchText().faellliste;
 	return (
 		<p className="flex flex-wrap gap-x-3 text-xs text-bb-grau">
 			<span>
@@ -53,7 +53,7 @@ const Herkunft: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
 };
 
 const Eintrag: React.FC<{ zeile: FaelllisteZeile }> = ({ zeile: z }) => {
-	const t = useBaumbookText().faellliste;
+	const t = useBaumbuchText().faellliste;
 	const setPathname = useUrlState((s) => s.setPathname);
 	const gilt = zuordnungGilt(z.qualitaet);
 	const ersatz = ersatzZugesagt(z);
@@ -115,7 +115,7 @@ const Bilanz: React.FC<{ zeilen: BilanzZeile[]; stadtteil: string }> = ({
 	zeilen,
 	stadtteil,
 }) => {
-	const t = useBaumbookText().faellliste;
+	const t = useBaumbuchText().faellliste;
 	const s = t.spalten;
 	const summe = bilanzSumme(zeilen);
 	const kopf: Record<keyof BilanzZeile, string> = {
@@ -138,7 +138,7 @@ const Bilanz: React.FC<{ zeilen: BilanzZeile[]; stadtteil: string }> = ({
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement("a");
 		a.href = url;
-		a.download = `baumbook-bilanz-${(stadtteil || "hamburg-mitte").toLowerCase().replace(/\s+/g, "-")}.csv`;
+		a.download = `baumbuch-bilanz-${(stadtteil || "hamburg-mitte").toLowerCase().replace(/\s+/g, "-")}.csv`;
 		a.click();
 		URL.revokeObjectURL(url);
 	};
@@ -208,7 +208,7 @@ const Bilanz: React.FC<{ zeilen: BilanzZeile[]; stadtteil: string }> = ({
 
 /** M4: Seite „Fällliste“ mit Einträgen (F4/F5) und Bilanz (F6). */
 export const FaelllisteSeite: React.FC = () => {
-	const t = useBaumbookText().faellliste;
+	const t = useBaumbuchText().faellliste;
 	const url = useUrlState((s) => s.url);
 	const addSearchParam = useUrlState((s) => s.addSearchParam);
 	const ansicht: Ansicht =

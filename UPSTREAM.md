@@ -7,4 +7,4 @@
 
 `api/` wurde am 20.12.2026 entfernt (kein Supabase mehr, siehe docs/betrieb.md).
 
-Übernommen ohne `.git`, `.github` und `.all-contributorsrc`. Eigene Änderungen an diesen Dateien sind mit `// Baumbook:` markiert.
+Übernommen ohne `.git`, `.github` und `.all-contributorsrc`. Eigene Änderungen an diesen Dateien sind mit `// Baumbuch:` markiert.

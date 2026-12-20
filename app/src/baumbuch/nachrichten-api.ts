@@ -1,4 +1,4 @@
-/** Baumbook: Nachrichtendienst (dienst/nachrichten.py), F13 und F14. */
+/** Baumbuch: Nachrichtendienst (dienst/nachrichten.py), F13 und F14. */
 
 export const API_URL = import.meta.env.VITE_NACHRICHTEN_URL ?? "/api";
 

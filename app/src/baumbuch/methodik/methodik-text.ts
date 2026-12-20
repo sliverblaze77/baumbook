@@ -37,10 +37,10 @@ export interface MethodikText {
 }
 
 const de: MethodikText = {
-	kopfzeile: "Finkenwerder zählt · Baumbook",
+	kopfzeile: "Finkenwerder zählt · Baumbuch",
 	titel: "So rechnen wir",
 	untertitel:
-		"Jede Zahl im Baumbook lässt sich aus öffentlichen Quellen nachrechnen.",
+		"Jede Zahl im Baumbuch lässt sich aus öffentlichen Quellen nachrechnen.",
 	grundsatzTitel: "Grundsatz",
 	grundsatz: [
 		"Ein offenes Skript erzeugt alle Daten der Seite aus drei Eingaben: den gesicherten Jahresständen des Straßenbaumkatasters, den Fälllisten des Bezirks und wenigen händischen Zuordnungen mit Begründung.",
@@ -107,10 +107,10 @@ const de: MethodikText = {
 };
 
 const en: MethodikText = {
-	kopfzeile: "Finkenwerder zählt · Baumbook",
+	kopfzeile: "Finkenwerder zählt · Baumbuch",
 	titel: "How we count",
 	untertitel:
-		"Every number in the Baumbook can be recomputed from public sources.",
+		"Every number in the Baumbuch can be recomputed from public sources.",
 	grundsatzTitel: "Principle",
 	grundsatz: [
 		"An open script produces all data on this site from three inputs: the saved yearly editions of the street tree register, the district's felling lists and a few manual matches with a stated reason.",

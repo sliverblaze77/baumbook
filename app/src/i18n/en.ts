@@ -29,7 +29,7 @@ export const en: Content = {
 				label: "Feedback",
 			},
 			imprint: {
-				// Baumbook: Rechtstexte von finkenwerder-zaehlt.de
+				// Baumbuch: Rechtstexte von finkenwerder-zaehlt.de
 				href: "https://finkenwerder-zaehlt.de/impressum.html",
 				label: "Imprint",
 			},

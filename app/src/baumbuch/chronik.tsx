@@ -1,7 +1,7 @@
 import React from "react";
 import { useUrlState } from "../components/router/store";
 import { useI18nStore } from "../i18n/i18n-store";
-import { useBaumbookText } from "./i18n";
+import { useBaumbuchText } from "./i18n";
 import { formatStichtag } from "./format";
 import { BaumSeite } from "./types";
 import { ChronikEintrag, chronik } from "./chronik-logik";
@@ -10,7 +10,7 @@ const BaumLink: React.FC<{ baumnummer: string; baumart: string | null }> = ({
 	baumnummer,
 	baumart,
 }) => {
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	const setPathname = useUrlState((s) => s.setPathname);
 	const pfad = `/baum/${encodeURIComponent(baumnummer)}`;
 	return (
@@ -31,7 +31,7 @@ const BaumLink: React.FC<{ baumnummer: string; baumart: string | null }> = ({
 };
 
 function Text({ e, strasse }: { e: ChronikEintrag; strasse: string }) {
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	switch (e.art) {
 		case "gepflanzt":
 			return <>{t.gepflanzt(strasse)}</>;
@@ -62,7 +62,7 @@ function Text({ e, strasse }: { e: ChronikEintrag; strasse: string }) {
 
 /** Chronik im Baumblatt (Konzept, Baumseite: Zeitleiste mit Jahresständen, Fällung und Ersatz) */
 export const Chronik: React.FC<{ baum: BaumSeite }> = ({ baum }) => {
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	const sprache = useI18nStore((s) => s.language);
 	const eintraege = chronik(baum);
 

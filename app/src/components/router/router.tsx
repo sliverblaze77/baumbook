@@ -9,18 +9,18 @@ import { useUrlState } from "./store";
 import { useMapStore } from "../map/map-store";
 import { useSplashStore } from "../splash/splash-store";
 import { Legend } from "../legend/legend";
-// Baumbook: Baumblatt im Herbarium-Stil und teilbare Adresse /baum/<baumnummer>
-import { BaumBlatt } from "../../baumbook/baum-blatt";
-import { BaumAdresse } from "../../baumbook/baum-adresse";
-import { baumnummerAusPfad } from "../../baumbook/format";
-import { Titelblatt } from "../../baumbook/titelblatt";
-// Baumbook: Filter nach Gattung, Art, Maßen und Status (F2), Moderation (F14)
-import { BaumFilter } from "../../baumbook/filter/baum-filter";
-import { useBaumFilterKarte } from "../../baumbook/filter/use-baum-filter-karte";
-import { Moderation } from "../../baumbook/moderation/moderation";
-import { InfoSeite } from "../../baumbook/info-seite";
-import { FaelllisteSeite } from "../../baumbook/faellliste/faellliste-seite";
-import { MethodikSeite } from "../../baumbook/methodik/methodik-seite";
+// Baumbuch: Baumblatt im Herbarium-Stil und teilbare Adresse /baum/<baumnummer>
+import { BaumBlatt } from "../../baumbuch/baum-blatt";
+import { BaumAdresse } from "../../baumbuch/baum-adresse";
+import { baumnummerAusPfad } from "../../baumbuch/format";
+import { Titelblatt } from "../../baumbuch/titelblatt";
+// Baumbuch: Filter nach Gattung, Art, Maßen und Status (F2), Moderation (F14)
+import { BaumFilter } from "../../baumbuch/filter/baum-filter";
+import { useBaumFilterKarte } from "../../baumbuch/filter/use-baum-filter-karte";
+import { Moderation } from "../../baumbuch/moderation/moderation";
+import { InfoSeite } from "../../baumbuch/info-seite";
+import { FaelllisteSeite } from "../../baumbuch/faellliste/faellliste-seite";
+import { MethodikSeite } from "../../baumbuch/methodik/methodik-seite";
 
 const isBannerVisible =
 	import.meta.env.VITE_IS_TEMPORARY_BANNER_VISIBLE === "true";
@@ -30,7 +30,7 @@ export const Router: React.FC = () => {
 	const setPathname = useUrlState((state) => state.setPathname);
 	const treeId = url.searchParams.get("treeId");
 	useLocationEventListener();
-	useBaumFilterKarte(); // Baumbook
+	useBaumFilterKarte(); // Baumbuch
 
 	const { isMapLoaded } = useMapStore();
 
@@ -95,7 +95,7 @@ export const Router: React.FC = () => {
 							</div>
 						</div>
 					)}
-					{/* Baumbook: auf dem Handy verdeckt die Legende sonst das Baumblatt */}
+					{/* Baumbuch: auf dem Handy verdeckt die Legende sonst das Baumblatt */}
 					<div className={treeId ? "hidden lg:block" : ""}>
 						<Legend />
 					</div>
@@ -103,7 +103,7 @@ export const Router: React.FC = () => {
 					{isSplashScreenVisible() && <Titelblatt />}
 				</div>
 			);
-		// Baumbook: Anmeldung, Profil und Statistik von Gieß den Kiez entfallen
+		// Baumbuch: Anmeldung, Profil und Statistik von Gieß den Kiez entfallen
 		case "/methodik":
 			return (
 				<div className="flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
@@ -113,13 +113,13 @@ export const Router: React.FC = () => {
 			);
 		case "/about":
 			return (
-				// Baumbook: eigene Info-Seite im Herbarium-Stil
+				// Baumbuch: eigene Info-Seite im Herbarium-Stil
 				<div className="flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
 					<Navbar />
 					<InfoSeite />
 				</div>
 			);
-		// Baumbook: Fällliste und Bilanz (M4)
+		// Baumbuch: Fällliste und Bilanz (M4)
 		case "/faellliste":
 			return (
 				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">
@@ -127,7 +127,7 @@ export const Router: React.FC = () => {
 					<FaelllisteSeite />
 				</div>
 			);
-		// Baumbook: Warteschlange für die Moderation
+		// Baumbuch: Warteschlange für die Moderation
 		case "/moderation":
 			return (
 				<div className="pointer-events-auto flex h-dvh w-screen flex-col-reverse bg-bb-papier lg:flex-row">

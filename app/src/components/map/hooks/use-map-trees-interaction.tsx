@@ -72,7 +72,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 		treeAgeRange,
 	]);
 
-	// Baumbook: Anfliegen eines per Link geöffneten Baums übernimmt das Baumblatt
+	// Baumbuch: Anfliegen eines per Link geöffneten Baums übernimmt das Baumblatt
 
 	useEffect(() => {
 		if (!map) {

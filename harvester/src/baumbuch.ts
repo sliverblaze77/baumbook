@@ -1,5 +1,5 @@
 /**
- * Erzeugt alle Daten des Baumbooks als Dateien (statt Datenbank).
+ * Erzeugt alle Daten des Baumbuchs als Dateien (statt Datenbank).
  *
  * Eingaben (alle im Repository):
  *   data/snapshots/<stichtag>/hamburg.geojson.gz   gesicherte Jahresstände, unverändert

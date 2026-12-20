@@ -1,9 +1,9 @@
 import React from "react";
 import { FilterIcon } from "../icons/filter-icon";
 import { useFilterStore } from "../filter/filter-store";
-// Baumbook: Anzahl aktiver Filter aus dem eigenen Filter (F2)
-import { useBaumFilterStore } from "../../baumbook/filter/filter-store";
-import { anzahlAktiv } from "../../baumbook/filter/filter-logik";
+// Baumbuch: Anzahl aktiver Filter aus dem eigenen Filter (F2)
+import { useBaumFilterStore } from "../../baumbuch/filter/filter-store";
+import { anzahlAktiv } from "../../baumbuch/filter/filter-logik";
 
 export const FilterButton: React.FC = () => {
 	const { toggleFilterView } = useFilterStore();

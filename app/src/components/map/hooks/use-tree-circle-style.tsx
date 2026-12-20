@@ -8,8 +8,8 @@ import tailwindConfig from "../../../../tailwind.config.js";
 import { TreeAgeRange } from "../../filter/filter-store";
 const fullConfig = resolveConfig(tailwindConfig);
 
-// Baumbook: Gießen ist erst in Phase 3 vorgesehen (F13)
-const BAUMBOOK_OHNE_GIESSFARBEN = true;
+// Baumbuch: Gießen ist erst in Phase 3 vorgesehen (F13)
+const BAUMBUCH_OHNE_GIESSFARBEN = true;
 
 export function useTreeCircleStyle() {
 	const {
@@ -99,8 +99,8 @@ export function useTreeCircleStyle() {
 			"case",
 
 			// Define logic for winter period, trees are always rendered in default color
-			// Baumbook: keine Gieß-Farben, alle Bäume in der Grundfarbe (Status-Farben folgen mit M4/M5)
-			!isInVegetationPeriod || BAUMBOOK_OHNE_GIESSFARBEN,
+			// Baumbuch: keine Gieß-Farben, alle Bäume in der Grundfarbe (Status-Farben folgen mit M4/M5)
+			!isInVegetationPeriod || BAUMBUCH_OHNE_GIESSFARBEN,
 			TREE_DEFAULT_COLOR,
 
 			// Define logic for "special" districts, those are always rendered in default color

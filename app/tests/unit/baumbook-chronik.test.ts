@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chronik } from "../../src/baumbook/chronik-logik";
+import { chronik } from "../../src/baumbuch/chronik-logik";
 
 const jahresstaende = (tage: string[]) =>
 	tage.map((stichtag) => ({

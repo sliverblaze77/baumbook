@@ -1,4 +1,4 @@
-# Baumbook: Tests und Nachrechnen der veröffentlichten Daten bei jeder Änderung.
+# Baumbuch: Tests und Nachrechnen der veröffentlichten Daten bei jeder Änderung.
 name: Prüfen
 
 on:

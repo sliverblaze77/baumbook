@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
-// Baumbook: nur noch Auswahl und Hover auf der Karte. Baumdaten kommen aus den
-// erzeugten Dateien (src/baumbook/daten.ts), Gießen und Adoptieren entfallen.
+// Baumbuch: nur noch Auswahl und Hover auf der Karte. Baumdaten kommen aus den
+// erzeugten Dateien (src/baumbuch/daten.ts), Gießen und Adoptieren entfallen.
 interface TreeStore {
 	selectedTreeId: string | undefined;
 	setSelectedTreeId: (selectedTreeId: string | undefined) => void;

@@ -3,7 +3,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useUrlState } from "../components/router/store";
 import { useTreeStore } from "../components/tree-detail/stores/tree-store";
 import { useI18nStore } from "../i18n/i18n-store";
-import { useBaumbookText } from "./i18n";
+import { useBaumbuchText } from "./i18n";
 import { useBaumSeite } from "./use-baum-seite";
 import { blattLink, formatStichtag, formatZahl } from "./format";
 import { Nachrichten } from "./nachrichten";
@@ -20,7 +20,7 @@ export const BaumBlatt: React.FC = () => {
 	);
 	const { selectedTreeId, setSelectedTreeId, setHoveredTreeId } =
 		useTreeStore();
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	const baumid = url.searchParams.get("treeId") ?? undefined;
 	const zustand = useBaumSeite({ baumid });
 
@@ -121,7 +121,7 @@ const Blatt: React.FC = () => (
 );
 
 export const BlattInhalt: React.FC<{ baum: BlattDaten }> = ({ baum }) => {
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	const sprache = useI18nStore((s) => s.language);
 	const [kopiert, setKopiert] = useState(false);
 	const statusText = t.status[baum.status];

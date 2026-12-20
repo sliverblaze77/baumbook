@@ -1,6 +1,6 @@
 import { useI18nStore } from "../i18n/i18n-store";
 
-export interface BaumbookContent {
+export interface BaumbuchContent {
 	blatt: string;
 	schliessen: string;
 	laden: string;
@@ -149,11 +149,11 @@ export interface BaumbookContent {
 	};
 }
 
-const de: BaumbookContent = {
+const de: BaumbuchContent = {
 	blatt: "Blatt",
 	schliessen: "Baumblatt schließen",
 	laden: "Blatt wird aufgeschlagen …",
-	nichtGefunden: "Zu dieser Nummer gibt es kein Blatt im Baumbook.",
+	nichtGefunden: "Zu dieser Nummer gibt es kein Blatt im Baumbuch.",
 	masseTitel: "Maße je Jahresstand",
 	stichtag: "Stichtag",
 	stammumfang: "Stammumfang",
@@ -334,11 +334,11 @@ const de: BaumbookContent = {
 	},
 };
 
-const en: BaumbookContent = {
+const en: BaumbuchContent = {
 	blatt: "Sheet",
 	schliessen: "Close tree sheet",
 	laden: "Opening the sheet …",
-	nichtGefunden: "There is no sheet for this number in the Baumbook.",
+	nichtGefunden: "There is no sheet for this number in the Baumbuch.",
 	masseTitel: "Measurements by register year",
 	stichtag: "Reference date",
 	stammumfang: "Trunk girth",
@@ -518,7 +518,7 @@ const en: BaumbookContent = {
 	},
 };
 
-export function useBaumbookText(): BaumbookContent {
+export function useBaumbuchText(): BaumbuchContent {
 	const language = useI18nStore((s) => s.language);
 	return language === "en" ? en : de;
 }

@@ -4,7 +4,7 @@ import {
 	blattLink,
 	formatStichtag,
 	formatZahl,
-} from "../../src/baumbook/format";
+} from "../../src/baumbuch/format";
 
 test("F3: /baum/<baumnummer> wird erkannt", () => {
 	expect(baumnummerAusPfad("/baum/H287-136-1")).toBe("H287-136-1");
@@ -15,8 +15,8 @@ test("F3: /baum/<baumnummer> wird erkannt", () => {
 
 test("F3: teilbarer Link zum Blatt", () => {
 	expect(
-		blattLink("H287-136-1", "https://baumbook.finkenwerder-zaehlt.de"),
-	).toBe("https://baumbook.finkenwerder-zaehlt.de/baum/H287-136-1");
+		blattLink("H287-136-1", "https://baumbuch.finkenwerder-zaehlt.de"),
+	).toBe("https://baumbuch.finkenwerder-zaehlt.de/baum/H287-136-1");
 });
 
 test("Maße und Stichtage auf Deutsch", () => {

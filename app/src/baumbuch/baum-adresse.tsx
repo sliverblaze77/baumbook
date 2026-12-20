@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 import { useUrlState } from "../components/router/store";
-import { useBaumbookText } from "./i18n";
+import { useBaumbuchText } from "./i18n";
 import { useBaumSeite } from "./use-baum-seite";
 
 /** Teilbare Adresse /baum/<baumnummer> (Konzept, Baumseite): öffnet das Blatt auf der Karte. */
 export const BaumAdresse: React.FC<{ baumnummer: string }> = ({
 	baumnummer,
 }) => {
-	const t = useBaumbookText();
+	const t = useBaumbuchText();
 	const zustand = useBaumSeite({ baumnummer });
 
 	useEffect(() => {
